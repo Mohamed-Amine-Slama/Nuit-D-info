@@ -11,6 +11,8 @@ use musee::Musee;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::PathBuf;
 use std::sync::Arc;
+use tower_http::compression::CompressionLayer;
+use tower_http::compression::predicate::{DefaultPredicate, NotForContentType, Predicate};
 use votes::VoteStore;
 
 #[derive(Clone)]
@@ -21,7 +23,10 @@ pub struct AppState {
 }
 
 pub fn app(state: AppState) -> Router {
-    Router::new().merge(api::routes()).merge(pages::routes()).fallback(pages::repli).with_state(state)
+    // Brotli (quality 4) or gzip, as the client asks. curl screens stay plain: curl only asks with --compressed,
+    // and a compressor would hold back the animated lines instead of sending each one as it comes.
+    let compression = CompressionLayer::new().compress_when(DefaultPredicate::new().and(NotForContentType::const_new("text/plain")));
+    Router::new().merge(api::routes()).merge(pages::routes()).fallback(pages::repli).layer(compression).with_state(state)
 }
 
 /// Behind Railway's proxy the socket address is the proxy's. Railway's edge sets X-Real-IP to the client's

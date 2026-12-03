@@ -233,3 +233,32 @@ async fn voyage_curl() {
     assert!(h["content-type"].to_str().unwrap().starts_with("text/plain"));
     assert!(corps.contains("Mnémosyne 2046"));
 }
+
+fn avec_encodage(mut req: Request<Body>, encodages: &str) -> Request<Body> {
+    req.headers_mut().insert("accept-encoding", encodages.parse().unwrap());
+    req
+}
+
+#[tokio::test]
+async fn api_compressee_en_brotli() {
+    let app = test_app("br");
+    let (st, h, _) = envoyer(&app, avec_encodage(get("/api/futur"), "gzip, deflate, br")).await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(h["content-encoding"], "br");
+}
+
+#[tokio::test]
+async fn api_gzip_sans_brotli() {
+    let app = test_app("gzip");
+    let (_, h, _) = envoyer(&app, avec_encodage(get("/api/futur"), "gzip")).await;
+    assert_eq!(h["content-encoding"], "gzip");
+}
+
+#[tokio::test]
+async fn texte_curl_jamais_compresse() {
+    let app = test_app("curl-compressed");
+    let (st, h, corps) = envoyer(&app, avec_encodage(get_ua("/", CURL, "*/*"), "deflate, gzip, br, zstd")).await;
+    assert_eq!(st, StatusCode::OK);
+    assert!(h.get("content-encoding").is_none());
+    assert!(corps.contains("Mnémosyne 2046"));
+}

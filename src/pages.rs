@@ -60,9 +60,9 @@ fn flux(morceaux: Vec<(u64, String)>) -> Response {
     (StatusCode::OK, ENTETES_TEXTE, Body::from_stream(flux)).into_response()
 }
 
-/// Lines appear one by one (append-only, so a recorded copy reads the same), 3 s at most in total.
+/// Lines appear one by one (append-only, so a recorded copy reads the same), 1.5 s at most in total.
 fn texte_anime(lignes: Vec<String>) -> Response {
-    let delai = (3000 / lignes.len().max(1) as u64).min(40);
+    let delai = (1500 / lignes.len().max(1) as u64).min(40);
     flux(lignes.into_iter().enumerate().map(|(i, l)| (if i == 0 { 0 } else { delai }, l + "\n")).collect())
 }
 
