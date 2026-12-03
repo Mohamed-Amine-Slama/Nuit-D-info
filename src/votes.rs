@@ -91,6 +91,7 @@ impl VoteStore {
         let etape = musee.etape(annee).ok_or(ErreurVote::EtapeInconnue)?;
         let option = etape.options.iter().find(|o| o.lettre == lettre).ok_or(ErreurVote::ChoixInvalide)?;
         let mut recents = self.recents.lock().unwrap();
+        recents.retain(|_, t| t.elapsed() < COOLDOWN);
         if recents.get(&(ip, annee)).is_some_and(|t| t.elapsed() < COOLDOWN) {
             return Err(ErreurVote::TropRapide);
         }
@@ -243,6 +244,15 @@ mod tests {
         assert_eq!(s.voter(&m, 2030, 'c', ip("9.9.9.9")), Err(ErreurVote::TropRapide));
         assert_eq!(s.voter(&m, 2034, 'c', ip("9.9.9.9")), Ok(()));
         assert_eq!(s.voter(&m, 2030, 'c', ip("8.8.8.8")), Ok(()));
+    }
+
+    #[test]
+    fn recents_purge_les_vieux_votants() {
+        let m = musee();
+        let s = VoteStore::ouvrir(chemin_tmp("purge"), &m);
+        s.recents.lock().unwrap().insert((ip("1.1.1.1"), 2030), Instant::now() - COOLDOWN * 2);
+        s.voter(&m, 2030, 'a', ip("2.2.2.2")).unwrap();
+        assert!(!s.recents.lock().unwrap().contains_key(&(ip("1.1.1.1"), 2030)));
     }
 
     #[test]

@@ -40,7 +40,7 @@ fn get(uri: &str) -> Request<Body> {
 fn post_json(uri: &str, json: &str, ip: &str) -> Request<Body> {
     Request::post(uri)
         .header("content-type", "application/json")
-        .header("x-forwarded-for", ip)
+        .header("x-real-ip", ip)
         .body(Body::from(json.to_string()))
         .unwrap()
 }
@@ -125,7 +125,7 @@ fn post_form(uri: &str, corps: &str, ip: &str) -> Request<Body> {
         .header("user-agent", "curl/8.5.0")
         .header("accept", "*/*")
         .header("content-type", "application/x-www-form-urlencoded")
-        .header("x-forwarded-for", ip)
+        .header("x-real-ip", ip)
         .body(Body::from(corps.to_string()))
         .unwrap()
 }
