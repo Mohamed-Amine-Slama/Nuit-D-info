@@ -1,4 +1,5 @@
-use crate::votes::{ErreurVote, lettre_choix};
+use crate::terminal::est_terminal;
+use crate::votes::{ErreurVote, Source, lettre_choix};
 use crate::{AppState, ip_client};
 use axum::extract::rejection::JsonRejection;
 use axum::extract::{ConnectInfo, Path, State};
@@ -60,8 +61,9 @@ async fn voter(
     let Ok(Json(choix)) = corps else { return erreur(StatusCode::BAD_REQUEST, "corps attendu : {\"choix\":\"a\"}") };
     let Some(lettre) = lettre_choix(&choix.choix) else { return erreur(StatusCode::BAD_REQUEST, "choix attendu : a, b ou c") };
     let ip = ip_client(&headers, connect.map(|Extension(ConnectInfo(a))| a));
-    match s.votes.voter(&s.musee, annee, lettre, ip) {
-        Ok(()) => Json(s.votes.vue_etape(&s.musee, annee)).into_response(),
+    let source = if est_terminal(&headers) { Source::Terminal } else { Source::Site };
+    match s.votes.voter(&s.musee, annee, lettre, ip, source) {
+        Ok(()) => Json(s.votes.vue_apres_vote(&s.musee, annee, lettre)).into_response(),
         Err(e) => erreur(statut_erreur(&e), &format!("{e:?}")),
     }
 }

@@ -1,6 +1,6 @@
 use crate::api::statut_erreur;
 use crate::terminal::{ecrans, veut_texte};
-use crate::votes::{ErreurVote, lettre_choix};
+use crate::votes::{ErreurVote, Source, lettre_choix};
 use crate::{AppState, ip_client};
 use axum::body::{Body, Bytes};
 use axum::extract::rejection::FormRejection;
@@ -154,8 +154,8 @@ async fn voter(
         return texte(StatusCode::BAD_REQUEST, ecrans::erreur("Choix manquant ou invalide.", &usage, &b));
     };
     let ip = ip_client(&headers, connect.map(|Extension(ConnectInfo(adr))| adr));
-    match s.votes.voter(&s.musee, a, lettre, ip) {
-        Ok(()) => match s.votes.vue_etape(&s.musee, a) {
+    match s.votes.voter(&s.musee, a, lettre, ip, Source::Terminal) {
+        Ok(()) => match s.votes.vue_apres_vote(&s.musee, a, lettre) {
             Some(apres) => texte(StatusCode::OK, ecrans::vote_ok(&avant, &apres, lettre, &b)),
             None => introuvable(&b, "Étape disparue."),
         },

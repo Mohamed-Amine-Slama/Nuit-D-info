@@ -15,9 +15,14 @@ pub fn veut_texte(headers: &HeaderMap, query: Option<&str>) -> bool {
     if q.split('&').any(|p| p == "format=html") {
         return false;
     }
-    let ua = headers.get("user-agent").and_then(|v| v.to_str().ok()).unwrap_or("");
     let accept = headers.get("accept").and_then(|v| v.to_str().ok()).unwrap_or("");
-    ["curl/", "Wget/", "HTTPie/"].iter().any(|p| ua.starts_with(p)) || !accept.contains("text/html")
+    est_terminal(headers) || !accept.contains("text/html")
+}
+
+/// curl, Wget or HTTPie, by User-Agent.
+pub fn est_terminal(headers: &HeaderMap) -> bool {
+    let ua = headers.get("user-agent").and_then(|v| v.to_str().ok()).unwrap_or("");
+    ["curl/", "Wget/", "HTTPie/"].iter().any(|p| ua.starts_with(p))
 }
 
 pub fn couleur(code: u8, s: &str) -> String {

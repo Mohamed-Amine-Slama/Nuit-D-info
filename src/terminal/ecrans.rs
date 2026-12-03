@@ -1,7 +1,7 @@
 use super::{LARGEUR, barre, centre, couleur, couleur_aile, gras, largeur, pad, tronque, wrap};
 use crate::efface::fnv1a;
 use crate::musee::{ANNEES_FUTUR, Aile, Musee, Passe};
-use crate::votes::{EtapeVue, FuturVue, OptionVue};
+use crate::votes::{EtapeVue, FuturVue, OptionVue, Source, VoteRecent};
 use std::collections::BTreeMap;
 
 const GRIS: u8 = 244;
@@ -118,7 +118,7 @@ fn etat_souvenir(c: f64) -> String {
     if c >= 1.0 {
         couleur(120, "✓ souvenir net : c'est l'avenir le plus choisi")
     } else {
-        couleur(GRIS, &format!("souvenir effacé à {} %", 100 - pct(c)))
+        couleur(GRIS, &format!("souvenir effacé à {} %", (100 - pct(c)).max(1)))
     }
 }
 
@@ -198,8 +198,36 @@ pub fn passe(m: &Musee, base: &str) -> Vec<String> {
     l
 }
 
+fn meneur(o: &OptionVue) -> bool {
+    o.clarte >= 1.0
+}
+
+fn il_y_a(s: u64) -> String {
+    match s {
+        0..60 => format!("il y a {s} s"),
+        60..3600 => format!("il y a {} min", s / 60),
+        3600..86400 => format!("il y a {} h", s / 3600),
+        _ => format!("il y a {} j", s / 86400),
+    }
+}
+
+fn ligne_vote(v: &VoteRecent) -> String {
+    let (source, c) = match v.source {
+        Source::Terminal => ("terminal", CMD),
+        Source::Site => ("site web", PORTAIL),
+    };
+    format!(
+        "  {}  {}  {} · {}) {}",
+        couleur(GRIS, &pad(&il_y_a(v.il_y_a_s), 14)),
+        couleur(c, source),
+        v.annee,
+        v.lettre,
+        tronque(&v.titre, 40)
+    )
+}
+
 fn rang_option(o: &OptionVue) -> String {
-    let meneur = o.chemin.is_some();
+    let meneur = meneur(o);
     let t = pad(&tronque(&o.titre, 34), 34);
     let t = if meneur { gras(&couleur(couleur_aile(o.aile), &t)) } else { couleur(gris_clarte(o.clarte), &t) };
     let etoile = if meneur { couleur(220, " ★") } else { String::new() };
@@ -215,7 +243,13 @@ pub fn futur(v: &FuturVue, base: &str) -> Vec<String> {
         String::new(),
         memoire_ligne(v.memoire_collective),
         String::new(),
+        format!("  {}", gras("DERNIERS VOTES")),
     ];
+    if v.derniers_votes.is_empty() {
+        l.push(format!("  {}", couleur(GRIS, "Aucun vote récent : le vôtre sera le premier.")));
+    }
+    l.extend(v.derniers_votes.iter().take(5).map(ligne_vote));
+    l.push(String::new());
     for (i, e) in v.etapes.iter().enumerate() {
         l.push(format!("  {} {}", gras(&e.annee.to_string()), couleur(240, &format!("· étape {}/5 {}", i + 1, "─".repeat(60)))));
         l.extend(e.options.iter().map(rang_option));
@@ -237,7 +271,7 @@ pub fn etape(e: &EtapeVue, base: &str) -> Vec<String> {
     ];
     for o in &e.options {
         let c = couleur_aile(o.aile);
-        let etoile = if o.chemin.is_some() { couleur(220, " ★") } else { String::new() };
+        let etoile = if meneur(o) { couleur(220, " ★") } else { String::new() };
         l.push(format!(
             "  {}) {} {}  {:>3} %{etoile}",
             gras(&o.lettre.to_string()),
@@ -250,7 +284,8 @@ pub fn etape(e: &EtapeVue, base: &str) -> Vec<String> {
         l.extend(wrap(&o.texte_efface, 72).iter().map(|t| format!("     {}", couleur(g, t))));
         l.push(format!("     {}", etat_souvenir(o.clarte)));
         if let Some(ch) = &o.chemin {
-            l.push(format!("     {}", gras("LE CHEMIN · ce qu'on peut commencer dès 2026")));
+            let t = if meneur(o) { "LE CHEMIN · ce qu'on peut commencer dès 2026" } else { "VOTRE CHEMIN · ce que vous pouvez commencer dès 2026" };
+            l.push(format!("     {}", gras(t)));
             l.extend(ch.iter().enumerate().map(|(k, s)| format!("       {}. {s}", k + 1)));
         }
         l.push(String::new());
@@ -395,7 +430,7 @@ pub fn expo_futur(o: &OptionVue, base: &str) -> Vec<String> {
 mod tests {
     use super::*;
     use crate::terminal::strip_ansi;
-    use crate::votes::VoteStore;
+    use crate::votes::{Source, VoteStore};
     use std::path::Path;
 
     const BASE: &str = "https://mnemosyne-2046-production.up.railway.app";
@@ -416,7 +451,7 @@ mod tests {
     fn ctx(nom: &str) -> (Musee, VoteStore) {
         let m = Musee::charger(Path::new("data/musee.json")).unwrap();
         let n = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
-        let v = VoteStore::ouvrir(std::env::temp_dir().join(format!("mnemo-ecrans-{nom}-{n}/votes.json")), &m);
+        let v = VoteStore::ouvrir(std::env::temp_dir().join(format!("mnemo-ecrans-{nom}-{n}/votes.json")));
         (m, v)
     }
 
@@ -495,5 +530,31 @@ mod tests {
         let e = v.vue_etape(&m, 2030).unwrap();
         let t = texte(&vote_ok(&e, &e, 'a', BASE));
         assert!(t.contains("Vote enregistré") && t.contains('→'), "{t}");
+    }
+
+    #[test]
+    fn futur_montre_les_derniers_votes() {
+        let (m, v) = ctx("journal");
+        v.voter(&m, 2042, 'b', "1.2.3.4".parse().unwrap(), Source::Terminal).unwrap();
+        let lignes = futur(&v.vue_futur(&m), BASE);
+        verifie(&lignes);
+        let t = texte(&lignes);
+        assert!(t.contains("DERNIERS VOTES") && t.contains("terminal") && t.contains("Des traces de vie sur Europe"), "{t}");
+    }
+
+    #[test]
+    fn vote_minoritaire_revele_votre_chemin_sans_etoile() {
+        let (m, v) = ctx("revele");
+        v.definir("batteries-sel-2030", 50);
+        v.definir("depistage-goutte-2030", 10);
+        v.definir("atlantique-electrique-2030", 5);
+        let avant = v.vue_etape(&m, 2030).unwrap();
+        let apres = v.vue_apres_vote(&m, 2030, 'c').unwrap();
+        let lignes = vote_ok(&avant, &apres, 'c', BASE);
+        verifie(&lignes);
+        let t = texte(&lignes);
+        assert!(t.contains("VOTRE CHEMIN"), "{t}");
+        assert!(t.contains(&m.option("atlantique-electrique-2030").unwrap().1.chemin[0]), "{t}");
+        assert_eq!(t.matches('★').count(), 1, "seul le meneur a l'étoile : {t}");
     }
 }

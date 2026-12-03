@@ -20,7 +20,8 @@ About the name: Mnemosyne is the Greek goddess of memory and mother of the Muses
 2. **The past `/passe`**: an animated timeline of real achievements from 2006 to 2026, like a short film: at most 60 s, skippable. It's best built as an animation in the page from the `/api/passe` data, because we can then keep editing it all night. A real video file in `web/` also works if the team prefers. It ends on a glowing line: **2026 · AUJOURD'HUI**.
 3. **Writing the future `/futur`, then `/futur/2030` … `/futur/2046`**: five steps, 2030, 2034, 2038, 2042 and 2046.
    - At each step the visitor picks 1 of 3 achievements, always one per wing: `a` = innovation, `b` = découverte, `c` = aventure.
-   - **Every choice is a vote.** After voting, show the current vote shares, then move on to the next step.
+   - **Every choice is a vote.** After voting, show the current vote shares and the visitor's « Votre chemin » (see the fading mechanic), then move on to the next step.
+   - **Show the recent votes** (`derniers_votes` in `/api/futur`) on `/futur` and on each step page, for example « il y a 8 s · depuis un terminal · 2042 → Des traces de vie sur Europe ». Refresh them every 5 s. A vote made with curl must appear on the site within seconds: the jury checks this.
    - Allow one vote per step per browser: remember the votes in localStorage, as `{ "2030": "a", ... }`. If the visitor already voted on a step, show the results and let them continue.
 4. **Your 2046 `/futur/bilan`**: the visitor's own path, read from localStorage, side by side with the collective future, which is the most-voted option at each step.
 5. **The museum `/musee`**: the whole corridor.
@@ -35,7 +36,9 @@ About the name: Mnemosyne is the Greek goddess of memory and mother of the Muses
 - **Low clarity means missing letters.** The server returns `texte_efface`, the text with some letters replaced by ░ ▒ ▓ █. Always display `texte_efface`, and **never fade text yourself in the browser**: the server's terminal version shows exactly the same letters, and the two must match. Titles stay fully readable.
 - **The web adds visual fading:** drive blur, greyscale and opacity from a CSS variable, for example `style="--clarte: 0.37"`.
 - **« Le chemin »:** the leading option of each step (clarity 1) reveals 3 short steps: what we can start doing in 2026 to get there. Show it on the exhibit page and on the bilan.
-- **What it means:** a future stays clear only if enough people choose it. Futures nobody chooses fade away.
+- **« Votre chemin »:** right after a vote, the server also reveals the chemin of the option the visitor chose, even if it isn't leading. Show it as their reward. The shared views don't change: there, only the leader shows its chemin.
+- **Votes fade too.** Each vote loses half its weight every 6 hours, on top of 2 to 5 starting votes per option. So the museum slowly forgets: someone visiting two days after another person finds it as fresh as they did, and every vote moves the result by the same amount.
+- **What it means:** a future stays clear only if people keep choosing it. Futures nobody chooses fade away.
 
 ## Architecture: who does what
 
@@ -51,10 +54,11 @@ About the name: Mnemosyne is the Greek goddess of memory and mother of the Muses
 
 ```
 GET  /api/passe          → [ PastExhibit, ... ]  sorted by annee
-GET  /api/futur          → { "memoire_collective": 0..1, "etapes": [ Step, ... ] }
+GET  /api/futur          → { "memoire_collective": 0..1, "etapes": [ Step, ... ],
+                             "derniers_votes": [ RecentVote, ... ] }
 GET  /api/futur/:annee   → Step
 POST /api/futur/:annee   body {"choix":"a"}  (Content-Type: application/json)
-                         → the updated Step
+                         → the updated Step; the chosen option also carries its chemin
                          errors: 400 bad choice · 404 unknown year · 429 voting too fast
 GET  /api/expo/:id       → PastExhibit or FutureOption
 ```
@@ -69,13 +73,18 @@ FutureOption: { "id": "fusion-2030", "annee": 2030, "lettre": "a", "aile": "inno
                 "titre": "La première centrale à fusion",
                 "texte_efface": "En 2░30, une ét▓ile mini█ture a allumé…",
                 "votes": 31, "part": 0.31, "clarte": 0.65, "chemin": null }
+
+RecentVote:   { "annee": 2042, "lettre": "b", "titre": "Des traces de vie sur Europe",
+                "source": "terminal", "il_y_a_s": 8 }
 ```
 
 - `part` is this option's share of the step's votes (0..1).
 - `clarte` is the clarity as defined above.
-- `chemin` is an array of 3 strings for the leading option, `null` for the others.
+- `votes` is the option's current weight, rounded: its starting votes plus the real votes, each faded by its age.
+- `chemin` is an array of 3 strings for the leading option, `null` for the others. In the response to a vote, the option just chosen has its chemin too.
+- `derniers_votes` holds the last 8 votes, newest first. `source` is `"terminal"` (curl) or `"site"`, and `il_y_a_s` is how many seconds ago.
 - `memoire_collective` is the average `clarte` of all 15 future options. Show it in the header, as in "Mémoire collective : 41 %".
-- The server seeds a few starting votes, so nothing is empty at launch.
+- The server starts each option at 2 to 5 votes, so nothing is empty at launch.
 
 ## Content (one person writes it now)
 

@@ -33,84 +33,93 @@ pre{margin:0;background:var(--panel);border:1px solid #22385c;border-radius:14px
 <p class="lead">Paste this whole text into your AI assistant before you start coding. It covers the idea, the pages, the voting and fading, the API contract with the Rust server, the content to write and the priorities.</p>
 <div class="portal"></div>
 <div class="bar"><button id="cp" type="button">Copy the brief</button><span id="st" role="status"></span></div>
-<pre id="brief"># Team brief: Mn&#233;mosyne 2046 (Nuit de l&#39;Info 2026)
+<pre id="brief"># Team brief: Mn&#233;mosyne 2046 (Nuit de l&#x27;Info 2026)
 
-You are helping our team build a web app during the Nuit de l&#39;Info 2026 (Thursday 3 Dec, 16:39 → Friday 4 Dec, 08:01). Read this whole brief before you answer. It is the plan the whole team shares, so stick to it. If something in it blocks you, say so instead of quietly changing it. This matters most for the API contract: another teammate builds the server against it.
+You are helping our team build a web app during the Nuit de l&#x27;Info 2026 (Thursday 3 Dec, 16:39 &#8594; Friday 4 Dec, 08:01). Read this whole brief before you answer. It is the plan the whole team shares, so stick to it. If something in it blocks you, say so instead of quietly changing it. This matters most for the API contract: another teammate builds the server against it.
 
-## What we&#39;re building
+## What we&#x27;re building
 
 **Mn&#233;mosyne 2046, the museum of memories from the future.**
 
-Our national subject: &quot;le mus&#233;e des r&#233;ussites de l&#39;Humanit&#233; (2006 → 2046)&quot;. The story from the subject: we typed anything into the prompt of an obscure AI and were sent 20 years into the future. We saw humanity&#39;s great achievements, then came back to 2026. Those memories of the future are now fading. The museum must be open to everyone and should make people want to build that future.
+Our national subject: &quot;le mus&#233;e des r&#233;ussites de l&#x27;Humanit&#233; (2006 &#8594; 2046)&quot;. The story from the subject: we typed anything into the prompt of an obscure AI and were sent 20 years into the future. We saw humanity&#x27;s great achievements, then came back to 2026. Those memories of the future are now fading. The museum must be open to everyone and should make people want to build that future.
 
 **Pitch: a museum of the future that only stays clear as long as visitors choose it.**
 
-Everything follows four principles: the years 2006 → 2046, innovations, scientific discoveries, and memorable human adventures. The last three are the museum&#39;s three **wings** (ailes): `innovation`, `decouverte`, `aventure`.
+Everything follows four principles: the years 2006 &#8594; 2046, innovations, scientific discoveries, and memorable human adventures. The last three are the museum&#x27;s three **wings** (ailes): `innovation`, `decouverte`, `aventure`.
 
 About the name: Mnemosyne is the Greek goddess of memory and mother of the Muses, and the word &quot;museum&quot; comes from the Muses.
 
-## The visitor&#39;s journey (page paths)
+## The visitor&#x27;s journey (page paths)
 
-1. **Entrance `/`**: a blinking prompt, like the obscure AI in the story. The visitor types anything and presses Enter, which starts a time-travel transition. The typed text is never sent or stored; it&#39;s only for the story.
-2. **The past `/passe`**: an animated timeline of real achievements from 2006 to 2026, like a short film: at most 60 s, skippable. It&#39;s best built as an animation in the page from the `/api/passe` data, because we can then keep editing it all night. A real video file in `web/` also works if the team prefers. It ends on a glowing line: **2026 &#183; AUJOURD&#39;HUI**.
-3. **Writing the future `/futur`, then `/futur/2030` … `/futur/2046`**: five steps, 2030, 2034, 2038, 2042 and 2046.
+1. **Entrance `/`**: a blinking prompt, like the obscure AI in the story. The visitor types anything and presses Enter, which starts a time-travel transition. The typed text is never sent or stored; it&#x27;s only for the story.
+2. **The past `/passe`**: an animated timeline of real achievements from 2006 to 2026, like a short film: at most 60 s, skippable. It&#x27;s best built as an animation in the page from the `/api/passe` data, because we can then keep editing it all night. A real video file in `web/` also works if the team prefers. It ends on a glowing line: **2026 &#183; AUJOURD&#x27;HUI**.
+3. **Writing the future `/futur`, then `/futur/2030` &#8230; `/futur/2046`**: five steps, 2030, 2034, 2038, 2042 and 2046.
    - At each step the visitor picks 1 of 3 achievements, always one per wing: `a` = innovation, `b` = d&#233;couverte, `c` = aventure.
-   - **Every choice is a vote.** After voting, show the current vote shares, then move on to the next step.
+   - **Every choice is a vote.** After voting, show the current vote shares and the visitor&#x27;s &#171; Votre chemin &#187; (see the fading mechanic), then move on to the next step.
+   - **Show the recent votes** (`derniers_votes` in `/api/futur`) on `/futur` and on each step page, for example &#171; il y a 8 s &#183; depuis un terminal &#183; 2042 &#8594; Des traces de vie sur Europe &#187;. Refresh them every 5 s. A vote made with curl must appear on the site within seconds: the jury checks this.
    - Allow one vote per step per browser: remember the votes in localStorage, as `{ &quot;2030&quot;: &quot;a&quot;, ... }`. If the visitor already voted on a step, show the results and let them continue.
-4. **Your 2046 `/futur/bilan`**: the visitor&#39;s own path, read from localStorage, side by side with the collective future, which is the most-voted option at each step.
+4. **Your 2046 `/futur/bilan`**: the visitor&#x27;s own path, read from localStorage, side by side with the collective future, which is the most-voted option at each step.
 5. **The museum `/musee`**: the whole corridor.
    - One row per year from 2006 at the top to 2046 at the bottom, with three lanes (one per wing).
    - Past exhibits are sharp. A glowing line marks 2026. Below it come the future options, faded according to their votes.
-6. **One exhibit `/expo/:id`**: year, wing, title and text. Future exhibits also show their vote bar and the vote button, plus &#171; Le chemin &#187; when it&#39;s revealed.
+6. **One exhibit `/expo/:id`**: year, wing, title and text. Future exhibits also show their vote bar and the vote button, plus &#171; Le chemin &#187; when it&#x27;s revealed.
 
 ## The fading mechanic (the heart of the idea)
 
 - **Past exhibits** (2026 and earlier) are always fully readable.
-- **Every future option has a clarity** (`clarte`, from 0 to 1), which the server works out from the votes. The most-voted option of a step has clarity 1. The others get their votes divided by the leader&#39;s votes, never below 0.15.
-- **Low clarity means missing letters.** The server returns `texte_efface`, the text with some letters replaced by ░ ▒ ▓ █. Always display `texte_efface`, and **never fade text yourself in the browser**: the server&#39;s terminal version shows exactly the same letters, and the two must match. Titles stay fully readable.
+- **Every future option has a clarity** (`clarte`, from 0 to 1), which the server works out from the votes. The most-voted option of a step has clarity 1. The others get their votes divided by the leader&#x27;s votes, never below 0.15.
+- **Low clarity means missing letters.** The server returns `texte_efface`, the text with some letters replaced by &#9617; &#9618; &#9619; &#9608;. Always display `texte_efface`, and **never fade text yourself in the browser**: the server&#x27;s terminal version shows exactly the same letters, and the two must match. Titles stay fully readable.
 - **The web adds visual fading:** drive blur, greyscale and opacity from a CSS variable, for example `style=&quot;--clarte: 0.37&quot;`.
 - **&#171; Le chemin &#187;:** the leading option of each step (clarity 1) reveals 3 short steps: what we can start doing in 2026 to get there. Show it on the exhibit page and on the bilan.
-- **What it means:** a future stays clear only if enough people choose it. Futures nobody chooses fade away.
+- **&#171; Votre chemin &#187;:** right after a vote, the server also reveals the chemin of the option the visitor chose, even if it isn&#x27;t leading. Show it as their reward. The shared views don&#x27;t change: there, only the leader shows its chemin.
+- **Votes fade too.** Each vote loses half its weight every 6 hours, on top of 2 to 5 starting votes per option. So the museum slowly forgets: someone visiting two days after another person finds it as fresh as they did, and every vote moves the result by the same amount.
+- **What it means:** a future stays clear only if people keep choosing it. Futures nobody chooses fade away.
 
 ## Architecture: who does what
 
 - **One Rust server**, built by our server teammate, owns the content, the votes and the fading. It serves:
   - the JSON API below;
-  - a plain-text terminal version of every page for `curl`. That&#39;s a separate challenge, &#171; curl-moi &#231;a &#187;. You don&#39;t build it, but it&#39;s why the server owns all the logic and why page paths must match the list above;
+  - a plain-text terminal version of every page for `curl`. That&#x27;s a separate challenge, &#171; curl-moi &#231;a &#187;. You don&#x27;t build it, but it&#x27;s why the server owns all the logic and why page paths must match the list above;
   - **our front-end files, at the same address.**
-- **The front-end (us):** a single-page app, meaning one `index.html` and client-side routing with the History API, using the real paths above. The server returns `index.html` for every path that isn&#39;t `/api/...` or a file.
+- **The front-end (us):** a single-page app, meaning one `index.html` and client-side routing with the History API, using the real paths above. The server returns `index.html` for every path that isn&#x27;t `/api/...` or a file.
   - Plain HTML/CSS/JS is fine. A framework works too, as long as it builds to static files. Put the build output in `web/`.
   - Until the server is running, work from mock JSON files with exactly the shapes below.
 
-## API contract (don&#39;t change it without telling the server teammate)
+## API contract (don&#x27;t change it without telling the server teammate)
 
 ```
-GET  /api/passe          → [ PastExhibit, ... ]  sorted by annee
-GET  /api/futur          → { &quot;memoire_collective&quot;: 0..1, &quot;etapes&quot;: [ Step, ... ] }
-GET  /api/futur/:annee   → Step
+GET  /api/passe          &#8594; [ PastExhibit, ... ]  sorted by annee
+GET  /api/futur          &#8594; { &quot;memoire_collective&quot;: 0..1, &quot;etapes&quot;: [ Step, ... ],
+                             &quot;derniers_votes&quot;: [ RecentVote, ... ] }
+GET  /api/futur/:annee   &#8594; Step
 POST /api/futur/:annee   body {&quot;choix&quot;:&quot;a&quot;}  (Content-Type: application/json)
-                         → the updated Step
+                         &#8594; the updated Step; the chosen option also carries its chemin
                          errors: 400 bad choice &#183; 404 unknown year &#183; 429 voting too fast
-GET  /api/expo/:id       → PastExhibit or FutureOption
+GET  /api/expo/:id       &#8594; PastExhibit or FutureOption
 ```
 
 ```json
 PastExhibit:  { &quot;id&quot;: &quot;smartphone-2007&quot;, &quot;annee&quot;: 2007, &quot;aile&quot;: &quot;innovation&quot;,
-                &quot;titre&quot;: &quot;Le smartphone&quot;, &quot;texte&quot;: &quot;…&quot;, &quot;image&quot;: null }
+                &quot;titre&quot;: &quot;Le smartphone&quot;, &quot;texte&quot;: &quot;&#8230;&quot;, &quot;image&quot;: null }
 
 Step:         { &quot;annee&quot;: 2030, &quot;options&quot;: [ FutureOption, FutureOption, FutureOption ] }
 
 FutureOption: { &quot;id&quot;: &quot;fusion-2030&quot;, &quot;annee&quot;: 2030, &quot;lettre&quot;: &quot;a&quot;, &quot;aile&quot;: &quot;innovation&quot;,
                 &quot;titre&quot;: &quot;La premi&#232;re centrale &#224; fusion&quot;,
-                &quot;texte_efface&quot;: &quot;En 2░30, une &#233;t▓ile mini█ture a allum&#233;…&quot;,
+                &quot;texte_efface&quot;: &quot;En 2&#9617;30, une &#233;t&#9619;ile mini&#9608;ture a allum&#233;&#8230;&quot;,
                 &quot;votes&quot;: 31, &quot;part&quot;: 0.31, &quot;clarte&quot;: 0.65, &quot;chemin&quot;: null }
+
+RecentVote:   { &quot;annee&quot;: 2042, &quot;lettre&quot;: &quot;b&quot;, &quot;titre&quot;: &quot;Des traces de vie sur Europe&quot;,
+                &quot;source&quot;: &quot;terminal&quot;, &quot;il_y_a_s&quot;: 8 }
 ```
 
-- `part` is this option&#39;s share of the step&#39;s votes (0..1).
+- `part` is this option&#x27;s share of the step&#x27;s votes (0..1).
 - `clarte` is the clarity as defined above.
-- `chemin` is an array of 3 strings for the leading option, `null` for the others.
+- `votes` is the option&#x27;s current weight, rounded: its starting votes plus the real votes, each faded by its age.
+- `chemin` is an array of 3 strings for the leading option, `null` for the others. In the response to a vote, the option just chosen has its chemin too.
+- `derniers_votes` holds the last 8 votes, newest first. `source` is `&quot;terminal&quot;` (curl) or `&quot;site&quot;`, and `il_y_a_s` is how many seconds ago.
 - `memoire_collective` is the average `clarte` of all 15 future options. Show it in the header, as in &quot;M&#233;moire collective : 41 %&quot;.
-- The server seeds a few starting votes, so nothing is empty at launch.
+- The server starts each option at 2 to 5 votes, so nothing is empty at launch.
 
 ## Content (one person writes it now)
 
@@ -119,16 +128,16 @@ All the content lives in one file, `data/musee.json`, which the server reads:
 ```json
 {
   &quot;passe&quot;: [ { &quot;id&quot;, &quot;annee&quot;, &quot;aile&quot;, &quot;titre&quot;, &quot;texte&quot;, &quot;image&quot; } ],
-  &quot;futur&quot;: [ { &quot;annee&quot;: 2030, &quot;options&quot;: [ { &quot;id&quot;, &quot;lettre&quot;, &quot;aile&quot;, &quot;titre&quot;, &quot;texte&quot;, &quot;chemin&quot;: [&quot;…&quot;,&quot;…&quot;,&quot;…&quot;] } ] } ]
+  &quot;futur&quot;: [ { &quot;annee&quot;: 2030, &quot;options&quot;: [ { &quot;id&quot;, &quot;lettre&quot;, &quot;aile&quot;, &quot;titre&quot;, &quot;texte&quot;, &quot;chemin&quot;: [&quot;&#8230;&quot;,&quot;&#8230;&quot;,&quot;&#8230;&quot;] } ] } ]
 }
 ```
 
-- **Length limits** (the terminal version is 80 columns wide): `titre` 40 characters at most, `texte` 280 characters (2–3 sentences), each `chemin` step 60 characters.
+- **Length limits** (the terminal version is 80 columns wide): `titre` 40 characters at most, `texte` 280 characters (2&#8211;3 sentences), each `chemin` step 60 characters.
 - **All visible text is in French.**
-- **Past:** about 12 real achievements from 2006–2026, roughly 4 per wing, chosen from all over the world. Check every date before using it. Candidates:
-  - Innovations: smartphone (2007), M-Pesa mobile money in Kenya (2007), first landing of a reusable orbital rocket (2015), Zipline&#39;s drone delivery of blood in Rwanda (2016), mRNA vaccines (2020), generative AI for the public (2022).
+- **Past:** about 12 real achievements from 2006&#8211;2026, roughly 4 per wing, chosen from all over the world. Check every date before using it. Candidates:
+  - Innovations: smartphone (2007), M-Pesa mobile money in Kenya (2007), first landing of a reusable orbital rocket (2015), Zipline&#x27;s drone delivery of blood in Rwanda (2016), mRNA vaccines (2020), generative AI for the public (2022).
   - Discoveries: Higgs boson (2012), CRISPR-Cas9, by Charpentier and Doudna (2012), gravitational waves (detected 2015), first image of a black hole (2019), AlphaFold predicts protein structures (2020), first James Webb images (2022).
-  - Adventures: Baumgartner&#39;s stratospheric jump (2012), Solar Impulse 2 flies round the world on solar power (2016), Thai cave rescue (2018), Chang&#39;e 4 lands on the far side of the Moon (2019), Ingenuity&#39;s first flight on Mars (2021), Chandrayaan-3 lands near the Moon&#39;s south pole (2023).
+  - Adventures: Baumgartner&#x27;s stratospheric jump (2012), Solar Impulse 2 flies round the world on solar power (2016), Thai cave rescue (2018), Chang&#x27;e 4 lands on the far side of the Moon (2019), Ingenuity&#x27;s first flight on Mars (2021), Chandrayaan-3 lands near the Moon&#x27;s south pole (2023).
 - **Future:** 5 steps &#215; 3 options = 15 invented achievements, one per wing at each step. They should be hopeful and plausible, set all over the world, and each one needs its 3-step `chemin`.
 - **Images:** optional. Use our own, or free-licensed images with credit, stored in `web/img/`.
 - **No shocking content, and no free text from visitors anywhere.**
@@ -139,13 +148,13 @@ All the content lives in one file, `data/musee.json`, which the server reads:
   - the past in warm colours, sharp;
   - the 2026 line as a glowing portal;
   - the future in night blue and cyan, with faded cards.
-- Show faded text in a monospace font, so ░▒▓█ line up.
+- Show faded text in a monospace font, so &#9617;&#9618;&#9619;&#9608; line up.
 - **Accessible to as many people as possible**, since the subject asks for it:
   - keyboard navigation and good contrast;
   - `lang=&quot;fr&quot;`;
   - `prefers-reduced-motion` skips the animations;
   - screen-reader labels such as &#171; Souvenir effac&#233; &#224; 63 % &#187;.
-- **On phones,** the three lanes stack into one column, and each card carries its wing&#39;s colour.
+- **On phones,** the three lanes stack into one column, and each card carries its wing&#x27;s colour.
 
 ## Constraints and priorities
 
@@ -154,8 +163,7 @@ All the content lives in one file, `data/musee.json`, which the server reads:
   1. `/futur` voting working end to end with the server;
   2. the `/musee` corridor;
   3. the `/passe` intro animation;
-  4. the entrance prompt, `/futur/bilan` and polish.
-</pre>
+  4. the entrance prompt, `/futur/bilan` and polish.</pre>
 </main>
 <script>
 {

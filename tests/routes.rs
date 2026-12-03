@@ -22,7 +22,7 @@ fn dossier_tmp(nom: &str) -> PathBuf {
 fn test_app(nom: &str) -> Router {
     let d = dossier_tmp(nom);
     let musee = Musee::charger(Path::new("data/musee.json")).unwrap();
-    let votes = VoteStore::ouvrir(d.join("votes.json"), &musee);
+    let votes = VoteStore::ouvrir(d.join("votes.json"));
     app(AppState { musee: Arc::new(musee), votes: Arc::new(votes), web_dir: d.join("web") })
 }
 
@@ -261,4 +261,47 @@ async fn texte_curl_jamais_compresse() {
     assert_eq!(st, StatusCode::OK);
     assert!(h.get("content-encoding").is_none());
     assert!(corps.contains("Mnémosyne 2046"));
+}
+
+async fn api_futur(app: &Router) -> Value {
+    let (_, _, corps) = envoyer(app, get("/api/futur")).await;
+    serde_json::from_str(&corps).unwrap()
+}
+
+#[tokio::test]
+async fn vote_curl_apparait_dans_derniers_votes() {
+    let app = test_app("journal-curl");
+    envoyer(&app, post_form("/futur/2034", "choix=c", "7.7.7.1")).await;
+    let d = &api_futur(&app).await["derniers_votes"][0];
+    assert_eq!((d["annee"].as_u64(), d["lettre"].as_str(), d["source"].as_str()), (Some(2034), Some("c"), Some("terminal")));
+    assert!(d["il_y_a_s"].as_u64().unwrap() < 5);
+}
+
+#[tokio::test]
+async fn vote_du_site_apparait_comme_site() {
+    let app = test_app("journal-site");
+    envoyer(&app, post_json("/api/futur/2030", r#"{"choix":"b"}"#, "7.7.7.2")).await;
+    assert_eq!(api_futur(&app).await["derniers_votes"][0]["source"], "site");
+}
+
+#[tokio::test]
+async fn vote_api_revele_le_chemin_choisi() {
+    let app = test_app("revele");
+    // An option that stays behind the leader even with one more vote, so its chemin can only come from the reveal.
+    let f = api_futur(&app).await;
+    let (annee, lettre) = f["etapes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find_map(|e| {
+            let opts = e["options"].as_array().unwrap();
+            let max = opts.iter().map(|o| o["votes"].as_u64().unwrap()).max().unwrap();
+            opts.iter().find(|o| o["votes"].as_u64().unwrap() + 1 < max).map(|o| (e["annee"].as_u64().unwrap(), o["lettre"].as_str().unwrap().to_string()))
+        })
+        .expect("une option minoritaire");
+    let (st, _, corps) = envoyer(&app, post_json(&format!("/api/futur/{annee}"), &format!(r#"{{"choix":"{lettre}"}}"#), "7.7.7.3")).await;
+    assert_eq!(st, StatusCode::OK);
+    let v: Value = serde_json::from_str(&corps).unwrap();
+    let o = v["options"].as_array().unwrap().iter().find(|o| o["lettre"] == lettre.as_str()).unwrap();
+    assert!(o["clarte"].as_f64().unwrap() < 1.0 && o["chemin"].is_array(), "{o}");
 }
