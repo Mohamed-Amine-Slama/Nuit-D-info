@@ -1,0 +1,499 @@
+use super::{LARGEUR, barre, centre, couleur, couleur_aile, gras, largeur, pad, tronque, wrap};
+use crate::efface::fnv1a;
+use crate::musee::{ANNEES_FUTUR, Aile, Musee, Passe};
+use crate::votes::{EtapeVue, FuturVue, OptionVue};
+use std::collections::BTreeMap;
+
+const GRIS: u8 = 244;
+const PORTAIL: u8 = 51;
+const CMD: u8 = 156;
+const DEGRADE: [u8; 6] = [159, 51, 45, 39, 33, 63];
+const PITCH: [&str; 3] = [
+    "De retour de 2046, on a rapporté les réussites de l'Humanité.",
+    "Mais ces souvenirs du futur s'effacent : seuls ceux qu'on choisit restent.",
+    "Un musée ouvert à toutes et tous, même sans navigateur.",
+];
+
+fn glyphe(c: char) -> [&'static str; 5] {
+    match c {
+        'M' => ["█   █", "██ ██", "█ █ █", "█   █", "█   █"],
+        'N' => ["█   █", "██  █", "█ █ █", "█  ██", "█   █"],
+        'E' => ["█████", "█    ", "████ ", "█    ", "█████"],
+        'O' => [" ███ ", "█   █", "█   █", "█   █", " ███ "],
+        'S' => [" ████", "█    ", " ███ ", "    █", "████ "],
+        _ => ["█   █", " █ █ ", "  █  ", "  █  ", "  █  "], // Y
+    }
+}
+
+/// "MNÉMOSYNE" in block letters, 61 columns, with the accent on the É drawn on its own row.
+fn banniere_brute() -> Vec<String> {
+    let mot: Vec<char> = "MNEMOSYNE".chars().collect();
+    let marge = " ".repeat((LARGEUR - 61) / 2);
+    let mut rangs = vec![format!("{marge}{}  ▄▀", " ".repeat(2 * 7))];
+    for r in 0..5 {
+        rangs.push(format!("{marge}{}", mot.iter().map(|c| glyphe(*c)[r]).collect::<Vec<_>>().join("  ")));
+    }
+    rangs
+}
+
+fn colore_banniere(rangs: &[String]) -> Vec<String> {
+    rangs.iter().zip(DEGRADE).map(|(l, c)| couleur(c, l)).collect()
+}
+
+fn banniere() -> Vec<String> {
+    colore_banniere(&banniere_brute())
+}
+
+/// Every non-space char becomes noise unless its fixed threshold is under `clarte` (so 1.0 gives the original back).
+fn brouille(ligne: &str, clarte: f64, rang: usize) -> String {
+    ligne
+        .chars()
+        .enumerate()
+        .map(|(i, c)| {
+            let h = fnv1a(&[rang as u8, (i & 0xff) as u8, (i >> 8) as u8]);
+            if c == ' ' || ((h % 1000) as f64 / 1000.0) < clarte { c } else { ['░', '▒', '▓'][((h >> 32) % 3) as usize] }
+        })
+        .collect()
+}
+
+/// Time travel: the only screen that redraws in place (\r and cursor-up), about 2.7 s, ending on the clean banner.
+pub fn voyage(base: &str) -> Vec<(u64, String)> {
+    let mut f = vec![(0, format!("\n  {}\n", couleur(GRIS, "> n'importe quoi_")))];
+    for (i, annee) in (2026..=2046).enumerate() {
+        f.push((if i == 0 { 300 } else { 50 }, format!("\r  {} {}", couleur(PORTAIL, "⟳ voyage temporel…"), gras(&annee.to_string()))));
+    }
+    f.push((200, format!("\n  {}\n\n", couleur(PORTAIL, "░▒▓█ connexion établie · année 2046 █▓▒░"))));
+    let brute = banniere_brute();
+    for k in 0..=8 {
+        let rangs: Vec<String> = brute.iter().enumerate().map(|(r, l)| brouille(l, k as f64 / 8.0, r)).collect();
+        let remonte = if k == 0 { String::new() } else { format!("\x1b[{}A", rangs.len()) };
+        f.push((if k == 0 { 0 } else { 120 }, format!("{remonte}{}\n", colore_banniere(&rangs).join("\n"))));
+    }
+    let mut fin = vec![
+        String::new(),
+        centre(&gras(&couleur(PORTAIL, "Mnémosyne 2046 · bienvenue dans vos souvenirs du futur")), LARGEUR),
+        String::new(),
+        format!("  {}", gras("La suite, c'est vous qui la choisissez :")),
+    ];
+    commande(&mut fin, "curl -sL ", &format!("{base}/futur"));
+    f.push((250, fin.join("\n") + "\n\n"));
+    f
+}
+
+fn pct(f: f64) -> u32 {
+    (f * 100.0).round() as u32
+}
+
+fn titre(t: &str, c: u8) -> String {
+    let reste = 76usize.saturating_sub(largeur(t) + 4);
+    format!("  {}", gras(&couleur(c, &format!("━━ {t} {}", "━".repeat(reste)))))
+}
+
+fn portail() -> String {
+    let label = " 2026 · AUJOURD'HUI ";
+    let n = (76 - largeur(label)) / 2;
+    format!("  {}", gras(&couleur(PORTAIL, &format!("{}{label}{}", "═".repeat(n), "═".repeat(n)))))
+}
+
+/// A command on one line, or split with a shell continuation when the address is too long.
+fn commande(l: &mut Vec<String>, avant: &str, url: &str) {
+    let une = format!("{avant}{url}");
+    if largeur(&une) + 2 <= LARGEUR {
+        l.push(format!("  {}", couleur(CMD, &une)));
+    } else {
+        l.push(format!("  {}", couleur(CMD, &format!("{avant}\\"))));
+        l.push(format!("      {}", couleur(CMD, url)));
+    }
+}
+
+fn memoire_ligne(m: f64) -> String {
+    format!("  {}  {}  {}", gras("Mémoire collective"), couleur(PORTAIL, &barre(m, 30)), gras(&format!("{} %", pct(m))))
+}
+
+fn gris_clarte(c: f64) -> u8 {
+    if c >= 0.66 { 252 } else if c >= 0.33 { 246 } else { 240 }
+}
+
+fn etat_souvenir(c: f64) -> String {
+    if c >= 1.0 {
+        couleur(120, "✓ souvenir net : c'est l'avenir le plus choisi")
+    } else {
+        couleur(GRIS, &format!("souvenir effacé à {} %", 100 - pct(c)))
+    }
+}
+
+fn art(a: Aile) -> [&'static str; 5] {
+    match a {
+        Aile::Innovation => ["   .---.", "  ( ~~~ )", "   \\   /", "    |=|", "    '-'"],
+        Aile::Decouverte => ["          *", "     ___ /", "    [___]==o", "     /  \\", "    /    \\"],
+        Aile::Aventure => ["     /\\", "    /  \\", "    |()|", "   /|  |\\", "    ^^^^"],
+    }
+}
+
+pub fn commandes(base: &str) -> Vec<String> {
+    let rangs = [
+        ("/passe", "La frise du passé · 2006 → 2026"),
+        ("/futur", "L'avenir en 5 étapes, et les votes"),
+        ("/futur/2030", "Une étape : 3 avenirs, à vous de choisir"),
+        ("/futur/bilan", "Le futur que les visiteurs ont choisi"),
+        ("/musee", "Le couloir du musée, de 2006 à 2046"),
+        ("/expo/fusion-2038", "Un souvenir en détail"),
+        ("/voyage", "Le voyage dans le temps (animation, en direct)"),
+    ];
+    let mut l = vec![
+        titre("COMMANDES", 250),
+        format!("  Adresse  {}", couleur(CMD, base)),
+        format!("  {}", couleur(GRIS, "Ajoutez un chemin à l'adresse :  curl -sL ADRESSE/chemin")),
+        String::new(),
+    ];
+    for (c, d) in rangs {
+        l.push(format!("  {}{d}", couleur(CMD, &pad(c, 20))));
+    }
+    l.push(String::new());
+    l.push(format!("  {}", gras("VOTER POUR UN AVENIR")));
+    commande(&mut l, "curl -sL -d \"choix=a\" ", &format!("{base}/futur/2030"));
+    l.push(String::new());
+    l
+}
+
+pub fn accueil(memoire: f64, base: &str) -> Vec<String> {
+    let mut l = vec![
+        String::new(),
+        format!("  {}", couleur(GRIS, "> n'importe quoi_")),
+        format!("  {}", couleur(PORTAIL, "░▒▓█ connexion établie · année 2046 █▓▒░")),
+        String::new(),
+    ];
+    l.extend(banniere());
+    l.push(String::new());
+    l.push(centre(&format!("{} {}", gras(&couleur(PORTAIL, "Mnémosyne 2046")), couleur(GRIS, "· le musée des souvenirs du futur")), LARGEUR));
+    l.push(String::new());
+    l.extend(PITCH.iter().map(|p| format!("  {}", couleur(252, p))));
+    l.push(String::new());
+    l.push(memoire_ligne(memoire));
+    l.push(String::new());
+    l.extend(commandes(base));
+    l
+}
+
+pub fn passe(m: &Musee, base: &str) -> Vec<String> {
+    let mut l = vec![
+        String::new(),
+        titre("LA FRISE DU PASSÉ · 2006 → 2026", 214),
+        format!("  {}", couleur(GRIS, "Ce qui s'est vraiment passé. Ces souvenirs-là sont nets : ils sont réels.")),
+        String::new(),
+    ];
+    for p in &m.passe {
+        let c = couleur_aile(p.aile);
+        l.push(format!("  {} {} {}  {}", gras(&p.annee.to_string()), couleur(c, "━━◆"), couleur(c, p.aile.libelle()), gras(&p.titre)));
+        for t in wrap(&p.texte, 68) {
+            l.push(format!("       {}  {}", couleur(240, "┃"), couleur(250, &t)));
+        }
+        l.push(format!("       {}", couleur(240, "┃")));
+    }
+    l.push(portail());
+    l.push(String::new());
+    l.push(format!("  {}", gras("La suite n'est pas encore écrite. C'est à vous de la choisir :")));
+    commande(&mut l, "curl -sL ", &format!("{base}/futur"));
+    l.push(String::new());
+    l
+}
+
+fn rang_option(o: &OptionVue) -> String {
+    let meneur = o.chemin.is_some();
+    let t = pad(&tronque(&o.titre, 34), 34);
+    let t = if meneur { gras(&couleur(couleur_aile(o.aile), &t)) } else { couleur(gris_clarte(o.clarte), &t) };
+    let etoile = if meneur { couleur(220, " ★") } else { String::new() };
+    format!("   {}) {t} {}  {:>3} %{etoile}", o.lettre, couleur(couleur_aile(o.aile), &barre(o.part, 20)), pct(o.part))
+}
+
+pub fn futur(v: &FuturVue, base: &str) -> Vec<String> {
+    let mut l = vec![
+        String::new(),
+        titre("L'AVENIR · 2026 → 2046", 45),
+        "  Cinq étapes, trois avenirs possibles à chaque fois. Chaque choix est un vote :".to_string(),
+        "  les avenirs choisis restent nets, ceux qu'on oublie s'effacent.".to_string(),
+        String::new(),
+        memoire_ligne(v.memoire_collective),
+        String::new(),
+    ];
+    for (i, e) in v.etapes.iter().enumerate() {
+        l.push(format!("  {} {}", gras(&e.annee.to_string()), couleur(240, &format!("· étape {}/5 {}", i + 1, "─".repeat(60)))));
+        l.extend(e.options.iter().map(rang_option));
+        l.push(String::new());
+    }
+    l.push(format!("  {}", gras("Voir une étape et voter :")));
+    commande(&mut l, "curl -sL ", &format!("{base}/futur/2030"));
+    l.push(String::new());
+    l
+}
+
+pub fn etape(e: &EtapeVue, base: &str) -> Vec<String> {
+    let rang = ANNEES_FUTUR.iter().position(|a| *a == e.annee).map_or(0, |i| i + 1);
+    let mut l = vec![
+        String::new(),
+        titre(&format!("{} · ÉTAPE {rang}/5", e.annee), 45),
+        "  Trois avenirs possibles. Lequel voulez-vous garder en mémoire ?".to_string(),
+        String::new(),
+    ];
+    for o in &e.options {
+        let c = couleur_aile(o.aile);
+        let etoile = if o.chemin.is_some() { couleur(220, " ★") } else { String::new() };
+        l.push(format!(
+            "  {}) {} {}  {:>3} %{etoile}",
+            gras(&o.lettre.to_string()),
+            couleur(c, &pad(&format!("◆ {}", o.aile.libelle()), 22)),
+            couleur(c, &barre(o.part, 20)),
+            pct(o.part)
+        ));
+        l.push(format!("     {}", gras(&couleur(c, &o.titre))));
+        let g = if o.clarte >= 1.0 { 252 } else { GRIS };
+        l.extend(wrap(&o.texte_efface, 72).iter().map(|t| format!("     {}", couleur(g, t))));
+        l.push(format!("     {}", etat_souvenir(o.clarte)));
+        if let Some(ch) = &o.chemin {
+            l.push(format!("     {}", gras("LE CHEMIN · ce qu'on peut commencer dès 2026")));
+            l.extend(ch.iter().enumerate().map(|(k, s)| format!("       {}. {s}", k + 1)));
+        }
+        l.push(String::new());
+    }
+    l.push(format!("  {}", gras("VOTER  (remplacez a par b ou c)")));
+    commande(&mut l, "curl -sL -d \"choix=a\" ", &format!("{base}/futur/{}", e.annee));
+    match ANNEES_FUTUR.iter().find(|a| **a > e.annee) {
+        Some(suivante) => {
+            l.push(format!("  {}", couleur(GRIS, "Étape suivante :")));
+            commande(&mut l, "curl -sL ", &format!("{base}/futur/{suivante}"));
+        }
+        None => {
+            l.push(format!("  {}", couleur(GRIS, "Le futur choisi par tous :")));
+            commande(&mut l, "curl -sL ", &format!("{base}/futur/bilan"));
+        }
+    }
+    l.push(String::new());
+    l
+}
+
+pub fn vote_ok(avant: &EtapeVue, apres: &EtapeVue, lettre: char, base: &str) -> Vec<String> {
+    let mut l = vec![String::new()];
+    let a = avant.options.iter().find(|o| o.lettre == lettre);
+    if let (Some(a), Some(b)) = (a, apres.options.iter().find(|o| o.lettre == lettre)) {
+        l.push(format!("  {} {}", gras(&couleur(120, "✓ Vote enregistré :")), gras(&format!("{}) {}", b.lettre, b.titre))));
+        l.push(format!("    {} % → {} %   {}", pct(a.part), pct(b.part), couleur(GRIS, "ce souvenir devient plus net pour tout le monde")));
+        l.push(format!("    {}", couleur(GRIS, "Visible aussi sur le site :")));
+        l.push(format!("    {}", couleur(CMD, &format!("{base}/futur/{}", apres.annee))));
+    }
+    l.extend(etape(apres, base));
+    l
+}
+
+pub fn erreur(titre_erreur: &str, detail: &str, base: &str) -> Vec<String> {
+    let mut l = vec![String::new(), format!("  {}", gras(&couleur(203, &format!("✗ {titre_erreur}"))))];
+    l.extend(wrap(detail, 74).iter().map(|t| format!("    {t}")));
+    l.push(String::new());
+    l.extend(commandes(base));
+    l
+}
+
+pub fn bilan(v: &FuturVue, base: &str) -> Vec<String> {
+    let mut l = vec![
+        String::new(),
+        titre("LE FUTUR QUE LES VISITEURS ONT CHOISI", 170),
+        "  À chaque étape, l'avenir le plus choisi. C'est lui qui reste net.".to_string(),
+        String::new(),
+        memoire_ligne(v.memoire_collective),
+        String::new(),
+    ];
+    for e in &v.etapes {
+        let Some(o) = e.options.iter().find(|o| o.chemin.is_some()) else { continue };
+        let c = couleur_aile(o.aile);
+        l.push(format!("  {} {} {}  {}", gras(&e.annee.to_string()), couleur(c, "━━◆"), gras(&couleur(c, &o.titre)), couleur(GRIS, &format!("{} %", pct(o.part)))));
+        for (k, s) in o.chemin.iter().flatten().enumerate() {
+            l.push(format!("       {}  {}. {s}", couleur(240, "┃"), k + 1));
+        }
+        l.push(format!("       {}", couleur(240, "┃")));
+    }
+    l.push(format!("  {}", gras("Pas d'accord ? Changez l'avenir :")));
+    commande(&mut l, "curl -sL ", &format!("{base}/futur"));
+    l.push(String::new());
+    l
+}
+
+pub fn musee(m: &Musee, v: &FuturVue) -> Vec<String> {
+    const COL: usize = 22;
+    let ailes = [Aile::Innovation, Aile::Decouverte, Aile::Aventure];
+    let rang = |annee: &str, cellules: [String; 3]| format!("  {annee}   {}", cellules.join("  "));
+    let mut l = vec![String::new(), titre("LE COULOIR DU MUSÉE · 2006 → 2046", 250), String::new()];
+    l.push(format!("  {}  {}", gras("ANNÉE"), ailes.map(|a| gras(&couleur(couleur_aile(a), &pad(a.libelle(), COL)))).join("  ")));
+    l.push(format!("  {}", couleur(240, &format!("{}  {}", "─".repeat(5), ["─".repeat(COL), "─".repeat(COL), "─".repeat(COL)].join("  ")))));
+    let mut par_annee: BTreeMap<u16, [Vec<&str>; 3]> = BTreeMap::new();
+    for p in &m.passe {
+        let i = ailes.iter().position(|a| *a == p.aile).unwrap_or(0);
+        par_annee.entry(p.annee).or_default()[i].push(&p.titre);
+    }
+    for (annee, voies) in &par_annee {
+        let n = voies.iter().map(Vec::len).max().unwrap_or(0);
+        for k in 0..n {
+            let cellules = [0, 1, 2].map(|i| match voies[i].get(k) {
+                Some(t) => couleur(couleur_aile(ailes[i]), &pad(&tronque(t, COL), COL)),
+                None => pad(&if k == 0 { couleur(238, "·") } else { String::new() }, COL),
+            });
+            l.push(rang(&if k == 0 { gras(&annee.to_string()) } else { "    ".to_string() }, cellules));
+        }
+    }
+    l.push(portail());
+    for e in &v.etapes {
+        let cellules = [0, 1, 2].map(|i| match e.options.get(i) {
+            Some(o) => {
+                let t = format!("{} {:>3}%", pad(&tronque(&o.titre, COL - 5), COL - 5), pct(o.part));
+                if o.chemin.is_some() { gras(&couleur(252, &t)) } else { couleur(gris_clarte(o.clarte), &t) }
+            }
+            None => pad("", COL),
+        });
+        l.push(rang(&gras(&e.annee.to_string()), cellules));
+    }
+    l.push(String::new());
+    l.push(format!("  {}", couleur(GRIS, "Plus un avenir est choisi, plus il reste net. % = votes des visiteurs.")));
+    l.push(String::new());
+    l
+}
+
+pub fn expo_passe(p: &Passe) -> Vec<String> {
+    let c = couleur_aile(p.aile);
+    let mut l = vec![String::new(), titre(&format!("SOUVENIR · {} · {}", p.annee, p.aile.libelle()), c), String::new()];
+    l.extend(art(p.aile).iter().map(|a| format!("    {}", couleur(c, a))));
+    l.push(String::new());
+    l.push(format!("  {}", gras(&p.titre)));
+    l.extend(wrap(&p.texte, 76).iter().map(|t| format!("  {}", couleur(252, t))));
+    l.push(String::new());
+    l.push(format!("  {}", couleur(120, "✓ Souvenir réel : celui-là ne s'efface pas.")));
+    l.push(String::new());
+    l
+}
+
+pub fn expo_futur(o: &OptionVue, base: &str) -> Vec<String> {
+    let c = couleur_aile(o.aile);
+    let mut l = vec![String::new(), titre(&format!("SOUVENIR DU FUTUR · {} · {}", o.annee, o.aile.libelle()), c), String::new()];
+    l.extend(art(o.aile).iter().map(|a| format!("    {}", couleur(c, a))));
+    l.push(String::new());
+    l.push(format!("  {}", gras(&couleur(c, &o.titre))));
+    let g = if o.clarte >= 1.0 { 252 } else { GRIS };
+    l.extend(wrap(&o.texte_efface, 76).iter().map(|t| format!("  {}", couleur(g, t))));
+    l.push(String::new());
+    l.push(format!("  Mémoire du souvenir  {}  {} %", couleur(c, &barre(o.clarte, 20)), pct(o.clarte)));
+    l.push(format!("  {}", etat_souvenir(o.clarte)));
+    if let Some(ch) = &o.chemin {
+        l.push(String::new());
+        l.push(format!("  {}", gras("LE CHEMIN · ce qu'on peut commencer dès 2026")));
+        l.extend(ch.iter().enumerate().map(|(k, s)| format!("    {}. {s}", k + 1)));
+    }
+    l.push(String::new());
+    l.push(format!("  {}", gras("Vous vous en souvenez ? Votez pour lui :")));
+    commande(&mut l, &format!("curl -sL -d \"choix={}\" ", o.lettre), &format!("{base}/futur/{}", o.annee));
+    l.push(String::new());
+    l
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::terminal::strip_ansi;
+    use crate::votes::VoteStore;
+    use std::path::Path;
+
+    const BASE: &str = "https://mnemosyne-2046-production.up.railway.app";
+
+    fn verifie(lignes: &[String]) {
+        assert!(!lignes.is_empty());
+        for l in lignes {
+            let p = strip_ansi(l);
+            assert!(largeur(l) <= 80, "trop large ({}) : {p}", largeur(l));
+            assert!(!p.contains('\r') && !p.contains('\n'), "{p}");
+            let b = p.as_bytes();
+            for i in 1..b.len() {
+                assert!(!(b[i - 1] == b'<' && b[i].is_ascii_alphabetic()), "balise HTML ? {p}");
+            }
+        }
+    }
+
+    fn ctx(nom: &str) -> (Musee, VoteStore) {
+        let m = Musee::charger(Path::new("data/musee.json")).unwrap();
+        let n = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+        let v = VoteStore::ouvrir(std::env::temp_dir().join(format!("mnemo-ecrans-{nom}-{n}/votes.json")), &m);
+        (m, v)
+    }
+
+    fn texte(lignes: &[String]) -> String {
+        lignes.iter().map(|l| strip_ansi(l).trim().to_string()).collect::<Vec<_>>().join(" ")
+    }
+
+    #[test]
+    fn tous_les_ecrans_80_colonnes() {
+        let (m, v) = ctx("80");
+        let f = v.vue_futur(&m);
+        verifie(&accueil(f.memoire_collective, BASE));
+        verifie(&commandes(BASE));
+        verifie(&passe(&m, BASE));
+        verifie(&futur(&f, BASE));
+        verifie(&bilan(&f, BASE));
+        verifie(&musee(&m, &f));
+        verifie(&erreur("Ce souvenir n'existe pas (encore).", "Essayez une des commandes ci-dessous.", BASE));
+        for e in &f.etapes {
+            verifie(&etape(e, BASE));
+            verifie(&vote_ok(e, e, 'b', BASE));
+            for o in &e.options {
+                verifie(&expo_futur(o, BASE));
+            }
+        }
+        for p in &m.passe {
+            verifie(&expo_passe(p));
+        }
+    }
+
+    #[test]
+    fn accueil_contenu() {
+        let t = texte(&accueil(0.41, BASE));
+        for attendu in [
+            "De retour de 2046, on a rapporté les réussites de l'Humanité.",
+            "Mais ces souvenirs du futur s'effacent : seuls ceux qu'on choisit restent.",
+            "Un musée ouvert à toutes et tous, même sans navigateur.",
+            "Mnémosyne 2046",
+            "/futur",
+            "choix=a",
+            "41 %",
+        ] {
+            assert!(t.contains(attendu), "manque « {attendu} » dans : {t}");
+        }
+    }
+
+    #[test]
+    fn etape_texte_efface_identique_api() {
+        let (m, v) = ctx("efface");
+        for e in v.vue_futur(&m).etapes {
+            let t = texte(&etape(&e, BASE));
+            for o in &e.options {
+                let attendu = o.texte_efface.split_whitespace().collect::<Vec<_>>().join(" ");
+                assert!(t.contains(&attendu), "texte_efface absent pour {}", o.id);
+            }
+        }
+    }
+
+    #[test]
+    fn voyage_finit_net_en_3s() {
+        let f = voyage(BASE);
+        assert!(f.iter().map(|(ms, _)| ms).sum::<u64>() <= 3000);
+        let tout = strip_ansi(&f.iter().map(|(_, s)| s.as_str()).collect::<String>());
+        for rang in banniere_brute() {
+            assert!(tout.contains(&rang), "bannière finale incomplète : {rang}");
+        }
+        for l in tout.split(['\n', '\r']) {
+            assert!(largeur(l) <= 80, "trop large : {l}");
+        }
+        assert!(tout.contains("/futur"));
+    }
+
+    #[test]
+    fn vote_ok_montre_avant_apres() {
+        let (m, v) = ctx("voteok");
+        let e = v.vue_etape(&m, 2030).unwrap();
+        let t = texte(&vote_ok(&e, &e, 'a', BASE));
+        assert!(t.contains("Vote enregistré") && t.contains('→'), "{t}");
+    }
+}

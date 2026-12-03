@@ -1,0 +1,6 @@
+target
+.remember
+.superpowers
+docs
+data/votes.json
+data/*.tmp
