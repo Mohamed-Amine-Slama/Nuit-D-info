@@ -11,6 +11,7 @@ use musee::Musee;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::PathBuf;
 use std::sync::Arc;
+use tower_http::CompressionLevel;
 use tower_http::compression::CompressionLayer;
 use tower_http::compression::predicate::{DefaultPredicate, NotForContentType, Predicate};
 use votes::VoteStore;
@@ -23,9 +24,12 @@ pub struct AppState {
 }
 
 pub fn app(state: AppState) -> Router {
-    // Brotli (quality 4) or gzip, as the client asks. curl screens stay plain: curl only asks with --compressed,
-    // and a compressor would hold back the animated lines instead of sending each one as it comes.
-    let compression = CompressionLayer::new().compress_when(DefaultPredicate::new().and(NotForContentType::const_new("text/plain")));
+    // Brotli or gzip, as the client asks. Level 5: Brotli 5 beats gzip on our JSON and on a 130 KB JS bundle at gzip's
+    // speed, while tower-http's default Brotli 4 loses to gzip. curl screens stay plain: curl only asks with
+    // --compressed, and a compressor would hold back the animated lines instead of sending each one as it comes.
+    let compression = CompressionLayer::new()
+        .quality(CompressionLevel::Precise(5))
+        .compress_when(DefaultPredicate::new().and(NotForContentType::const_new("text/plain")));
     Router::new().merge(api::routes()).merge(pages::routes()).fallback(pages::repli).layer(compression).with_state(state)
 }
 
