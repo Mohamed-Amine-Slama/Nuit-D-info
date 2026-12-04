@@ -11,9 +11,9 @@
 
                 [1m[38;5;51mMnémosyne 2046[0m[0m [38;5;244m· le musée des souvenirs du futur[0m
 
-  [38;5;252mDe retour de 2046, on a rapporté les réussites de l'Humanité.[0m
-  [38;5;252mMais ces souvenirs du futur s'effacent : seuls ceux qu'on choisit restent.[0m
-  [38;5;252mUn musée ouvert à toutes et tous, même sans navigateur.[0m
+  [38;5;51m┃[0m [38;5;252mDe retour de 2046, on a rapporté les réussites de l'Humanité.[0m
+  [38;5;51m┃[0m [38;5;252mMais ces souvenirs du futur s'effacent : seuls ceux qu'on choisit restent.[0m
+  [38;5;51m┃[0m [38;5;252mUn musée ouvert à toutes et tous, même sans navigateur.[0m
 
   [1mMémoire collective[0m  [38;5;51m██████████████████████░░░░░░░░[0m  [1m73 %[0m
 

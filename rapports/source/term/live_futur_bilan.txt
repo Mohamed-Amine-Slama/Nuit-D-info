@@ -4,25 +4,25 @@
 
   [1mMémoire collective[0m  [38;5;51m██████████████████████░░░░░░░░[0m  [1m73 %[0m
 
-  [1m2031[0m [38;5;214m━━◆[0m [1m[38;5;214mL'école et le travail en ligne pour tous[0m[0m  [38;5;244m50 %[0m
-       [38;5;240m┃[0m  1. Apprendre à apprendre seul, avec méthode
-       [38;5;240m┃[0m  2. Partager ses connaissances en ligne
-       [38;5;240m┃[0m  3. Aider un proche à se servir du numérique
+  [1m2031[0m [38;5;214m━━◆[0m [1m[38;5;214mL'école et le travail en ligne pour tous[0m[0m [38;5;214m██████░░░░░░[0m [38;5;244m 50 %[0m
+       [38;5;214m┃[0m  1. Apprendre à apprendre seul, avec méthode
+       [38;5;214m┃[0m  2. Partager ses connaissances en ligne
+       [38;5;214m┃[0m  3. Aider un proche à se servir du numérique
        [38;5;240m┃[0m
-  [1m2036[0m [38;5;214m━━◆[0m [1m[38;5;214mLe graphène rend l'eau de mer potable[0m[0m  [38;5;244m43 %[0m
-       [38;5;240m┃[0m  1. Ne jamais gaspiller l'eau du robinet
-       [38;5;240m┃[0m  2. S'intéresser à la chimie des matériaux
-       [38;5;240m┃[0m  3. Soutenir l'accès à l'eau dans le monde
+  [1m2036[0m [38;5;214m━━◆[0m [1m[38;5;214mLe graphène rend l'eau de mer potable   [0m[0m [38;5;214m█████░░░░░░░[0m [38;5;244m 43 %[0m
+       [38;5;214m┃[0m  1. Ne jamais gaspiller l'eau du robinet
+       [38;5;214m┃[0m  2. S'intéresser à la chimie des matériaux
+       [38;5;214m┃[0m  3. Soutenir l'accès à l'eau dans le monde
        [38;5;240m┃[0m
-  [1m2041[0m [38;5;214m━━◆[0m [1m[38;5;214mLes fermes verticales intelligentes[0m[0m  [38;5;244m44 %[0m
-       [38;5;240m┃[0m  1. Cultiver un potager, même sur un balcon
-       [38;5;240m┃[0m  2. Apprendre les bases de l'agronomie
-       [38;5;240m┃[0m  3. Manger local et de saison
+  [1m2041[0m [38;5;214m━━◆[0m [1m[38;5;214mLes fermes verticales intelligentes     [0m[0m [38;5;214m█████░░░░░░░[0m [38;5;244m 44 %[0m
+       [38;5;214m┃[0m  1. Cultiver un potager, même sur un balcon
+       [38;5;214m┃[0m  2. Apprendre les bases de l'agronomie
+       [38;5;214m┃[0m  3. Manger local et de saison
        [38;5;240m┃[0m
-  [1m2046[0m [38;5;45m━━◆[0m [1m[38;5;45mLa thérapie génique qui guérit tout[0m[0m  [38;5;244m45 %[0m
-       [38;5;240m┃[0m  1. Aimer la biologie et poser des questions
-       [38;5;240m┃[0m  2. Donner son sang et sa moelle osseuse
-       [38;5;240m┃[0m  3. Participer à une recherche comme volontaire
+  [1m2046[0m [38;5;45m━━◆[0m [1m[38;5;45mLa thérapie génique qui guérit tout     [0m[0m [38;5;45m█████░░░░░░░[0m [38;5;244m 45 %[0m
+       [38;5;45m┃[0m  1. Aimer la biologie et poser des questions
+       [38;5;45m┃[0m  2. Donner son sang et sa moelle osseuse
+       [38;5;45m┃[0m  3. Participer à une recherche comme volontaire
        [38;5;240m┃[0m
   [1mPas d'accord ? Changez l'avenir :[0m
   [38;5;156mcurl -sL https://mnemosyne-production-bb9beee5.up.railway.app/futur[0m
