@@ -49,7 +49,9 @@ export const pct = (x) => Math.round((Number(x) || 0) * 100);
 export const isFuture = (e) => e && typeof e.lettre === "string";
 /** Libellé lecteur d'écran du fondu, d'après clarte (jamais d'après le texte). */
 export const fadeLabel = (clarte) => (clarte >= 1 ? L("Souvenir net.", "Clear memory.") : L(`Souvenir effacé à ${100 - pct(clarte)} %.`, `Memory faded by ${100 - pct(clarte)} %.`));
-export const leaderOf = (step) => step.options.find((o) => Array.isArray(o.chemin)) || [...step.options].sort((a, b) => b.votes - a.votes)[0];
+/** En tête = souvenir net (clarte 1). Avoir un chemin ne suffit pas : juste après un vote, l'option choisie a aussi le sien. */
+export const isLead = (o) => Number(o.clarte) >= 1;
+export const leaderOf = (step) => step.options.find(isLead) || [...step.options].sort((a, b) => b.votes - a.votes)[0];
 
 export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -69,6 +71,34 @@ export const cheminBlock = (chemin, titre = L("LE CHEMIN · DÈS 2026", "THE PAT
     : raw("");
 
 export const votesLabel = (n) => `${n} vote${n > 1 ? "s" : ""}`;
+
+// ---------------------------------------------------------------- Registre des derniers votes
+// Un vote fait avec curl apparaît ici en quelques secondes : c'est la preuve, côté site, du vote fait au terminal.
+let derniers = [];
+const ilYa = (s) => {
+  const [n, u] = s < 60 ? [s, "s"] : s < 3600 ? [Math.floor(s / 60), "min"] : s < 86400 ? [Math.floor(s / 3600), "h"] : [Math.floor(s / 86400), L("j", "d")];
+  return L(`il y a ${n} ${u}`, `${n} ${u} ago`);
+};
+const ligneVote = (v) => html`<li class="${v.il_y_a_s < 5 ? "fresh" : ""}"><span class="muted">${ilYa(v.il_y_a_s)}</span> · <span class="src">${v.source === "terminal" ? L("depuis un terminal", "from a terminal") : L("depuis le site", "from the website")}</span> · <b>${v.annee}</b> → ${v.titre}</li>`;
+const lignesVotes = () => (derniers.length
+  ? html`${derniers.slice(0, 5).map(ligneVote)}`
+  : html`<li class="muted">${L("Aucun vote récent : le vôtre sera le premier.", "No recent votes: yours will be the first.")}</li>`);
+export const registre = () => html`<section class="registre" aria-labelledby="registre-titre"><h2 class="kicker" id="registre-titre">${L("Derniers votes", "Latest votes")}</h2><ol data-registre>${lignesVotes()}</ol></section>`;
+
+/** Remplit [data-registre] (avec `premier` s'il est fourni) puis le rafraîchit toutes les 5 s quand l'onglet est visible.
+ *  refreshMemory() lit déjà /api/futur pour l'anneau de mémoire : une seule requête sert aux deux. */
+export function suivreRegistre(el, refreshMemory, premier) {
+  const remplir = (f) => {
+    if (!f) return;
+    derniers = f.derniers_votes || [];
+    const ol = el.querySelector("[data-registre]");
+    if (ol) ol.innerHTML = lignesVotes().__raw;
+  };
+  const maj = () => refreshMemory().then(remplir);
+  if (premier) remplir(premier); else maj();
+  const id = setInterval(() => { if (!document.hidden) maj(); }, 5000);
+  return { stop: () => clearInterval(id), maj };
+}
 
 // ---------------------------------------------------------------- Texte effacé animé
 // Les caractères sont EXACTEMENT ceux de texte_efface : on ne fait qu'envelopper les blocs ░▒▓█

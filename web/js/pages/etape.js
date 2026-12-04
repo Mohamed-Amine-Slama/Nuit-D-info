@@ -1,6 +1,6 @@
 // /futur/:annee · la chambre de décision : 3 souvenirs, 1 vote, puis les parts du vote.
 import { api, votes, ApiError } from "../api.js";
-import { html, raw, render, wingTag, pct, fadeLabel, leaderOf, cheminBlock, announce, reducedMotion, votesLabel, photo, effaceHTML, restoredCount, odometer, YEARS } from "../ui.js";
+import { html, raw, render, wingTag, pct, fadeLabel, leaderOf, isLead, cheminBlock, announce, reducedMotion, votesLabel, photo, effaceHTML, restoredCount, odometer, registre, suivreRegistre, YEARS } from "../ui.js";
 import { L } from "../i18n.js";
 
 export default async function ({ el, params, navigate, scene, refreshMemory, isStale }) {
@@ -28,7 +28,7 @@ export default async function ({ el, params, navigate, scene, refreshMemory, isS
 
   const card = (o) => {
     const voted = !!mine;
-    const lead = Array.isArray(o.chemin);
+    const lead = isLead(o);
     return html`<article class="holo-card ${voted && o.lettre === mine ? "mine" : ""} ${voted && lead ? "lead" : ""}" data-aile="${o.aile}" data-lettre="${o.lettre}" style="--clarte:${o.clarte}" aria-labelledby="t-${o.id}">
       <div class="card-top">${wingTag(o.aile)}<span class="card-letter">${L("Inv.", "Inv.")} ${annee}-${o.lettre.toUpperCase()}</span></div>
       ${voted && o.lettre === mine ? html`<span class="stamp ${prevTexts ? "fresh" : ""}" aria-hidden="true">${L("Classé", "Filed")}</span>` : ""}
@@ -45,7 +45,7 @@ export default async function ({ el, params, navigate, scene, refreshMemory, isS
             <div class="meter" role="img" aria-label="${pct(o.part)} % ${L("des votes", "of votes")}"><span style="--v:${o.part}"></span></div>
             ${lead ? html`<span class="badge">${L("En tête · souvenir net", "Leading · clear memory")}</span>` : html`<span class="results-meta">${L("Netteté", "Clarity")} ${pct(o.clarte)} %</span>`}
           </div>
-          ${lead ? cheminBlock(o.chemin) : ""}`
+          ${cheminBlock(o.chemin, lead ? undefined : L("VOTRE CHEMIN · DÈS 2026", "YOUR PATH · STARTING 2026"))}`
         : html`<button class="btn btn-ghost vote-btn" type="button" data-vote="${o.lettre}">${L("Choisir ce futur", "Choose this future")}<span class="sr-only"> : ${o.titre}</span></button>`}
       <a class="results-meta" href="/expo/${o.id}">${L("Voir l’exposition", "View the exhibit")}</a>
     </article>`;
@@ -64,6 +64,7 @@ export default async function ({ el, params, navigate, scene, refreshMemory, isS
       </header>
       <p class="notice" role="alert" hidden data-error></p>
       <div class="cards">${step.options.map(card)}</div>
+      ${registre()}
       <footer class="chamber-foot">
         <p>${mine
           ? html`${L("En", "In")} ${annee}, ${L("le futur le plus net est", "the clearest future is")} <strong>${lead.titre}</strong>.`
@@ -108,7 +109,7 @@ export default async function ({ el, params, navigate, scene, refreshMemory, isS
       const o = step.options.find((x) => x.lettre === lettre);
       announce(L(`Vote enregistré pour « ${o.titre} » : ${pct(o.part)} % des votes. `, `Vote recorded for “${o.titre}”: ${pct(o.part)} % of votes. `) + fadeLabel(o.clarte));
       el.querySelector("[data-next]")?.focus({ preventScroll: true });
-      refreshMemory();
+      suivi.maj();
     } catch (e) {
       if (isStale()) return;
       busy = false;
@@ -126,5 +127,6 @@ export default async function ({ el, params, navigate, scene, refreshMemory, isS
   }
 
   draw(true);
-  return { title: `${annee} · ${L("Écrire le futur", "Write the future")}` };
+  const suivi = suivreRegistre(el, refreshMemory);
+  return { title: `${annee} · ${L("Écrire le futur", "Write the future")}`, cleanup: suivi.stop };
 }

@@ -533,3 +533,12 @@ body:has(.musee3d) .hud-nav .btn:hover { background: var(--red); border-color: v
 .passe-year { font-size: min(14vw, 17svh); }
 @media (max-height: 820px) { .card-photo { max-height: 150px; } }
 @media (max-height: 660px) { .expo-card .glyph:has(img) { display: none; } }
+
+/* Registre des derniers votes : un vote fait avec curl apparaît ici en quelques secondes. */
+.registre { margin: 34px 0; padding-top: 14px; border-top: 1px solid var(--rule); }
+.registre h2 { margin-bottom: 10px; }
+.registre ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font: 400 14px/1.5 var(--f-mono); color: var(--ink-2); }
+.registre .src { color: var(--red); }
+.registre li.fresh { animation: registreIn 1.4s var(--ease) both; }
+@keyframes registreIn { from { background: rgba(179, 38, 30, .14); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .registre li.fresh { animation: none; } }

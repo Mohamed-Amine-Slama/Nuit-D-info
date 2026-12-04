@@ -3,3 +3,4 @@ data/votes.json
 data/*.tmp
 .superpowers/
 .remember/
+.playwright-mcp/

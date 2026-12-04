@@ -1,6 +1,6 @@
 // /futur · l'antichambre : les cinq jalons et la mémoire collective.
 import { api, votes } from "../api.js";
-import { html, render, leaderOf, pct, YEARS } from "../ui.js";
+import { html, render, leaderOf, pct, registre, suivreRegistre, YEARS } from "../ui.js";
 import { L } from "../i18n.js";
 
 export default async function ({ el, scene, refreshMemory }) {
@@ -31,6 +31,7 @@ export default async function ({ el, scene, refreshMemory }) {
         </a></li>`;
       })}
     </ol>
+    ${registre()}
     <div class="btn-row">
       ${next
         ? html`<a class="btn btn-primary" href="/futur/${next}">${next === 2030 ? L("Commencer en 2030", "Start in 2030") : `${L("Reprendre en", "Resume in")} ${next}`}</a>`
@@ -38,5 +39,6 @@ export default async function ({ el, scene, refreshMemory }) {
       <a class="btn btn-ghost" href="/musee">${L("Parcourir le musée", "Explore the museum")}</a>
     </div>
   </section>`);
-  return { title: L("Écrire le futur", "Write the future") };
+  const suivi = suivreRegistre(el, refreshMemory, f);
+  return { title: L("Écrire le futur", "Write the future"), cleanup: suivi.stop };
 }
