@@ -6,7 +6,7 @@ use axum::body::{Body, Bytes};
 use axum::extract::rejection::FormRejection;
 use axum::extract::{ConnectInfo, Form, Path, Request, State};
 use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE, VARY};
-use axum::http::{HeaderMap, StatusCode, Uri};
+use axum::http::{HeaderMap, HeaderValue, StatusCode, Uri};
 use axum::response::{IntoResponse, Redirect, Response};
 use axum::routing::get;
 use axum::{Extension, Router};
@@ -29,9 +29,14 @@ pub fn routes() -> Router<AppState> {
         .route("/futur/bilan", get(bilan))
         .route("/futur/{annee}", get(etape).post(voter))
         .route("/musee", get(musee))
+        .route("/miroir", get(miroir))
         .route("/expo/{id}", get(expo))
         .route("/voyage", get(voyage))
+        .route("/film.mp4", get(|| async { Redirect::temporary(FILM) }))
 }
+
+/// The site's film recorded by tools/film.mjs, kept on R2 with the photos so the server doesn't stream it.
+const FILM: &str = "https://pub-0b8ba08cf2734622bf6403b322e68d97.r2.dev/film.mp4";
 
 /// Some(base URL) when the client wants the terminal version, None for a browser.
 fn base_texte(headers: &HeaderMap, uri: &Uri) -> Option<String> {
@@ -111,6 +116,10 @@ async fn musee(State(s): State<AppState>, headers: HeaderMap, uri: Uri) -> Respo
     page(&s, &headers, &uri, |_| texte(StatusCode::OK, ecrans::musee(&s.musee, &s.votes.vue_futur(&s.musee)))).await
 }
 
+async fn miroir(State(s): State<AppState>, headers: HeaderMap, uri: Uri) -> Response {
+    page(&s, &headers, &uri, |b| texte(StatusCode::OK, ecrans::miroir(b))).await
+}
+
 async fn etape(State(s): State<AppState>, Path(annee): Path<String>, headers: HeaderMap, uri: Uri) -> Response {
     page(&s, &headers, &uri, |b| match annee.parse().ok().and_then(|a| s.votes.vue_etape(&s.musee, a)) {
         Some(e) => texte(StatusCode::OK, ecrans::etape(&e, b)),
@@ -175,7 +184,10 @@ pub async fn repli(State(s): State<AppState>, req: Request) -> Response {
     let (headers, uri) = (req.headers().clone(), req.uri().clone());
     let Ok(res) = ServeDir::new(&s.web_dir).append_index_html_on_directories(false).oneshot(req).await;
     if res.status() != StatusCode::NOT_FOUND {
-        return res.map(Body::new);
+        // no-cache = revalidate (cheap 304): a new deploy reaches returning visitors at once, no stale app.js.
+        let mut res = res.map(Body::new);
+        res.headers_mut().entry(CACHE_CONTROL).or_insert(HeaderValue::from_static("no-cache"));
+        return res;
     }
     match base_texte(&headers, &uri) {
         Some(b) => introuvable(&b, &format!("Rien à l'adresse {}. Essayez une des commandes ci-dessous.", uri.path())),

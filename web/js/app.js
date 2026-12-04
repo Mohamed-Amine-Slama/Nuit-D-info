@@ -95,7 +95,8 @@ const ROUTES = [
   { re: /^\/futur\/bilan\/?$/, load: () => import("./pages/bilan.js"), nav: "futur", era: "futur" },
   { re: /^\/futur\/(\d{4})\/?$/, load: () => import("./pages/etape.js"), nav: "futur", era: "futur" },
   { re: /^\/musee\/?$/, load: () => import("./pages/musee.js"), nav: "musee", era: "musee", scene: true },
-  { re: /^\/expo\/([^/]+)\/?$/, load: () => import("./pages/expo.js"), nav: "musee", era: "musee" }
+  { re: /^\/expo\/([^/]+)\/?$/, load: () => import("./pages/expo.js"), nav: "musee", era: "musee" },
+  { re: /^\/miroir\/?$/, load: () => import("./pages/miroir.js"), nav: null, era: "futur" }
 ];
 
 let cleanup = null;

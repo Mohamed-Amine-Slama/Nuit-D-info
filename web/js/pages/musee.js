@@ -1,12 +1,12 @@
 // /musee · le couloir complet, 2006 → 2046. Vue liste (2D, par défaut sur mobile / sans WebGL /
 // mouvement réduit) et vue 3D (défilement = avancer dans le temps, HUD de plaques accessibles).
 import { api, passeCached } from "../api.js";
-import { html, render, wingTag, WINGS, LANES, pct, fadeLabel, reducedMotion, announce, effaceHTML, photo, credits } from "../ui.js";
+import { html, render, wingTag, WINGS, LANES, pct, fadeLabel, reducedMotion, announce, effaceHTML, photo, credits, porte } from "../ui.js";
 import { L } from "../i18n.js";
 
 const PREF = "mnemosyne-vue-musee";
 
-export default async function ({ el, scene, navigate, refreshMemory, lowPower, hasWebGL, isStale }) {
+export default async function ({ el, scene, navigate, refreshMemory, hasWebGL, isStale }) {
   scene.setMode("musee");
   const [passe, futur] = await Promise.all([passeCached(), api.futur()]);
   refreshMemory();
@@ -26,7 +26,8 @@ export default async function ({ el, scene, navigate, refreshMemory, lowPower, h
   const can3d = () => hasWebGL() && !reducedMotion();
   let saved = null;
   try { saved = localStorage.getItem(PREF); } catch { /* rien */ }
-  let view = saved === "3d" && can3d() ? "3d" : saved === "liste" ? "liste" : (!lowPower && can3d() && innerWidth > 760 ? "3d" : "liste");
+  // Le papier d'abord, partout : le couloir 3D seulement si le visiteur l'a choisi.
+  let view = saved === "3d" && can3d() ? "3d" : "liste";
   let off = [];
 
   const tools = () => html`<div class="musee-tools">
@@ -40,11 +41,12 @@ export default async function ({ el, scene, navigate, refreshMemory, lowPower, h
     </div>
   </div>`;
 
-  const card = (item, past) => past
+  const inv = (annee, lettre) => html`<span class="card-letter">Inv. ${annee}-${lettre}</span>`;
+  const card = (item, past, annee, i) => past
     ? html`<a class="c-card panel past" data-aile="${item.aile}" href="/expo/${item.id}">
-        ${photo(item, "thumb")}${wingTag(item.aile)}<h3>${item.titre}</h3></a>`
+        ${photo(item, "thumb")}<div class="card-top">${wingTag(item.aile)}${inv(annee, "ABC"[i])}</div><h3>${item.titre}</h3></a>`
     : html`<a class="c-card panel ${Array.isArray(item.chemin) ? "lead" : ""}" data-aile="${item.aile}" href="/expo/${item.id}" style="--clarte:${item.clarte}">
-        ${photo(item, "thumb")}${wingTag(item.aile)}<h3>${item.titre}</h3>
+        ${photo(item, "thumb")}<div class="card-top">${wingTag(item.aile)}${inv(annee, item.lettre.toUpperCase())}</div><h3>${item.titre}</h3>
         <p class="efface fade-fx">${effaceHTML(item.texte_efface)}</p>
         <span class="sr-only">${fadeLabel(item.clarte)}</span>
         <span class="stat">${pct(item.part)} % ${L("des votes", "of votes")} · ${L("netteté", "clarity")} ${pct(item.clarte)} %</span>
@@ -66,7 +68,7 @@ export default async function ({ el, scene, navigate, refreshMemory, lowPower, h
       if (r.annee - prev > 1) out.push(gap(prev + 1, r.annee - 1, r.past));
       out.push(html`<section class="c-row ${r.past ? "past" : ""}" aria-labelledby="y-${r.annee}">
         <h2 id="y-${r.annee}">${r.annee}</h2>
-        ${r.cells.map((c) => (c ? card(c, r.past) : html`<div class="c-empty" aria-hidden="true"></div>`))}
+        ${r.cells.map((c, i) => (c ? card(c, r.past, r.annee, i) : html`<div class="c-empty" aria-hidden="true"></div>`))}
       </section>`);
       prev = r.annee;
     }
@@ -89,6 +91,7 @@ export default async function ({ el, scene, navigate, refreshMemory, lowPower, h
       </div>
       ${tools()}
       ${listView()}
+      ${porte()}
       <div class="btn-row" style="margin-top:40px"><a class="btn btn-primary" href="/futur">${L("Voter pour un futur", "Vote for a future")}</a></div>
       <details class="credits"><summary>${L("Crédits photo", "Photo credits")}</summary><ol data-credits></ol></details>
     </section>`);

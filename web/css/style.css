@@ -50,8 +50,8 @@ body:has(.musee3d) #scene { display: block; }
 .backdrop, .aura, .grain { display: none; }
 
 /* Ères sombres : la salle de projection (passé) et la réserve (couloir 3D) */
-body[data-era="passe"], body:has(.musee3d) { background: radial-gradient(120% 80% at 50% 45%, var(--dark-2), var(--dark) 70%), var(--dark); color: var(--cream); }
-body[data-era="passe"] .topbar, body:has(.musee3d) .topbar { --ink: var(--cream); --rule: rgba(241, 230, 207, .2); --soft: var(--cream-soft); background: rgba(23, 17, 11, .92); }
+body[data-era="passe"] { background: radial-gradient(120% 80% at 50% 45%, var(--dark-2), var(--dark) 70%), var(--dark); color: var(--cream); }
+body[data-era="passe"] .topbar { --ink: var(--cream); --rule: rgba(241, 230, 207, .2); --soft: var(--cream-soft); background: rgba(23, 17, 11, .92); }
 
 /* ---------- En-tête : une ligne de registre ---------- */
 .topbar { position: fixed; z-index: 20; inset: 0 0 auto 0; height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; gap: 12px 28px;
@@ -120,8 +120,8 @@ main { position: relative; z-index: 2; min-height: 100vh; outline: none; }
 .btn-gold { background: var(--cream); color: var(--dark); border-color: var(--cream); }
 .btn-gold:hover { background: #fff; color: var(--dark); }
 .btn-ghost:hover { background: var(--ink); color: var(--paper); }
-body[data-era="passe"] .btn-ghost, body:has(.musee3d) .btn-ghost { color: var(--cream); border-color: var(--cream-soft); }
-body[data-era="passe"] .btn-ghost:hover, body:has(.musee3d) .btn-ghost:hover { background: var(--cream); color: var(--dark); }
+body[data-era="passe"] .btn-ghost { color: var(--cream); border-color: var(--cream-soft); }
+body[data-era="passe"] .btn-ghost:hover { background: var(--cream); color: var(--dark); }
 body[data-era="passe"] .btn-primary { background: var(--cream); color: var(--dark); border-color: var(--cream); }
 .btn[disabled] { opacity: .45; cursor: progress; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -346,9 +346,6 @@ details[open] > summary::before { content: "− "; }
 .toggle { display: inline-flex; border: 1.5px solid var(--ink); }
 .toggle button { min-height: 42px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font: 500 15px var(--f-head); cursor: pointer; }
 .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-body:has(.musee3d) .toggle { border-color: var(--cream); }
-body:has(.musee3d) .toggle button { color: var(--cream); }
-body:has(.musee3d) .toggle button[aria-pressed="true"] { background: var(--cream); color: var(--dark); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 400 13px var(--f-mono); color: var(--soft); }
 .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; }
 .corridor { display: flex; flex-direction: column; }
@@ -401,8 +398,8 @@ body:has(.musee3d) .toggle button[aria-pressed="true"] { background: var(--cream
 body:has(.musee3d) .hud-nav .btn { min-height: 44px; padding: 0 14px; background: var(--card); color: var(--ink); border-color: var(--card); }
 body:has(.musee3d) .hud-nav .btn:hover { background: var(--red); border-color: var(--red); color: var(--card-2); }
 .hud-hint { position: fixed; z-index: 6; left: 50%; top: calc(var(--topbar-h) + 26px); transform: translateX(-50%); font: 400 11px var(--f-mono); letter-spacing: .16em; color: var(--cream-soft); text-transform: uppercase; pointer-events: none; transition: opacity .6s; }
-.musee3d .page-head { position: fixed; z-index: 4; left: clamp(20px, 4vw, 56px); top: calc(var(--topbar-h) + 40px); max-width: 520px; pointer-events: none; transition: opacity .5s; border: 0; color: var(--cream); }
-.musee3d .page-head .lede, .musee3d .legend, .musee3d .kicker { color: var(--cream-soft); }
+.musee3d .page-head { position: fixed; z-index: 4; left: clamp(20px, 4vw, 56px); top: calc(var(--topbar-h) + 40px); max-width: 520px; pointer-events: none; transition: opacity .5s; border: 0; color: var(--ink); }
+.musee3d .page-head .lede, .musee3d .legend, .musee3d .kicker { color: var(--soft); }
 .musee3d .page-head h1 { font-size: clamp(36px, 4.6vw, 62px); }
 .musee3d .musee-tools { position: fixed; z-index: 6; right: clamp(20px, 4vw, 56px); top: calc(var(--topbar-h) + 40px); margin: 0; }
 .musee3d.scrolled .page-head { opacity: 0; }
@@ -555,3 +552,65 @@ body:has(.musee3d) .hud-nav .btn:hover { background: var(--red); border-color: v
 .registre li.fresh { animation: registreIn 1.4s var(--ease) both; }
 @keyframes registreIn { from { background: rgba(179, 38, 30, .14); } to { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .registre li.fresh { animation: none; } }
+
+/* ---------------------------------------------------------------- La dernière porte et le miroir (/miroir)
+   La plus grande réussite de 2046 n'est pas une machine : c'est l'être humain. La porte est en papier, comme le reste du musée. */
+.porte { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center;
+  padding: 48px 34px; background: var(--card); color: var(--ink); border: 1px solid rgba(28, 26, 23, .3);
+  box-shadow: inset 0 0 0 16px var(--card), inset 0 0 0 17px var(--rule-2), 0 1px 0 #fff inset, 0 24px 40px -24px rgba(59, 47, 26, .7); }
+.porte-kicker { font: 500 11px/1.4 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.porte-inscription { display: block; max-width: 15ch; margin: 0 26px; padding: 18px 20px; border: 1px solid var(--ink); background: var(--card-2);
+  font: italic 400 clamp(25px, 2.8vw, 34px)/1.12 var(--f-head); letter-spacing: -.01em; }
+.porte-cta { font: 500 13px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; border-bottom: 1.5px solid currentColor; padding-bottom: 3px; }
+.poignee { position: absolute; right: 30px; top: 54%; width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #E9D3A0, #9A7A3C 70%); box-shadow: 0 2px 3px rgba(0, 0, 0, .3); }
+.porte-lien { width: min(400px, 100%); min-height: 440px; margin: 72px auto 0; text-decoration: none; transform-origin: left center;
+  transform: perspective(1400px) rotateY(0); transition: transform .6s var(--ease), box-shadow .6s; }
+.porte-lien:hover, .porte-lien:focus-visible { color: var(--ink); transform: perspective(1400px) rotateY(-16deg);
+  box-shadow: inset 0 0 0 16px var(--card), inset 0 0 0 17px var(--rule-2), 0 30px 50px -24px rgba(59, 47, 26, .8); }
+.porte-lien:hover .porte-cta, .porte-lien:focus-visible .porte-cta { color: var(--red); }
+
+.miroir-page { text-align: left; }
+.seuil { position: relative; display: grid; width: min(480px, 100%); aspect-ratio: 5 / 7; margin: 0 auto;
+  background: var(--paper-2); box-shadow: inset 0 0 40px rgba(59, 47, 26, .35); }
+.seuil > * { grid-area: 1 / 1; }
+.porte-salle { z-index: 2; transform-origin: left center; transform: perspective(1800px) rotateY(0); transition: transform 1.25s var(--ease), box-shadow 1.25s; }
+.seuil.ouvre .porte-salle { transform: perspective(1800px) rotateY(-104deg); box-shadow: inset 0 0 0 16px var(--card), inset 0 0 0 17px var(--rule-2), -30px 0 60px rgba(28, 26, 23, .35); }
+.seuil.ouvert .porte-salle { visibility: hidden; }
+.miroir { place-self: center; width: 84%; aspect-ratio: 3 / 4; margin: 0; border-radius: 50%; padding: 14px; background: var(--ink-2);
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 7px var(--card), 0 0 0 8px var(--ink), 0 30px 50px -20px rgba(28, 26, 23, .6); }
+.glace { position: relative; height: 100%; border-radius: 50%; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 18% 14%;
+  background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, .55) 46%, transparent 55%),
+    radial-gradient(ellipse at 38% 28%, #FBFCFC 0%, #E3E7E8 34%, #C4CBCE 72%, #A7AFB3 100%); }
+.vous { font: italic 400 clamp(54px, 9vw, 84px)/1 var(--f-head); letter-spacing: -.03em; color: var(--ink); outline: none; }
+.reflets { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: center; font: 400 12.5px/1.35 var(--f-mono); color: var(--ink-2); }
+.reflets-vide { font: italic 400 16px/1.35 var(--f-head); color: var(--ink-2); text-align: center; }
+.seuil.ouvert .vous { animation: vousIn 1.6s var(--ease) both; }
+.seuil.ouvert .reflets li { animation: refletIn 1.4s calc(.5s + var(--i) * .35s) var(--ease) both; }
+@keyframes vousIn { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+@keyframes refletIn { from { opacity: 0; transform: scaleX(-1); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.miroir-suite { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.miroir-suite[hidden] { display: none; }
+.miroir-suite:not([hidden]) { animation: suiteIn .9s .3s var(--ease) both; }
+@keyframes suiteIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cartel .card-top { gap: 12px; flex-wrap: wrap; }
+.cartel h3 { font: 500 26px/1.1 var(--f-head); }
+.cartel p { font-size: 15.5px; line-height: 1.55; }
+.message { display: flex; flex-direction: column; gap: 18px; }
+.message h2 { font: 400 clamp(32px, 4vw, 48px)/1.05 var(--f-head); letter-spacing: -.02em; }
+.maintenant { font: italic 500 clamp(26px, 3.2vw, 40px)/1.15 var(--f-head); color: var(--red); }
+.devise { padding: 16px 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font: 500 clamp(19px, 1.9vw, 23px)/1.35 var(--f-head); }
+.message .btn-row { margin-top: 8px; }
+@media (max-width: 760px) {
+  .miroir-suite { grid-template-columns: minmax(0, 1fr); }
+  .porte-lien { min-height: 380px; }
+}
+
+/* ---------------------------------------------------------------- Musée en papier : fiches d'inventaire scotchées */
+.c-row .c-card { position: relative; align-self: start; transform: rotate(var(--r, -.5deg)); box-shadow: 0 1px 0 #fff inset, 0 14px 26px -20px rgba(59, 47, 26, .55); }
+.c-row .c-card:nth-of-type(2) { --r: .6deg; }
+.c-row .c-card:nth-of-type(3) { --r: -.3deg; }
+.c-row .c-card::before { content: ""; position: absolute; z-index: 1; top: -9px; left: 50%; width: 60px; height: 18px; margin-left: -30px; background: var(--tape); transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.c-row .c-card:hover { transform: rotate(0) translateY(-3px); }
+.c-card .card-top { padding-bottom: 8px; }
+.c-empty { border: 0; min-height: 0; background: radial-gradient(circle, var(--rule-2) 1.5px, transparent 2px) center / 100% 100% no-repeat; }

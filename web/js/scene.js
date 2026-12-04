@@ -6,38 +6,24 @@ import { L } from "./i18n.js";
 
 const GOLD = new THREE.Color(0xd9ad72), CYAN = new THREE.Color(0xf1e6cf), BLUE = new THREE.Color(0x8a7a5e);
 const WARM_FOG = new THREE.Color(0x1d150d), NIGHT_FOG = new THREE.Color(0x17110b);
-const WING_HEX = { innovation: 0x7aa6d6, decouverte: 0xa58bd0, aventure: 0xd8964a };
+// Le couloir est en papier, comme le reste du musée : les encres des ailes, pas des néons.
+const WING_HEX = { innovation: 0x1f4e79, decouverte: 0x5b3f8c, aventure: 0x9a5518 };
+const PAPER = new THREE.Color(0xefe7d6), PAPER_FUT = new THREE.Color(0xf8f3e8);
 const LANE_X = { innovation: -3.4, decouverte: 0, aventure: 3.4 };
 const ROW_GAP = 4.2;
 
 export function createScene(canvas, { lowPower = false, reducedMotion = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, alpha: false, powerPreference: lowPower ? "low-power" : "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 2));
-  renderer.setClearColor(0x17110b, 1);
+  renderer.setClearColor(0xefe7d6, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(NIGHT_FOG.clone(), 0.045);
+  scene.fog = new THREE.FogExp2(PAPER.clone(), 0.045);
   const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 400);
   camera.position.set(0, 0, 9);
 
-  // Bloom léger, chargé à part (facultatif).
-  let composer = null;
-  if (!lowPower) {
-    Promise.all([
-      import("three/addons/postprocessing/EffectComposer.js"),
-      import("three/addons/postprocessing/RenderPass.js"),
-      import("three/addons/postprocessing/UnrealBloomPass.js"),
-      import("three/addons/postprocessing/OutputPass.js")
-    ]).then(([{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }]) => {
-      if (disposed) return;
-      composer = new EffectComposer(renderer);
-      composer.addPass(new RenderPass(scene, camera));
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.6, 0.15));
-      composer.addPass(new OutputPass());
-      resize();
-    }).catch(() => { composer = null; });
-  }
+  // Pas de bloom : sur du papier, tout dépasserait le seuil et le couloir deviendrait un halo.
 
   // ------------------------------------------------------------ Poussière d'étoiles
   const N = lowPower ? 900 : 2200;
@@ -51,7 +37,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
   }
   dustGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   dustGeo.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
-  const dustMat = new THREE.PointsMaterial({ size: 0.07, color: 0xe8dcc0, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+  const dustMat = new THREE.PointsMaterial({ size: 0.05, color: 0x6b6255, transparent: true, opacity: 0.35, depthWrite: false, sizeAttenuation: true });
   const dust = new THREE.Points(dustGeo, dustMat);
   scene.add(dust);
 
@@ -82,7 +68,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
   // ------------------------------------------------------------ État
   let mode = "entree", memory = 0.5, focusX = 0, pulseT = 0, warpT = -1, warpResolve = null;
   let progress = 0, corridor = null, hovered = null, disposed = false;
-  const target = { cam: new THREE.Vector3(0, 0, 9), look: new THREE.Vector3(0, 0, 0), orbPos: new THREE.Vector3(0, 0.2, 0), orbScale: 1, fog: NIGHT_FOG.clone(), dust: new THREE.Color(0xe8dcc0), grid: 0 };
+  const target = { cam: new THREE.Vector3(0, 0, 9), look: new THREE.Vector3(0, 0, 0), orbPos: new THREE.Vector3(0, 0.2, 0), orbScale: 1, fog: PAPER.clone(), dust: new THREE.Color(0x6b6255), grid: 0 };
   const look = new THREE.Vector3();
 
   function setMode(m, opts = {}) {
@@ -102,7 +88,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
         target.fog.copy(NIGHT_FOG); target.dust.set(0xe8dcc0); target.grid = 0.4; break;
       }
       case "musee":
-        target.fog.copy(WARM_FOG); target.dust.copy(GOLD); target.grid = 0; break;
+        target.fog.copy(PAPER); target.dust.set(0x6b6255); target.grid = 0; break;
       default:
         target.cam.set(0, 0, 9); target.look.set(0, 0, 0); target.fog.copy(NIGHT_FOG); target.grid = 0;
     }
@@ -130,7 +116,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
     rows.forEach((row, i) => {
       const z = zOf(i);
       // Marqueur d'année au sol
-      const yTex = textTexture(String(row.annee), { w: 256, h: 96, font: "700 64px IBM Plex Mono, monospace", color: row.past ? "#D9AD72" : "#F1E6CF" });
+      const yTex = textTexture(String(row.annee), { w: 256, h: 96, font: "700 64px IBM Plex Mono, monospace", color: row.past ? "#9A8F7C" : "#1C1A17" });
       const yMat = new THREE.MeshBasicMaterial({ map: yTex, transparent: true, depthWrite: false, opacity: row.cells.some(Boolean) ? 0.9 : 0.35 });
       const yMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.68), yMat);
       yMesh.rotation.x = -Math.PI / 2; yMesh.position.set(-6.4, -2.1, z);
@@ -154,24 +140,23 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
     if (portalIndex >= 0) {
       const z = zOf(portalIndex) + ROW_GAP;
       const portal = new THREE.Group();
-      const torus = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.05, 12, 200), new THREE.MeshBasicMaterial({ color: 0xffe6a8, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
-      const torus2 = new THREE.Mesh(new THREE.TorusGeometry(4.85, 0.02, 8, 200), new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false }));
-      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: 0xffe6a8, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
-      glow.scale.set(14, 14, 1);
-      const lTex = textTexture(L("2026 · LE POINT DE BASCULE", "2026 · THE TIPPING POINT"), { w: 1024, h: 96, font: "600 44px IBM Plex Mono, monospace", color: "#FFF1D6", glow: "rgba(255,220,160,.9)" });
+      // 2026 : le trait rouge de la vue liste, en anneau.
+      const torus = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.05, 12, 200), new THREE.MeshBasicMaterial({ color: 0xb3261e, transparent: true, opacity: 0.95, depthWrite: false }));
+      const torus2 = new THREE.Mesh(new THREE.TorusGeometry(4.85, 0.015, 8, 200), new THREE.MeshBasicMaterial({ color: 0x1c1a17, transparent: true, opacity: 0.45, depthWrite: false }));
+      const lTex = textTexture(L("2026 · LE POINT DE BASCULE", "2026 · THE TIPPING POINT"), { w: 1024, h: 96, font: "600 44px IBM Plex Mono, monospace", color: "#B3261E" });
       const lMat = new THREE.MeshBasicMaterial({ map: lTex, transparent: true, depthWrite: false });
       const label = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.56), lMat);
       label.position.y = 5.4;
-      portal.add(torus, torus2, glow, label);
+      portal.add(torus, torus2, label);
       portal.position.set(0, 0.6, z);
       portal.userData.spin = [torus, torus2];
       group.add(portal);
-      disposables.push(torus.geometry, torus.material, torus2.geometry, torus2.material, glow.material, lTex, lMat, label.geometry);
+      disposables.push(torus.geometry, torus.material, torus2.geometry, torus2.material, lTex, lMat, label.geometry);
       corridor_portal = portal;
     }
 
     // Sol du couloir
-    const floor = new THREE.GridHelper(14, 14, 0x4a3d2c, 0x2a2117);
+    const floor = new THREE.GridHelper(14, 14, 0x9a8f7c, 0xcfc3aa);
     floor.scale.z = (rows.length * ROW_GAP + 20) / 14;
     floor.position.set(0, -2.2, zOf(rows.length - 1) / 2);
     floor.material.transparent = true; floor.material.opacity = 0.5; floor.material.depthWrite = false;
@@ -233,7 +218,6 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
-    composer?.setSize(w, h);
     camera.aspect = w / h;
     camera.fov = w < 700 ? 72 : 60;
     camera.updateProjectionMatrix();
@@ -259,10 +243,9 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
       const z = -progress * corridor.length;
       target.cam.set(focusX * 0.6, 0.9, z + 7.5);
       target.look.set(focusX * 0.3, 0, z - 6);
-      // Brouillard : chaud avant 2026, bleu nuit après.
+      // Brouillard de papier : un peu plus clair après 2026, là où l'encre n'a pas encore séché.
       const after = z < corridor.portalZ ? 1 : Math.max(0, 1 - (z - corridor.portalZ) / (ROW_GAP * 2));
-      target.fog.copy(WARM_FOG).lerp(NIGHT_FOG, after);
-      target.dust.copy(GOLD).lerp(CYAN, after);
+      target.fog.copy(PAPER).lerp(PAPER_FUT, after);
     } else if (mode !== "musee") {
       target.cam.x = focusX * 0.8;
     }
@@ -313,7 +296,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
       }
     }
 
-    if (composer) composer.render(); else renderer.render(scene, camera);
+    renderer.render(scene, camera);
   }
   // Le canvas n'est affiché que sur la vue 3D du musée (CSS) : ailleurs, aucune image n'est calculée.
   function sync() {
@@ -354,21 +337,18 @@ function panelTexture(item, annee, past, clarte) {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d");
   const wing = "#" + WING_HEX[item.aile].toString(16).padStart(6, "0");
-  const bg = g.createLinearGradient(0, 0, 0, H);
-  if (past) { bg.addColorStop(0, "rgba(46,32,18,.95)"); bg.addColorStop(1, "rgba(20,14,9,.95)"); }
-  else { bg.addColorStop(0, "rgba(16,27,50,.92)"); bg.addColorStop(1, "rgba(8,14,28,.92)"); }
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = past ? "#E7DDC8" : "#F8F3E8"; g.fillRect(0, 0, W, H);
   g.strokeStyle = wing; g.globalAlpha = 0.9; g.lineWidth = 3;
   g.beginPath(); g.moveTo(0, 30); g.lineTo(0, 0); g.lineTo(30, 0); g.moveTo(W, H - 30); g.lineTo(W, H); g.lineTo(W - 30, H); g.stroke();
   g.globalAlpha = 1;
   g.font = "600 22px IBM Plex Mono, monospace"; g.fillStyle = wing; g.textBaseline = "top";
   g.fillText(`${annee} · ${WING_LABEL[item.aile]?.() || ""}`, 30, 30);
-  g.font = "500 40px Fraunces, system-ui, sans-serif"; g.fillStyle = past ? "#FFF1DC" : "#F1E6CF";
+  g.font = "500 40px Fraunces, system-ui, sans-serif"; g.fillStyle = "#1C1A17";
   wrap(g, item.titre, 30, 84, W - 60, 48, 4);
   if (!past) {
-    g.font = "500 20px IBM Plex Mono, monospace"; g.fillStyle = "#B9A88A";
+    g.font = "500 20px IBM Plex Mono, monospace"; g.fillStyle = "#6B6255";
     g.fillText(clarte >= 1 ? L("SOUVENIR NET", "CLEAR MEMORY") : `${L("NETTETÉ", "CLARITY")} ${Math.round(clarte * 100)} %`, 30, H - 50);
-    g.fillStyle = "rgba(132,147,170,.25)"; g.fillRect(260, H - 42, W - 290, 6);
+    g.fillStyle = "rgba(28,26,23,.15)"; g.fillRect(260, H - 42, W - 290, 6);
     g.fillStyle = wing; g.fillRect(260, H - 42, (W - 290) * clarte, 6);
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;

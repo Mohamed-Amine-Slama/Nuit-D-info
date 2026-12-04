@@ -36,6 +36,7 @@ Contrat API inchangé. Votes en localStorage sous la clé `mnemosyne-votes`, for
     cargo run --release                     # depuis la racine : http://localhost:3000 (site, API et version curl)
     # variables : PORT, WEB_DIR=web, VOTES_PATH=data/votes.json
     curl -sL localhost:3000/futur/2031      # version texte (« curl-moi ça »)
+    mpv --vo=tct --really-quiet http://localhost:3000/film.mp4   # le film du site dans le terminal (redirigé vers R2)
     cargo test
     node tools/gen-mocks.mjs http://localhost:8047   # régénère web/mock/*.json depuis un serveur aux votes de départ
 
@@ -66,6 +67,10 @@ Ligne 2026 du musée = pointillés de découpe tranchés par des ciseaux. Ancien
   recompressées en 1000 px / WebP qualité 70 (2,25 Mo → 1,33 Mo), cache navigateur 1 semaine. `imgOf()` dans ui.js
   garde seulement le nom de fichier de `image` et le préfixe IMG_BASE. Seul `web/img/credits.json` reste ici.
   Ajouter une photo : `npx wrangler r2 object put mnemosyne-2046-img/<id>.webp --file <fichier> --content-type image/webp --remote`.
+- Le film dans le terminal : `film.mp4` sur le même bucket est l'enregistrement du film du site (`/passe`, 63 s, 960×540,
+  H.264, 2,4 Mo, sans son), fait par `tools/film.mjs` (Chrome + ffmpeg, mode d'emploi en tête du fichier). `/film.mp4`
+  redirige vers R2 ; `/`, `/passe` et `/voyage` en curl donnent `mpv --vo=tct --really-quiet ADRESSE/film.mp4` et
+  `curl -sL ADRESSE/film.mp4 | mplayer -vo caca -`. À réenregistrer dès que le film du site change (texte de fin, cartes).
 - Les photos des futurs pâlissent avec `--clarte` (gris, flou, papier qui mange l'image) : une photo nette = un futur choisi.
 - L'artefact 3D de la page d'exposition est remplacé par le tirage photo encadré.
 

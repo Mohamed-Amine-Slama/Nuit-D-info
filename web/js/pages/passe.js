@@ -23,7 +23,7 @@ export default async function ({ el, scene, navigate, isStale }) {
     : L("Exposition éphémère · 2031 → 2046", "Temporary exhibition · 2031 → 2046"));
   const retour = [
     L("Retour en 2026. Vos souvenirs du futur s’effacent déjà.", "Back in 2026. Your memories of the future are already fading."),
-    L("À vous de décider lesquels survivront.", "You decide which ones survive.")
+    L("Le temps presse : à vous de décider lesquels survivront.", "Time is running out: you decide which ones survive.")
   ];
 
   const cardTpl = (p) => html`<li class="expo-card panel ${isFuture(p) ? "entrevu" : "past"}" data-aile="${p.aile}"><span class="leak" aria-hidden="true"></span>

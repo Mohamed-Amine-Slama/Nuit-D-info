@@ -73,8 +73,10 @@ pub fn voyage(base: &str) -> Vec<(u64, String)> {
         String::new(),
         centre(&gras(&couleur(PORTAIL, "Mnémosyne 2046 · bienvenue dans vos souvenirs du futur")), LARGEUR),
         String::new(),
-        format!("  {}", gras("La suite, c'est vous qui la choisissez :")),
     ];
+    film(&mut fin, base);
+    fin.push(String::new());
+    fin.push(format!("  {}", gras("La suite, c'est vous qui la choisissez :")));
     commande(&mut fin, "curl -sL ", &format!("{base}/futur"));
     f.push((250, fin.join("\n") + "\n\n"));
     f
@@ -104,6 +106,15 @@ fn commande(l: &mut Vec<String>, avant: &str, url: &str) {
         l.push(format!("  {}", couleur(CMD, &format!("{avant}\\"))));
         l.push(format!("      {}", couleur(CMD, url)));
     }
+}
+
+/// The site's film, recorded by tools/film.mjs and served at /film.mp4, played in the terminal by mpv or MPlayer.
+fn film(l: &mut Vec<String>, base: &str) {
+    l.push(format!("  {}", gras("LE FILM · le même que sur le site, dans votre terminal (1 min)")));
+    commande(l, "mpv --vo=tct --really-quiet ", &format!("{base}/film.mp4"));
+    commande(l, "curl -sL ", &format!("{base}/film.mp4 \\"));
+    l.push(format!("      {}", couleur(CMD, "| mplayer -really-quiet -cache 8192 -vo caca -")));
+    l.push(format!("  {}", couleur(GRIS, "Plus net : un terminal plus grand, ou mpv --vo=kitty / --vo=sixel.")));
 }
 
 fn memoire_ligne(m: f64) -> String {
@@ -137,6 +148,7 @@ pub fn commandes(base: &str) -> Vec<String> {
         ("/futur/2031", "Une étape : 3 avenirs, à vous de choisir"),
         ("/futur/bilan", "Le futur que les visiteurs ont choisi"),
         ("/musee", "Le couloir du musée, de 2006 à 2046"),
+        ("/miroir", "La dernière porte : la plus grande réussite"),
         ("/expo/graphene-eau-2036", "Un souvenir en détail"),
         ("/voyage", "Le voyage dans le temps (animation, en direct)"),
     ];
@@ -152,6 +164,8 @@ pub fn commandes(base: &str) -> Vec<String> {
     l.push(String::new());
     l.push(format!("  {}", gras("VOTER POUR UN AVENIR")));
     commande(&mut l, "curl -sL -d \"choix=a\" ", &format!("{base}/futur/2031"));
+    l.push(String::new());
+    film(&mut l, base);
     l.push(String::new());
     l
 }
@@ -182,6 +196,8 @@ pub fn passe(m: &Musee, base: &str) -> Vec<String> {
         format!("  {}", couleur(GRIS, "Ce qui s'est vraiment passé. Ces souvenirs-là sont nets : ils sont réels.")),
         String::new(),
     ];
+    film(&mut l, base);
+    l.push(String::new());
     for p in &m.passe {
         let c = couleur_aile(p.aile);
         l.push(format!("  {} {} {}  {}", gras(&p.annee.to_string()), couleur(c, "━━◆"), couleur(c, p.aile.libelle()), gras(&p.titre)));
@@ -192,8 +208,10 @@ pub fn passe(m: &Musee, base: &str) -> Vec<String> {
     }
     l.push(portail());
     l.push(String::new());
-    l.push(format!("  {}", gras("La suite n'est pas encore écrite. C'est à vous de la choisir :")));
-    commande(&mut l, "curl -sL ", &format!("{base}/futur"));
+    // The film's ending, as on the site, which then starts the guided tour at 2031.
+    l.push(format!("  {}", couleur(252, "Retour en 2026. Vos souvenirs du futur s'effacent déjà.")));
+    l.push(format!("  {}", gras("Le temps presse : à vous de décider lesquels survivront.")));
+    commande(&mut l, "curl -sL ", &format!("{base}/futur/2031"));
     l.push(String::new());
     l
 }
@@ -351,6 +369,44 @@ pub fn bilan(v: &FuturVue, base: &str) -> Vec<String> {
     l
 }
 
+/// The last door: the greatest achievement of 2046 is a mirror, because people made every other one.
+pub fn miroir(base: &str) -> Vec<String> {
+    let or = |s: &str| couleur(222, s);
+    let mut l = vec![String::new(), titre("LA DERNIÈRE PORTE · SALLE 2046", 222), String::new()];
+    for r in [
+        "┌──────────────────────────────────────────────┐",
+        "│                                              │",
+        "│   DÉCOUVREZ LA PLUS GRANDE RÉUSSITE DE 2046  │",
+        "│                                              │",
+        "│                                         ●    │",
+        "│                                              │",
+        "└──────────────────────────────────────────────┘",
+    ] {
+        l.push(centre(&or(r), LARGEUR));
+    }
+    l.push(String::new());
+    l.push(centre(&couleur(GRIS, "La porte s'ouvre. Pas de machine derrière : un miroir."), LARGEUR));
+    l.push(String::new());
+    for r in [".-\"\"\"\"\"\"\"\"\"\"-.", ".'              '.", "/                  \\", "|       Vous.        |", "\\                  /", "'.              .'", "'-..........-'"] {
+        l.push(centre(&gras(&couleur(252, r)), LARGEUR));
+    }
+    l.push(String::new());
+    l.push(centre(&couleur(GRIS, "2046 · L'être humain · Inv. 2046-Vous"), LARGEUR));
+    l.push(String::new());
+    let pourquoi = "Pourquoi un miroir ? Parce que ce sont des humains qui ont inventé ces technologies, \
+                    surmonté les catastrophes et reconstruit le monde, grâce à leur intelligence et à leur solidarité.";
+    l.extend(wrap(pourquoi, 74).iter().map(|t| format!("  {t}")));
+    l.push(String::new());
+    l.push(format!("  {}", gras(&couleur(203, "Nous sommes en 2026. Le temps presse."))));
+    l.push("  Ce futur ne se construira pas sans vous.".to_string());
+    l.push(format!("  {}", gras("La technologie est un outil. L'acteur du changement, c'est vous.")));
+    l.push(String::new());
+    l.push(format!("  {}", gras("Vos premiers pas, dès aujourd'hui :")));
+    commande(&mut l, "curl -sL ", &format!("{base}/futur/bilan"));
+    l.push(String::new());
+    l
+}
+
 pub fn musee(m: &Musee, v: &FuturVue) -> Vec<String> {
     const COL: usize = 22;
     let ailes = [Aile::Innovation, Aile::Decouverte, Aile::Aventure];
@@ -474,6 +530,7 @@ mod tests {
         verifie(&futur(&f, BASE));
         verifie(&bilan(&f, BASE));
         verifie(&musee(&m, &f));
+        verifie(&miroir(BASE));
         verifie(&erreur("Ce souvenir n'existe pas (encore).", "Essayez une des commandes ci-dessous.", BASE));
         for e in &f.etapes {
             verifie(&etape(e, BASE));
@@ -498,6 +555,20 @@ mod tests {
             "/futur",
             "choix=a",
             "41 %",
+        ] {
+            assert!(t.contains(attendu), "manque « {attendu} » dans : {t}");
+        }
+    }
+
+    #[test]
+    fn miroir_contenu() {
+        let t = texte(&miroir(BASE));
+        for attendu in [
+            "DÉCOUVREZ LA PLUS GRANDE RÉUSSITE DE 2046",
+            "Vous.",
+            "Nous sommes en 2026. Le temps presse.",
+            "La technologie est un outil",
+            "/futur/bilan",
         ] {
             assert!(t.contains(attendu), "manque « {attendu} » dans : {t}");
         }

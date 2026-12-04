@@ -1,6 +1,6 @@
 // /futur/bilan · MON FUTUR (localStorage) face à NOTRE FUTUR (option en tête à chaque étape).
 import { api, votes } from "../api.js";
-import { html, render, wingTag, pct, fadeLabel, leaderOf, cheminBlock, WINGS } from "../ui.js";
+import { html, render, wingTag, pct, fadeLabel, leaderOf, cheminBlock, porte, WINGS } from "../ui.js";
 import { L } from "../i18n.js";
 
 export default async function ({ el, scene, refreshMemory }) {
@@ -57,6 +57,7 @@ export default async function ({ el, scene, refreshMemory }) {
         </div>`;
       })}
     </div>
+    ${next ? "" : porte()}
     <div class="bilan-end panel">
       <p>${next ? L("Il reste des souvenirs à sauver.", "There are still memories to save.") : L("Partagez le musée.", "Share the museum.")}</p>
       <div class="btn-row">

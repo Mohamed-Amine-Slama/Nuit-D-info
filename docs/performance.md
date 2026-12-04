@@ -27,6 +27,8 @@ Measured on 2026-12-04 from a machine that reaches Railway's Paris edge (`cdg1`)
 
 **Compression: Brotli level 5, gzip as fallback** (`CompressionLayer` in `src/lib.rs`), picked per request from `Accept-Encoding`. On a tie, Brotli wins.
 
+**The terminal film is not served by our server.** `/film.mp4` (2.4 MB, 63 s, H.264 960×540) answers with a 307 to Cloudflare R2, next to the photos. R2 serves byte ranges, so mpv starts playing at once, and Railway only sends the redirect.
+
 Benchmark (Rust `brotli` and `flate2`, the encoders tower-http uses), on our JSON and on a 132 KB minified JS bundle:
 
 | | JSON 7.5 KB | JS 132 KB | Time on the bundle |

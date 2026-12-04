@@ -144,6 +144,17 @@ async fn racine_curl_texte() {
 }
 
 #[tokio::test]
+async fn miroir_curl_texte_et_navigateur_html() {
+    let app = test_app("miroir");
+    let (st, _, corps) = envoyer(&app, get_ua("/miroir", CURL, "*/*")).await;
+    assert_eq!(st, StatusCode::OK);
+    assert!(corps.contains("Le temps presse") && !corps.contains("<html"), "{corps}");
+    let (st, _, corps) = envoyer(&app, get_ua("/miroir", NAV, ACCEPT_NAV)).await;
+    assert_eq!(st, StatusCode::OK);
+    assert!(corps.contains("<html"), "{corps}");
+}
+
+#[tokio::test]
 async fn racine_navigateur_html() {
     let app = test_app("racine-nav");
     let (st, h, corps) = envoyer(&app, get_ua("/", NAV, ACCEPT_NAV)).await;
@@ -155,9 +166,10 @@ async fn racine_navigateur_html() {
 #[tokio::test]
 async fn asset_avec_accept_etoile() {
     let app = test_app("asset");
-    let (st, _, corps) = envoyer(&app, get_ua("/test-asset.js", NAV, "*/*")).await;
+    let (st, h, corps) = envoyer(&app, get_ua("/test-asset.js", NAV, "*/*")).await;
     assert_eq!(st, StatusCode::OK);
     assert!(corps.contains("console.log('asset')"));
+    assert_eq!(h["cache-control"], "no-cache", "a new deploy must reach returning visitors");
 }
 
 #[tokio::test]
@@ -327,4 +339,16 @@ async fn vote_en_anglais_et_journal_dans_la_langue_du_lecteur() {
     assert_eq!(api_futur(&app).await["derniers_votes"][0]["titre"], "L'école et le travail en ligne pour tous");
     let (_, _, en) = envoyer(&app, get("/api/futur?lang=en")).await;
     assert_eq!(serde_json::from_str::<Value>(&en).unwrap()["derniers_votes"][0]["titre"], "School and work online for everyone");
+}
+
+#[tokio::test]
+async fn film_dans_le_terminal() {
+    let app = test_app("film");
+    let (st, h, _) = envoyer(&app, get("/film.mp4")).await;
+    assert_eq!(st, StatusCode::TEMPORARY_REDIRECT);
+    assert!(h["location"].to_str().unwrap().ends_with("/film.mp4"));
+    for uri in ["/", "/passe", "/voyage"] {
+        let (_, _, corps) = envoyer(&app, get_ua(uri, CURL, "*/*")).await;
+        assert!(corps.contains("mpv --vo=tct") && corps.contains("mplayer"), "{uri}");
+    }
 }

@@ -75,6 +75,13 @@ export const cheminBlock = (chemin, titre = L("LE CHEMIN · DÈS 2026", "THE PAT
     ? html`<section class="chemin" aria-label="${L("Le chemin : ce qu’on peut commencer dès 2026", "The path: what we can start doing in 2026")}"><h3>${titre}</h3><ol>${chemin.map((c) => html`<li>${c}</li>`)}</ol></section>`
     : raw("");
 
+/** La dernière porte (fin du bilan, bas du musée) : elle mène au miroir ; ?entrer = ce clic l'a déjà ouverte. */
+export const porte = () => html`<a class="porte porte-lien" href="/miroir?entrer">
+  <span class="porte-kicker">${L("Salle 2046 · Dernière porte", "Room 2046 · Last door")}</span>
+  <span class="porte-inscription">${L("Découvrez la plus grande réussite de 2046.", "Discover the greatest achievement of 2046.")}</span>
+  <span class="porte-cta">${L("Entrer", "Enter")} →</span><span class="poignee" aria-hidden="true"></span>
+</a>`;
+
 export const votesLabel = (n) => `${n} vote${n > 1 ? "s" : ""}`;
 
 // ---------------------------------------------------------------- Registre des derniers votes
