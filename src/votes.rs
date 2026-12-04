@@ -13,8 +13,9 @@ pub const PLANCHER: f64 = 0.15;
 /// as the first one did, and every vote moves the result by the same amount.
 pub const DEMI_VIE: f64 = 6.0 * 3600.0;
 const JOURNAL: usize = 8;
-/// Weights this close count as a tie: a fresh vote has already faded by a few microseconds when it is shown.
-const EGALITE: f64 = 0.01;
+/// Weights this close count as a tie. A fresh vote has already faded a little when it is shown, and with 0.05 a vote
+/// that ties the leader stays sharp for about 25 min (0.5^(25 min / 6 h) = 0.95): time enough to check it on the site.
+const EGALITE: f64 = 0.05;
 
 /// The real votes of one option, decayed to `maj` (unix seconds). The starting votes (`graine`) never decay.
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
