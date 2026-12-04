@@ -52,8 +52,10 @@ export const credits = () => (creditsP ||= fetch("/img/credits.json").then((r) =
 
 export const pct = (x) => Math.round((Number(x) || 0) * 100);
 export const isFuture = (e) => e && typeof e.lettre === "string";
-/** Libellé lecteur d'écran du fondu, d'après clarte (jamais d'après le texte). */
-export const fadeLabel = (clarte) => (clarte >= 1 ? L("Souvenir net.", "Clear memory.") : L(`Souvenir effacé à ${100 - pct(clarte)} %.`, `Memory faded by ${100 - pct(clarte)} %.`));
+/** État du souvenir, d'après clarte (jamais d'après le texte) : les mêmes mots qu'au terminal (etat_souvenir). */
+export const fadeLabel = (clarte) => (clarte >= 1
+  ? L("Souvenir net : c’est l’avenir le plus choisi", "Clear memory: the most chosen future")
+  : L(`Souvenir effacé à ${Math.max(1, 100 - pct(clarte))} %`, `Memory ${Math.max(1, 100 - pct(clarte))} % faded`));
 /** En tête = souvenir net (clarte 1). Avoir un chemin ne suffit pas : juste après un vote, l'option choisie a aussi le sien. */
 export const isLead = (o) => Number(o.clarte) >= 1;
 export const leaderOf = (step) => step.options.find(isLead) || [...step.options].sort((a, b) => b.votes - a.votes)[0];

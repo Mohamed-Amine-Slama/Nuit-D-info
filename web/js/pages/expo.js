@@ -30,7 +30,7 @@ export default async function ({ el, params, scene, refreshMemory, isStale }) {
           ${future ? html`<div class="clarity panel" data-aile="${e.aile}">
             <div class="clarity-row"><span>${L("Part des votes", "Share of votes")}</span><b data-count="${pct(e.part)}">${pct(e.part)} %</b></div>
             <div class="meter" role="img" aria-label="${pct(e.part)} % ${L("des votes", "of votes")}"><span style="--v:${e.part}"></span></div>
-            <div class="clarity-row"><span>${L("Netteté", "Clarity")}</span><b data-count="${pct(e.clarte)}">${pct(e.clarte)} %</b></div>
+            <p class="clarity-row">${fadeLabel(e.clarte)}</p>
             <div class="meter" aria-hidden="true"><span style="--v:${e.clarte}"></span></div>
             <p class="results-meta">${votesLabel(e.votes)}${mine === e.lettre ? L(" · dont le vôtre", " · including yours") : ""}</p>
             <p class="notice" role="alert" hidden data-error></p>

@@ -23,8 +23,7 @@ export default async function ({ el, scene, refreshMemory }) {
       <a class="btn btn-ghost" href="/futur/${s.annee}">${L("Choisir en", "Choose in")} ${s.annee}</a></div>`;
     return html`<a class="bilan-card panel c-card" data-aile="${o.aile}" href="/expo/${o.id}" style="--clarte:${o.clarte}">
       ${wingTag(o.aile)}<h3>${o.titre}</h3>
-      <p class="results-meta">${pct(o.part)} % ${L("des votes", "of votes")} · ${L("netteté", "clarity")} ${pct(o.clarte)} %</p>
-      <span class="sr-only">${fadeLabel(o.clarte)}</span>
+      <p class="results-meta">${pct(o.part)} % ${L("des votes", "of votes")} · ${fadeLabel(o.clarte)}</p>
       ${choices(s, l)}</a>`;
   };
   const oursCard = (s) => {

@@ -352,12 +352,8 @@ details[open] > summary::before { content: "− "; }
 .lane-heads, .c-row { display: grid; grid-template-columns: 96px repeat(3, minmax(0, 1fr)); gap: 16px; }
 .lane-heads { padding: 12px 0; border-bottom: 1.5px solid var(--ink); position: sticky; top: var(--topbar-h); z-index: 3; background: var(--paper); }
 .lane-heads span { display: flex; align-items: center; gap: 8px; }
-.c-gap { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; height: 24px; }
-.c-gap span { font: 400 11px var(--f-mono); color: var(--faint); }
-.c-gap i { border-top: 1px dotted var(--rule); }
 .c-row { padding: 14px 0; border-top: 1px solid var(--rule); }
-.c-row h2 { font: italic 400 30px/1 var(--f-head); padding-top: 8px; letter-spacing: -.02em; }
-.c-row.past h2 { color: var(--soft); }
+.c-row > h3 { font: italic 400 30px/1 var(--f-head); padding-top: 8px; letter-spacing: -.02em; }
 .c-empty { border: 1px dashed var(--rule); min-height: 64px; }
 .c-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; text-decoration: none; color: var(--ink); transition: transform .3s var(--ease), box-shadow .3s; }
 .c-card:hover { color: var(--ink); transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 1px 0 #fff inset, 0 22px 34px -20px rgba(59, 47, 26, .7); }
@@ -397,7 +393,7 @@ details[open] > summary::before { content: "− "; }
 .hud-nav { display: flex; flex-direction: column; gap: 8px; }
 body:has(.musee3d) .hud-nav .btn { min-height: 44px; padding: 0 14px; background: var(--card); color: var(--ink); border-color: var(--card); }
 body:has(.musee3d) .hud-nav .btn:hover { background: var(--red); border-color: var(--red); color: var(--card-2); }
-.hud-hint { position: fixed; z-index: 6; left: 50%; top: calc(var(--topbar-h) + 26px); transform: translateX(-50%); font: 400 11px var(--f-mono); letter-spacing: .16em; color: var(--cream-soft); text-transform: uppercase; pointer-events: none; transition: opacity .6s; }
+.hud-hint { position: fixed; z-index: 6; left: 50%; top: calc(var(--topbar-h) + 26px); transform: translateX(-50%); font: 400 11px var(--f-mono); letter-spacing: .16em; color: var(--soft); text-transform: uppercase; pointer-events: none; transition: opacity .6s; }
 .musee3d .page-head { position: fixed; z-index: 4; left: clamp(20px, 4vw, 56px); top: calc(var(--topbar-h) + 40px); max-width: 520px; pointer-events: none; transition: opacity .5s; border: 0; color: var(--ink); }
 .musee3d .page-head .lede, .musee3d .legend, .musee3d .kicker { color: var(--soft); }
 .musee3d .page-head h1 { font-size: clamp(36px, 4.6vw, 62px); }
@@ -485,7 +481,7 @@ body:has(.musee3d) .hud-nav .btn:hover { background: var(--red); border-color: v
   .brand-name { font-size: 18px; }
   .lane-heads { display: none; }
   .c-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .c-empty, .c-gap { display: none; }
+  .c-empty { display: none; }
   .c-portal .line { grid-template-columns: 60px 1fr; }
   .c-portal p { margin-left: 0; }
   .bilan-cols { grid-template-columns: minmax(0, 1fr); }
@@ -607,10 +603,51 @@ body:has(.musee3d) .hud-nav .btn:hover { background: var(--red); border-color: v
 }
 
 /* ---------------------------------------------------------------- Musée en papier : fiches d'inventaire scotchées */
-.c-row .c-card { position: relative; align-self: start; transform: rotate(var(--r, -.5deg)); box-shadow: 0 1px 0 #fff inset, 0 14px 26px -20px rgba(59, 47, 26, .55); }
-.c-row .c-card:nth-of-type(2) { --r: .6deg; }
-.c-row .c-card:nth-of-type(3) { --r: -.3deg; }
-.c-row .c-card::before { content: ""; position: absolute; z-index: 1; top: -9px; left: 50%; width: 60px; height: 18px; margin-left: -30px; background: var(--tape); transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
-.c-row .c-card:hover { transform: rotate(0) translateY(-3px); }
+.c-section { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 34px 0 30px; font: italic 400 clamp(24px, 2.6vw, 32px)/1.15 var(--f-head); letter-spacing: -.01em; }
+.c-section .mono { font: 500 12px var(--f-mono); font-style: normal; letter-spacing: .16em; color: var(--soft); }
+.c-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 34px 24px; }
+.c-grid li { display: flex; }
+.c-grid li:nth-child(3n + 1) { --r: -.6deg; } .c-grid li:nth-child(3n + 2) { --r: .5deg; } .c-grid li:nth-child(3n) { --r: -.25deg; }
+.c-grid .c-card { flex: 1; }
+.c-photo { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; margin: -16px -16px 4px; overflow: hidden; color: var(--wc); border-bottom: 1px solid var(--rule);
+  background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(28, 26, 23, .05) 9px 10px), color-mix(in srgb, var(--wc) 9%, var(--paper-2)); }
+.c-photo > svg { width: 54px; height: 54px; opacity: .7; }
+.c-photo .photo { position: absolute; inset: 0; margin: 0; border: 0; aspect-ratio: auto; }
+.c-year { font: italic 400 30px/1 var(--f-head); letter-spacing: -.02em; color: var(--wc); }
+.c-texte { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.c-card h4 { font: 500 19px/1.15 var(--f-head); margin: 0; letter-spacing: -.012em; text-wrap: balance; }
+.c-card { position: relative; transform: rotate(var(--r, 0deg)); box-shadow: 0 1px 0 #fff inset, 0 14px 26px -20px rgba(59, 47, 26, .55); }
+.c-row .c-card { align-self: start; }
+.c-row .c-card:nth-of-type(1) { --r: -.5deg; } .c-row .c-card:nth-of-type(2) { --r: .6deg; } .c-row .c-card:nth-of-type(3) { --r: -.3deg; }
+.c-card:hover { transform: rotate(0) translateY(-3px); }
+/* Ruban adhésif : translucide, de biais, bords déchirés ; on voit la photo à travers. */
+.c-grid .c-card::before, .c-row .c-card::before { content: ""; position: absolute; z-index: 2; top: -10px; left: 50%; width: 66px; height: 20px; margin-left: -33px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .3), transparent 25% 75%, rgba(255, 255, 255, .3)), rgba(226, 210, 168, .58);
+  clip-path: polygon(0 10%, 6% 0, 12% 8%, 88% 4%, 94% 0, 100% 8%, 97% 50%, 100% 92%, 92% 100%, 50% 94%, 6% 100%, 0 90%, 3% 50%);
+  transform: rotate(-4deg); }
+.c-grid li:nth-child(even) .c-card::before, .c-row .c-card:nth-of-type(2)::before { transform: rotate(3deg); margin-left: -20px; }
 .c-card .card-top { padding-bottom: 8px; }
-.c-empty { border: 0; min-height: 0; background: radial-gradient(circle, var(--rule-2) 1.5px, transparent 2px) center / 100% 100% no-repeat; }
+.c-temp .c-section { margin-bottom: 14px; }
+.c-temp .c-row:first-of-type { border-top: 0; }
+.c-empty { border: 0; min-height: 0; }
+/* Derrière les fiches, le hall d'un vrai musée (Kelvingrove, Glasgow, CC0), tiré à l'encre sur papier puis lavé de crème. */
+body:has(.musee-liste)::before { background: radial-gradient(130% 90% at 50% 0%, transparent 55%, rgba(170, 148, 104, .28)), var(--noise),
+  linear-gradient(180deg, rgba(239, 231, 214, .6) 0%, rgba(239, 231, 214, .84) 55%, rgba(239, 231, 214, .9) 100%),
+  url("/img/musee-fond.webp") center 30% / cover no-repeat var(--paper); }
+/* Couloir 3D : le même hall, cadré à hauteur d'yeux. Son point de fuite (les portes du fond) est placé là où
+   converge le couloir (50 %, 44,2 % : champ de 60°, caméra inclinée de 3,8°) ; on y avance en défilant (--avance, 0 → 1). */
+body:has(.musee3d)::before { background: radial-gradient(130% 90% at 50% 0%, transparent 55%, rgba(170, 148, 104, .28)), var(--noise),
+  linear-gradient(180deg, rgba(239, 231, 214, .66) 0%, rgba(239, 231, 214, .74) 50%, rgba(239, 231, 214, .82) 100%),
+  url("/img/musee-couloir.webp") 50% 44.2% / cover no-repeat var(--paper);
+  transform-origin: 50% 44.2%; transform: scale(calc(1 + var(--avance, 0) * .6)); transition: transform .35s ease-out; }
+.musee-liste, .musee3d { --soft: var(--ink-2); } /* les petits libellés gris restent lisibles sur la photo (AA) */
+@media (max-width: 760px) {
+  .c-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  /* Sur téléphone, fiches couchées : vignette carrée à gauche, texte à droite (la page fait moitié moins long). */
+  .c-grid .c-card { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 14px; align-content: start; }
+  .c-grid .c-card > * { grid-column: 2; }
+  .c-grid .c-photo { grid-column: 1; grid-row: 1 / span 4; align-self: start; margin: 0; aspect-ratio: 1; border: 1px solid var(--rule); }
+  .c-grid .c-photo > svg { width: 34px; height: 34px; }
+  .c-grid .card-top .card-letter { display: none; }
+  .c-year { font-size: 24px; }
+}

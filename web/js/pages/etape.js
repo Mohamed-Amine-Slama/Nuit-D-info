@@ -43,7 +43,7 @@ export default async function ({ el, params, navigate, scene, refreshMemory, isS
             ${prevTexts && o.lettre === mine ? html`<p class="restored">${(() => { const n = restoredCount(o.texte_efface, prevTexts[o.id]);
               return n ? L(`${n} lettre${n > 1 ? "s" : ""} retrouvée${n > 1 ? "s" : ""}`, `${n} letter${n > 1 ? "s" : ""} restored`) : L("Un vote de plus", "One more vote"); })()}</p>` : ""}
             <div class="meter" role="img" aria-label="${pct(o.part)} % ${L("des votes", "of votes")}"><span style="--v:${o.part}"></span></div>
-            ${lead ? html`<span class="badge">${L("En tête · souvenir net", "Leading · clear memory")}</span>` : html`<span class="results-meta">${L("Netteté", "Clarity")} ${pct(o.clarte)} %</span>`}
+            ${lead ? html`<span class="badge">✓ ${fadeLabel(o.clarte)}</span>` : html`<span class="results-meta">${fadeLabel(o.clarte)}</span>`}
           </div>
           ${cheminBlock(o.chemin, lead ? undefined : L("VOTRE CHEMIN · DÈS 2026", "YOUR PATH · STARTING 2026"))}`
         : html`<button class="btn btn-ghost vote-btn" type="button" data-vote="${o.lettre}">${L("Choisir ce futur", "Choose this future")}<span class="sr-only"> : ${o.titre}</span></button>`}

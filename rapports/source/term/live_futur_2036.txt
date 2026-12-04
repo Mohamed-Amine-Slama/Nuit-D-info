@@ -1,0 +1,37 @@
+
+  [1m[38;5;45m━━ 2036 · VISITE GUIDÉE 2/4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+  Trois avenirs possibles. Lequel voulez-vous garder en mémoire ?
+
+  [1ma[0m) [38;5;214m◆ INNOVATIONS         [0m [38;5;214m█████████░░░░░░░░░░░[0m   43 %[38;5;220m ★[0m
+   [38;5;214m┃[0m [1m[38;5;214mLe graphène rend l'eau de mer potable[0m[0m
+   [38;5;214m┃[0m [38;5;252mAprès des sécheresses qui ont coûté des millions de vies, des membranes[0m
+   [38;5;214m┃[0m [38;5;252mde graphène, épaisses d'un seul atome, retirent le sel et la pollution[0m
+   [38;5;214m┃[0m [38;5;252mde l'eau de mer pour presque rien. L'eau potable revient dans les[0m
+   [38;5;214m┃[0m [38;5;252mrégions les plus sèches du monde.[0m
+   [38;5;214m┃[0m [38;5;120m✓ souvenir net : c'est l'avenir le plus choisi[0m
+   [38;5;214m┃[0m [1mLE CHEMIN · ce qu'on peut commencer dès 2026[0m
+   [38;5;214m┃[0m   1. Ne jamais gaspiller l'eau du robinet
+   [38;5;214m┃[0m   2. S'intéresser à la chimie des matériaux
+   [38;5;214m┃[0m   3. Soutenir l'accès à l'eau dans le monde
+
+  [1mb[0m) [38;5;45m◆ DÉCOUVERTES         [0m [38;5;45m██████░░░░░░░░░░░░░░[0m   29 %
+   [38;5;45m┃[0m [1m[38;5;45mDe l'eau douce cachée sous les océans[0m[0m
+   [38;5;45m┃[0m [38;5;244mDe█ gé░▒ogues ca░░og▒aphien█ d'▒mm▓ns█s ░░se▒ves d'█au ▒ou▓e █ié░░es[0m
+   [38;5;45m┃[0m [38;5;244msous l█ f░▒d ▓e █a ░░r, au lar░e ▒▒s ▓ôt█s. ░om▒ées av░c ▒▒in et[0m
+   [38;5;45m┃[0m [38;5;244mfil░ré▒s a█ g░ap▒▒ne, e█les ab▒euv█nt de▒ vi▓le█ en▒iè▓es █en░ant la[0m
+   [38;5;45m┃[0m [38;5;244mgr█░de cr▓se █e ░'ea▒.[0m
+   [38;5;45m┃[0m [38;5;244msouvenir effacé à 33 %[0m
+
+  [1mc[0m) [38;5;170m◆ AVENTURES HUMAINES  [0m [38;5;170m██████░░░░░░░░░░░░░░[0m   29 %
+   [38;5;170m┃[0m [1m[38;5;170mLa grande caravane de l'eau[0m[0m
+   [38;5;170m┃[0m [38;5;244mD█s vo▓o▒ta▓░░s du mond░ █ntie▓ ac░emin█n█ des f▒lt▓░░ au ░raph█▒e[0m
+   [38;5;170m┃[0m [38;5;244m▓░░qu'a░x v██l█ges le▒ p▓░░ is▓lés du Sa▓█░, en cam██n, à dos de c▒ameau[0m
+   [38;5;170m┃[0m [38;5;244m█t ░n ░ron▓. En t▒ois ans, c▒aq▓e villag█ a e█░in ▓on ▒a█ p░o█re.[0m
+   [38;5;170m┃[0m [38;5;244msouvenir effacé à 33 %[0m
+
+  [1mVOTER  (remplacez a par b ou c)[0m
+  [38;5;156mcurl -sL -d "choix=a" \[0m
+      [38;5;156mhttps://mnemosyne-production-bb9beee5.up.railway.app/futur/2036[0m
+  [38;5;244mÉtape suivante :[0m
+  [38;5;156mcurl -sL https://mnemosyne-production-bb9beee5.up.railway.app/futur/2041[0m
+

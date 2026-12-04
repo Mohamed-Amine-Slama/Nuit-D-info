@@ -3,6 +3,7 @@
 //   { setMode, setMemory, setFocus, pulse, warp, buildCorridor, setProgress, disposeCorridor }
 import * as THREE from "three";
 import { L } from "./i18n.js";
+import { fadeLabel } from "./ui.js";
 
 const GOLD = new THREE.Color(0xd9ad72), CYAN = new THREE.Color(0xf1e6cf), BLUE = new THREE.Color(0x8a7a5e);
 const WARM_FOG = new THREE.Color(0x1d150d), NIGHT_FOG = new THREE.Color(0x17110b);
@@ -13,9 +14,9 @@ const LANE_X = { innovation: -3.4, decouverte: 0, aventure: 3.4 };
 const ROW_GAP = 4.2;
 
 export function createScene(canvas, { lowPower = false, reducedMotion = false } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, alpha: false, powerPreference: lowPower ? "low-power" : "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, alpha: true, powerPreference: lowPower ? "low-power" : "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 2));
-  renderer.setClearColor(0xefe7d6, 1);
+  renderer.setClearColor(0xefe7d6, 0); // transparent : le hall du musée (fond CSS) se voit derrière le couloir
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -129,9 +130,10 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
         const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: row.past ? 1 : 0.3 + 0.7 * clarte, depthWrite: false, side: THREE.DoubleSide });
         const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.8), mat);
         mesh.position.set(LANE_X[item.aile] ?? 0, 0, z);
-        mesh.userData = { item, baseY: 0, phase: Math.random() * 6, past: row.past };
+        mesh.userData = { item, baseY: 0, phase: Math.random() * 6, past: row.past, op: mat.opacity };
         group.add(mesh); panels.push(mesh); disposables.push(tex, mat, mesh.geometry);
         const edge = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: WING_HEX[item.aile], transparent: true, opacity: row.past ? 0.7 : 0.25 + 0.6 * clarte }));
+        edge.userData.op = edge.material.opacity;
         mesh.add(edge); disposables.push(edge.geometry, edge.material);
       });
     });
@@ -160,6 +162,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
     floor.scale.z = (rows.length * ROW_GAP + 20) / 14;
     floor.position.set(0, -2.2, zOf(rows.length - 1) / 2);
     floor.material.transparent = true; floor.material.opacity = 0.5; floor.material.depthWrite = false;
+    floor.renderOrder = -1; // le sol d'abord : ses lignes ne passent plus devant les fiches
     group.add(floor); disposables.push(floor.geometry, floor.material);
 
     scene.add(group);
@@ -197,7 +200,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
     if (!corridor || !e.target?.closest?.(".stage-hit")) return null;
     ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObjects(corridor.panels, false)[0];
+    const hit = ray.intersectObjects(corridor.panels.filter((p) => p.visible), false)[0];
     return hit ? hit.object : null;
   }
   function onPointerMove(e) {
@@ -254,7 +257,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
     camera.lookAt(look);
 
     scene.fog.color.lerp(target.fog, k);
-    renderer.setClearColor(scene.fog.color, 1);
+    renderer.setClearColor(scene.fog.color, 0);
     dustMat.color.lerp(target.dust, k);
     grid.material.opacity = lerp(grid.material.opacity, target.grid, k);
     grid.visible = grid.material.opacity > 0.01;
@@ -279,6 +282,11 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
         const u = p.userData;
         p.position.y = u.baseY + Math.sin(t * 0.8 + u.phase) * 0.06 + (p === hovered ? 0.18 : 0);
         p.scale.setScalar(lerp(p.scale.x, p === hovered ? 1.08 : 1, k * 3));
+        // Une fiche qu'on traverse s'efface (au lieu de boucher l'écran) : nette à 1,9 m et plus (la rangée lue est à ~3,5 m), nulle à 0,4 m.
+        const f = Math.min(1, Math.max(0, (camera.position.z - p.position.z - 0.4) / 1.5));
+        p.material.opacity = u.op * f;
+        p.children[0].material.opacity = p.children[0].userData.op * f;
+        p.visible = f > 0;
       });
       corridor_portal?.userData.spin.forEach((m, i) => { m.rotation.z += dt * (i ? -0.2 : 0.3) * speed; });
     }
@@ -346,10 +354,13 @@ function panelTexture(item, annee, past, clarte) {
   g.font = "500 40px Fraunces, system-ui, sans-serif"; g.fillStyle = "#1C1A17";
   wrap(g, item.titre, 30, 84, W - 60, 48, 4);
   if (!past) {
-    g.font = "500 20px IBM Plex Mono, monospace"; g.fillStyle = "#6B6255";
-    g.fillText(clarte >= 1 ? L("SOUVENIR NET", "CLEAR MEMORY") : `${L("NETTETÉ", "CLARITY")} ${Math.round(clarte * 100)} %`, 30, H - 50);
-    g.fillStyle = "rgba(28,26,23,.15)"; g.fillRect(260, H - 42, W - 290, 6);
-    g.fillStyle = wing; g.fillRect(260, H - 42, (W - 290) * clarte, 6);
+    // Les mots du terminal, sur toute la largeur (police réduite si la phrase dépasse), la jauge dessous.
+    const etat = fadeLabel(clarte);
+    let fs = 20;
+    do g.font = `500 ${fs}px IBM Plex Mono, monospace`; while (g.measureText(etat).width > W - 60 && --fs > 12);
+    g.fillStyle = "#6B6255"; g.fillText(etat, 30, H - 66);
+    g.fillStyle = "rgba(28,26,23,.15)"; g.fillRect(30, H - 34, W - 60, 6);
+    g.fillStyle = wing; g.fillRect(30, H - 34, (W - 60) * clarte, 6);
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }

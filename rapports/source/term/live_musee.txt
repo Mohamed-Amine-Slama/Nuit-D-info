@@ -1,0 +1,59 @@
+
+  [1m[38;5;250m━━ LE COULOIR DU MUSÉE · 2006 → 2046 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+  Trois salles thématiques. En haut l'exposition permanente, en bas l'éphémère.
+
+  [1mANNÉE[0m  [1m[38;5;214mINNOVATIONS           [0m[0m  [1m[38;5;45mDÉCOUVERTES           [0m[0m  [1m[38;5;170mAVENTURES HUMAINES    [0m[0m
+  [38;5;240m─────  ──────────────────────  ──────────────────────  ──────────────────────[0m
+  [1m2007[0m   [38;5;214m◆ Le smartphone[0m         [38;5;238m·[0m                       [38;5;238m·[0m                     
+         [38;5;214m  tactile[0m                                                             
+         [38;5;214m◆ M-Pesa, l'argent par[0m                                                
+         [38;5;214m  SMS[0m                                                                 
+
+  [1m2012[0m   [38;5;238m·[0m                       [38;5;45m◆ Le boson de Higgs[0m     [38;5;170m◆ Le saut depuis la[0m   
+                                 [38;5;45m◆ CRISPR, les ciseaux[0m   [38;5;170m  stratosphère[0m        
+                                 [38;5;45m  génétiques[0m                                  
+
+  [1m2015[0m   [38;5;214m◆ La fusée qui revient[0m  [38;5;45m◆ Les ondes[0m             [38;5;238m·[0m                     
+         [38;5;214m  se poser[0m              [38;5;45m  gravitationnelles[0m                           
+
+  [1m2016[0m   [38;5;214m◆ Des drones livrent[0m    [38;5;238m·[0m                       [38;5;170m◆ Le tour du monde au[0m 
+         [38;5;214m  du sang[0m                                       [38;5;170m  soleil[0m              
+
+  [1m2018[0m   [38;5;238m·[0m                       [38;5;238m·[0m                       [38;5;170m◆ Le sauvetage de la[0m  
+                                                         [38;5;170m  grotte de Tham Luang[0m
+
+  [1m2019[0m   [38;5;238m·[0m                       [38;5;45m◆ La première image[0m     [38;5;170m◆ Sur la face cachée[0m  
+                                 [38;5;45m  d'un trou noir[0m        [38;5;170m  de la Lune[0m          
+
+  [1m2020[0m   [38;5;214m◆ Les vaccins à ARN[0m     [38;5;45m◆ Le repliement des[0m     [38;5;238m·[0m                     
+         [38;5;214m  messager[0m              [38;5;45m  protéines résolu[0m                            
+
+  [1m2021[0m   [38;5;238m·[0m                       [38;5;238m·[0m                       [38;5;170m◆ Le premier vol sur[0m  
+                                                         [38;5;170m  une autre planète[0m   
+
+  [1m2022[0m   [38;5;238m·[0m                       [38;5;45m◆ Les premières images[0m  [38;5;238m·[0m                     
+                                 [38;5;45m  de James Webb[0m                               
+
+  [1m2023[0m   [38;5;238m·[0m                       [38;5;238m·[0m                       [38;5;170m◆ Près du pôle Sud de[0m 
+                                                         [38;5;170m  la Lune[0m             
+
+  [1m[38;5;51m════════════════════════════ 2026 · AUJOURD'HUI ════════════════════════════[0m[0m
+
+  [1m2031[0m   [1m[38;5;214mL'école et le travail[0m[0m   [38;5;246mLe cerveau livre le[0m     [38;5;246mUne classe à l'échelle[0m
+         [1m[38;5;214men ligne pour tous[0m[0m      [38;5;246msecret de la mémoire[0m    [38;5;246mde la planète[0m         
+         [38;5;214m████████░░░░░░░░[0m [38;5;244m 50 %[0m  [38;5;45m█████░░░░░░░░░░░[0m [38;5;244m 30 %[0m  [38;5;170m███░░░░░░░░░░░░░[0m [38;5;244m 20 %[0m
+
+  [1m2036[0m   [1m[38;5;214mLe graphène rend l'eau[0m[0m  [38;5;252mDe l'eau douce cachée[0m   [38;5;252mLa grande caravane de[0m 
+         [1m[38;5;214mde mer potable[0m[0m          [38;5;252msous les océans[0m         [38;5;252ml'eau[0m                 
+         [38;5;214m███████░░░░░░░░░[0m [38;5;244m 43 %[0m  [38;5;45m█████░░░░░░░░░░░[0m [38;5;244m 29 %[0m  [38;5;170m█████░░░░░░░░░░░[0m [38;5;244m 29 %[0m
+
+  [1m2041[0m   [1m[38;5;214mLes fermes verticales[0m[0m   [38;5;246mLe blé qui fabrique[0m     [38;5;252mLa première récolte en[0m
+         [1m[38;5;214mintelligentes[0m[0m           [38;5;246mson engrais[0m             [38;5;252mplein désert[0m          
+         [38;5;214m███████░░░░░░░░░[0m [38;5;244m 44 %[0m  [38;5;45m████░░░░░░░░░░░░[0m [38;5;244m 22 %[0m  [38;5;170m█████░░░░░░░░░░░[0m [38;5;244m 33 %[0m
+
+  [1m2046[0m   [38;5;252mDes organes imprimés[0m    [1m[38;5;45mLa thérapie génique[0m[0m     [38;5;246mDes hôpitaux flottants[0m
+         [38;5;252men 3D[0m                   [1m[38;5;45mqui guérit tout[0m[0m         [38;5;246msur les fleuves[0m       
+         [38;5;214m██████░░░░░░░░░░[0m [38;5;244m 36 %[0m  [38;5;45m███████░░░░░░░░░[0m [38;5;244m 45 %[0m  [38;5;170m███░░░░░░░░░░░░░[0m [38;5;244m 18 %[0m
+
+  [38;5;244mPlus un avenir est choisi, plus il reste net. % = votes des visiteurs.[0m
+

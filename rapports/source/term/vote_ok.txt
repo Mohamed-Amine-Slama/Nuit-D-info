@@ -1,0 +1,45 @@
+
+  [1m[38;5;120m✓ Vote enregistré :[0m[0m [1mb) Le blé qui fabrique son engrais[0m
+    22 % → 30 %   [38;5;244mce souvenir devient plus net pour tout le monde[0m
+    [38;5;244mVisible aussi sur le site :[0m
+    [38;5;156mhttps://mnemosyne-production-bb9beee5.up.railway.app/futur/2041[0m
+
+  [1m[38;5;45m━━ 2041 · VISITE GUIDÉE 3/4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+  Trois avenirs possibles. Lequel voulez-vous garder en mémoire ?
+
+  [1ma[0m) [38;5;214m◆ INNOVATIONS         [0m [38;5;214m████████░░░░░░░░░░░░[0m   40 %[38;5;220m ★[0m
+   [38;5;214m┃[0m [1m[38;5;214mLes fermes verticales intelligentes[0m[0m
+   [38;5;214m┃[0m [38;5;252mDans des tours au cœur des villes, des capteurs et une IA règlent la[0m
+   [38;5;214m┃[0m [38;5;252mlumière, l'eau et les nutriments plante par plante. La production[0m
+   [38;5;214m┃[0m [38;5;252mdouble, sans pesticides, et ces fermes utilisent 95 % d'eau en moins que[0m
+   [38;5;214m┃[0m [38;5;252mles champs.[0m
+   [38;5;214m┃[0m [38;5;120m✓ souvenir net : c'est l'avenir le plus choisi[0m
+   [38;5;214m┃[0m [1mLE CHEMIN · ce qu'on peut commencer dès 2026[0m
+   [38;5;214m┃[0m   1. Cultiver un potager, même sur un balcon
+   [38;5;214m┃[0m   2. Apprendre les bases de l'agronomie
+   [38;5;214m┃[0m   3. Manger local et de saison
+
+  [1mb[0m) [38;5;45m◆ DÉCOUVERTES         [0m [38;5;45m██████░░░░░░░░░░░░░░[0m   30 %
+   [38;5;45m┃[0m [1m[38;5;45mLe blé qui fabrique son engrais[0m[0m
+   [38;5;45m┃[0m [38;5;244mDe█ bio▓o▓istes a▓prennent ▒█ blé et au ░aï▒ █ capt▒█ l'az█te d▓ l'▒i█,[0m
+   [38;5;45m┃[0m [38;5;244mco░me l█ f█nt d▓j▓ les pois. Pl█s beso▒n ▓'engra░s ▒h█miq▓es : l░s[0m
+   [38;5;45m┃[0m [38;5;244m▒é█ol░es t█ennent, e█ le▓ ░ols comme les riv█è▓es r▒spire▓t █ ▓ouve▒u.[0m
+   [38;5;45m┃[0m [38;5;244msouvenir effacé à 25 %[0m
+   [38;5;45m┃[0m [1mVOTRE CHEMIN · ce que vous pouvez commencer dès 2026[0m
+   [38;5;45m┃[0m   1. S'intéresser à la biologie des plantes
+   [38;5;45m┃[0m   2. Composter ses déchets de cuisine
+   [38;5;45m┃[0m   3. Visiter une ferme près de chez soi
+
+  [1mc[0m) [38;5;170m◆ AVENTURES HUMAINES  [0m [38;5;170m██████░░░░░░░░░░░░░░[0m   30 %
+   [38;5;170m┃[0m [1m[38;5;170mLa première récolte en plein désert[0m[0m
+   [38;5;170m┃[0m [38;5;244mUne éq▒i░e d'agr░nomes fa█░ ▓ous░er tom█t█░ ▓t sa█░d▓s au m▓li▒u du[0m
+   [38;5;170m┃[0m [38;5;244mdéser▓ d▒ Nam▓█, ▒ans d▓s ▒er▓█s vertic▓le▒ ali▓en▒é░s par le █ol▒il et[0m
+   [38;5;170m┃[0m [38;5;244ml'░au d▒ m░░ dessalée. ▓e ▒é░ert dev░ent un p▓█ag▒r.[0m
+   [38;5;170m┃[0m [38;5;244msouvenir effacé à 25 %[0m
+
+  [1mVOTER  (remplacez a par b ou c)[0m
+  [38;5;156mcurl -sL -d "choix=a" \[0m
+      [38;5;156mhttps://mnemosyne-production-bb9beee5.up.railway.app/futur/2041[0m
+  [38;5;244mÉtape suivante :[0m
+  [38;5;156mcurl -sL https://mnemosyne-production-bb9beee5.up.railway.app/futur/2046[0m
+

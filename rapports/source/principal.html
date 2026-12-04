@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mnémosyne 2046 · Rapport du sujet national · Nuit de l'Info 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="sc l1">Ministère de l'Enseignement Supérieur et de la Recherche Scientifique</div>
+  <div class="stars">** * **</div>
+  <img class="logo" src="img/epi.svg" alt="Logo de l'EPI">
+  <div class="sc inst">EPI</div>
+  <div class="nuit">LA NUIT DE L'INFO 2026</div>
+  <div class="theme">Thème : Le musée des réussites de l'Humanité<br>(2006 → 2046)</div>
+  <div class="defi">LE <span class="sc">sujet national</span> : <span class="sc">Mnémosyne 2046</span></div>
+  <div class="lbl">Réalisé par :</div>
+  <div class="who">CCL</div>
+  <div class="lbl">Proposé par :</div>
+  <div class="partner">La Nuit de l'Info<small>Sujet national de la 20<sup>e</sup> édition</small></div>
+  <div class="annee">Année universitaire 2026-2027</div>
+</section>
+
+<h1 class="front" data-notoc>Table des matières</h1>
+<!--TOC-->
+
+<h1 class="front" data-notoc>Table des figures</h1>
+<!--LOF-->
+
+<h1 class="front">Introduction Générale</h1>
+<p>Pour sa vingtième édition, la Nuit de l'Info a raconté une histoire à ses participants. En tapant n'importe quoi dans le prompt d'une obscure intelligence artificielle, chacun s'est retrouvé projeté vingt ans dans le futur. En 2046, malgré des évènements parfois terribles, l'Humanité a trouvé le moyen de vivre et de se développer intelligemment. Puis le voyage s'est arrêté : retour en 2026, quelques minutes avant le début de la Nuit, avec des souvenirs du futur qui commencent déjà à s'effacer.</p>
+<p>Le sujet que nous avons choisi parmi les trois proposés demande de créer, à partir de ce voyage, un <em>musée des réussites de l'Humanité</em> couvrant les années 2006 à 2046 : innovations, découvertes scientifiques et aventures humaines, avec visites guidées, salles thématiques, expositions permanentes ou éphémères. Ce musée doit être ouvert à toutes et tous, accessible au plus grand nombre, et donner envie de construire l'avenir aperçu.</p>
+<p>Notre réponse s'appelle <strong>Mnémosyne 2046, le musée des souvenirs du futur</strong>. Son principe tient en une phrase : <em>un musée du futur qui ne reste net que tant que ses visiteurs le choisissent</em>. Le passé réel (2006 à 2026) y est exposé en permanence, tandis que les réussites du futur s'effacent lettre après lettre, sauf celles que les visiteurs choisissent par leurs votes.</p>
+<p>Ce rapport présente notre lecture du sujet, le cadre du projet et le mécanisme qui en est le cœur, puis décrit chaque interface du site, et termine par l'étude technique : architecture, technologies, accessibilité et performances.</p>
+
+<h1 class="chap">Présentation du sujet national</h1>
+<h2>Profil du sujet</h2>
+<p>La Nuit de l'Info est une compétition nationale qui réunit, le temps d'une nuit, des équipes d'étudiants autour d'un sujet commun. L'édition 2026 s'est déroulée du jeudi 3 décembre à 16 h 39 au vendredi 4 décembre à 8 h 01, du coucher au lever du soleil. Pour fêter ses vingt ans, elle proposait trois sujets au lieu d'un seul : deux sujets anciens et un nouveau. Le nôtre, le musée des réussites de l'Humanité, pose une question simple : que s'est-il passé entre 2006 et 2046, et quelles inventions, découvertes et aventures humaines méritent de rester dans les mémoires ?</p>
+
+<h2>Vision et mission</h2>
+<p>Le sujet décrit autant une expérience qu'un musée : un voyage, un retour brutal et un souvenir qui s'efface. Notre vision et notre mission découlent directement de ce récit.</p>
+<p class="noindent"><strong>Vision :</strong></p>
+<p class="noindent">Faire du futur une œuvre collective : un musée où les visiteurs ne se contentent pas de regarder l'avenir, mais décident lesquels de ses souvenirs survivent.</p>
+<p class="noindent"><strong>Mission :</strong></p>
+<ul>
+  <li>Exposer, de façon exacte et vérifiée, les grandes réussites réelles de 2006 à 2026, venues du monde entier.</li>
+  <li>Imaginer des réussites du futur porteuses d'espoir et plausibles, de 2031 à 2046.</li>
+  <li>Transformer chaque visite en geste : chaque choix est un vote qui garde un futur net pour tout le monde.</li>
+  <li>Donner, pour chaque futur choisi, trois premiers pas concrets à faire dès 2026.</li>
+</ul>
+
+<h2>Les piliers : années, innovations, découvertes, aventures</h2>
+<p>Le sujet impose quatre principes. Nous en avons fait l'ossature du musée :</p>
+<p class="noindent"><strong>Les années 2006 → 2046 :</strong> une seule ligne du temps, du haut vers le bas. La ligne de 2026 sépare l'exposition permanente (ce qui a eu lieu) de l'exposition éphémère (ce qui pourrait avoir lieu).</p>
+<p class="noindent"><strong>Les innovations, les découvertes et les aventures humaines :</strong> ce sont les trois <em>salles thématiques</em> du musée, appelées ailes. Chaque exposition appartient à une aile, et chaque étape du futur propose exactement un choix par aile.</p>
+
+<h2>Valeurs, éthique et impact</h2>
+<p>Le sujet demande un musée ouvert à toutes et tous et capable de donner envie de construire l'avenir. Nos choix reposent sur quatre valeurs :</p>
+<ul>
+  <li><strong>Exactitude :</strong> chaque date et chaque fait du passé a été vérifié ; les photographies sont sous licence libre et créditées.</li>
+  <li><strong>Accessibilité :</strong> navigation au clavier, contrastes suffisants, libellés pour lecteurs d'écran, respect de la réduction des animations, site bilingue français et anglais, et même une version texte pour le terminal.</li>
+  <li><strong>Sobriété :</strong> aucune connexion, aucune donnée personnelle, aucun texte libre publié ; le texte tapé à l'entrée ne quitte jamais le navigateur.</li>
+  <li><strong>Espoir actif :</strong> chaque futur mis en avant s'accompagne de gestes accessibles dès aujourd'hui, et la visite se termine sur le visiteur lui-même.</li>
+</ul>
+
+<h1 class="chap">Cadre du projet</h1>
+<h2>Contexte du projet</h2>
+<p>Le projet a été réalisé pendant la Nuit de l'Info 2026, en équipe et en temps limité. Le travail a été réparti en deux parties qui communiquent par un contrat d'API fixé dès le début de la nuit : un serveur unique, écrit en Rust, qui possède le contenu, les votes et l'effacement, et une application web monopage qui met en scène la visite. Le même serveur sert aussi une version texte du musée pour le terminal, qui a fait l'objet du défi « curl-moi ça », décrit dans un rapport séparé.</p>
+
+<h2>Description générale de Mnémosyne 2046</h2>
+<p>Dans la mythologie grecque, Mnémosyne est la déesse de la mémoire et la mère des Muses ; le mot <em>musée</em> vient lui-même des Muses. Un musée de souvenirs qui s'effacent, placé sous le nom de la déesse de la mémoire, reste cohérent jusque dans son nom.</p>
+<p>Le parcours suit le récit du sujet. Le visiteur parle à une IA quantique « imprévisible » qu'il ne faut surtout pas interroger sur le voyage dans le temps ; dès qu'il le fait, il est projeté dans un film qui fait défiler les dix-sept réussites réelles de 2006 à 2026 puis les futurs entrevus jusqu'en 2046. Le film se brouille, l'écran devient noir : « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » Commence alors la visite guidée, où il choisit, année après année, les souvenirs qu'il veut sauver.</p>
+<p>Le musée reprend le vocabulaire du sujet : le passé forme l'<em>exposition permanente</em>, les futurs l'<em>exposition éphémère</em> qui s'efface, les quatre votes la <em>visite guidée</em> et les trois ailes les <em>salles thématiques</em>.</p>
+
+<table>
+  <thead><tr><th>Partie du musée</th><th>Contenu</th><th>Chemin</th></tr></thead>
+  <tbody>
+    <tr><td>Exposition permanente</td><td>17 réussites réelles, de 2007 à 2023, sur tous les continents</td><td><code>/passe</code>, <code>/musee</code></td></tr>
+    <tr><td>Exposition éphémère</td><td>4 étapes à thème (2031 éducation, 2036 eau, 2041 alimentation, 2046 santé), 3 futurs chacune</td><td><code>/futur</code></td></tr>
+    <tr><td>Visite guidée</td><td>Un vote par étape, puis le bilan personnel</td><td><code>/futur/2031</code> … <code>/futur/bilan</code></td></tr>
+    <tr><td>Salles thématiques</td><td>Innovations, découvertes, aventures humaines</td><td><code>/musee</code></td></tr>
+    <tr><td>Salle finale</td><td>La plus grande réussite de 2046</td><td><code>/miroir</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Le cœur du projet : l'effacement</h2>
+<p>Le sujet prévient que les souvenirs du futur commencent à s'effacer. Nous avons pris cette phrase au pied de la lettre : dans Mnémosyne, l'effacement est visible et il dépend des visiteurs.</p>
+<ul>
+  <li><strong>Le passé reste net.</strong> Les expositions de 2026 et avant sont toujours entièrement lisibles : elles sont réelles.</li>
+  <li><strong>Chaque futur a une netteté</strong>, calculée par le serveur à partir des votes : le futur le plus choisi d'une étape vaut 1 ; les autres valent leurs votes divisés par ceux du premier, sans descendre sous 0,15.</li>
+  <li><strong>Une netteté faible, ce sont des lettres manquantes.</strong> Le serveur remplace une partie des lettres par les blocs ░ ▒ ▓ █. Les lettres effacées sont toujours les mêmes pour un même souvenir, et elles reviennent quand le futur regagne des votes. Le site ajoute un flou, du gris et de la transparence proportionnels.</li>
+  <li><strong>« Le chemin ».</strong> Le futur en tête de chaque étape révèle trois gestes à commencer dès 2026 pour y arriver.</li>
+  <li><strong>« Votre chemin ».</strong> Juste après un vote, le visiteur reçoit aussi le chemin du futur qu'il a choisi, même s'il n'est pas en tête : c'est sa récompense.</li>
+  <li><strong>Les votes s'effacent aussi.</strong> Chaque vote perd la moitié de son poids toutes les six heures, en plus de deux à cinq votes de départ par futur. Le musée oublie lentement : un visiteur qui arrive deux jours après un autre le trouve aussi vivant, et chaque vote pèse autant.</li>
+</ul>
+<div class="box"><p><strong>Ce que cela signifie :</strong> un futur ne reste net que si des gens continuent de le choisir. Les futurs que personne ne choisit disparaissent.</p></div>
+
+<h2>Description du projet par interface</h2>
+<p>Cette section présente les interfaces du site dans l'ordre de la visite. Les captures ont été faites sur la version finale du site, en français. Le site existe aussi en anglais (bouton FR / EN de l'en-tête).</p>
+
+<h3>L'entrée : l'IA quantique</h3>
+<p>La page d'accueil ne montre ni logo ni menu : seulement « Notre IA quantique la plus avancée. Imprévisible. » et un avertissement, « Ne lui parlez pas de voyage dans le temps ». Quoi que le visiteur écrive, l'IA répond par la même question : « Voulez-vous me poser une question sur le voyage dans le temps ? ». Dès qu'il parle de voyage dans le temps, ou qu'il répond oui, la transition temporelle se déclenche. Il n'y a pas de vrai modèle de langage : la réponse est fixe et le texte tapé n'est jamais envoyé ni conservé.</p>
+<figure><img src="img/web-entree.jpg" alt=""><figcaption>Page d'entrée : l'IA quantique et son avertissement</figcaption></figure>
+
+<h3>Le film : l'exposition permanente</h3>
+<p>Le film d'environ une minute est construit dans la page à partir de l'API, avec pause et bouton pour passer. Il projette les dix-sept réussites réelles comme une vieille pellicule (perforations, rayures, photos qui se développent), puis le futur en tête de chaque étape jusqu'en 2046. Il se termine comme la vidéo du sujet : un glitch, le noir, puis « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » et « Le temps presse : à vous de décider lesquels survivront. ». Avec la réduction des animations activée, le film est remplacé par une liste fixe et les mêmes phrases.</p>
+<figure><img src="img/web-passe.jpg" alt=""><figcaption>Le film de l'exposition permanente, en 2012</figcaption></figure>
+
+<h3>La visite guidée</h3>
+<p>La page <code>/futur</code> présente les quatre étapes de l'exposition éphémère, le futur en tête de chacune et la mémoire collective, c'est-à-dire la netteté moyenne de tous les futurs. Chaque étape propose ensuite trois futurs sur le même thème, un par salle. Avant le vote, les futurs peu choisis sont à moitié effacés ; après le vote, le site affiche la part des votes de chaque futur, tamponne le choix « CLASSÉ », souligne en rouge les lettres retrouvées et révèle « Votre chemin ».</p>
+<figure><img src="img/web-futur.jpg" alt=""><figcaption>La visite guidée : quatre souvenirs à sauver</figcaption></figure>
+<figure><img src="img/web-etape-avant.jpg" alt=""><figcaption>L'étape 2036 avant le vote : les futurs peu choisis s'effacent</figcaption></figure>
+<figure><img src="img/web-etape-apres.jpg" alt=""><figcaption>L'étape 2036 après le vote : parts des votes, tampon et lettres retrouvées</figcaption></figure>
+
+<h3>Les derniers votes</h3>
+<p>Sous la visite guidée et sur chaque étape, le registre « Derniers votes » affiche les huit votes les plus récents, avec leur ancienneté et leur origine : depuis le site ou depuis un terminal. Il se rafraîchit toutes les cinq secondes. Un vote envoyé avec <code>curl</code> apparaît ainsi sur le site en quelques secondes : les deux versions partagent le même état.</p>
+<figure><img src="img/web-derniers-votes.jpg" alt=""><figcaption>Le registre des derniers votes, dont un vote venu d'un terminal</figcaption></figure>
+
+<h3>Mon 2046 : le bilan</h3>
+<p>Le bilan met côte à côte le chemin du visiteur, lu dans le stockage local de son navigateur, et le futur collectif, c'est-à-dire le futur le plus voté à chaque étape. Il indique combien de ses choix rejoignent la majorité et rappelle les chemins révélés.</p>
+<figure><img src="img/web-bilan.jpg" alt=""><figcaption>Le bilan : mon futur et le futur des visiteurs</figcaption></figure>
+
+<h3>Le musée : le couloir du temps</h3>
+<p>La page <code>/musee</code> rassemble tout le musée. La salle est posée sur le fond d'un grand hall de musée. En haut, l'exposition permanente présente les dix-sept réussites réelles en une grille de fiches d'archive classées par année, toutes construites de la même façon : photographie (ou motif hachuré à la couleur de la salle quand il n'y en a pas), salle, numéro d'inventaire, année, titre et extrait. En bas, sous la ligne de 2026, l'exposition éphémère range les futurs en trois salles, effacés selon leurs votes. Un second mode, le couloir 3D réalisé avec Three.js, permet de parcourir le temps en faisant défiler la page. La vue liste est le mode par défaut, et le seul proposé sur mobile, sans WebGL ou avec la réduction des animations.</p>
+<figure><img src="img/web-musee.jpg" alt=""><figcaption>Le musée : l'exposition permanente</figcaption></figure>
+<figure><img src="img/web-musee-futur.jpg" alt=""><figcaption>Le musée : l'exposition éphémère en trois salles thématiques</figcaption></figure>
+<figure><img src="img/web-musee-3d.jpg" alt=""><figcaption>Le couloir 3D du musée</figcaption></figure>
+
+<h3>La fiche d'exposition</h3>
+<p>Chaque souvenir a sa page : année, salle, titre, texte et photographie créditée pour le passé ; part des votes, netteté, bouton de vote et « Le chemin » pour le futur. Les photographies des futurs pâlissent avec leur netteté : une photo nette signale un futur choisi.</p>
+<figure><div class="pair"><img src="img/web-expo-passe.jpg" alt=""><img src="img/web-expo-futur.jpg" alt=""></div><figcaption>Fiches d'exposition : le smartphone (2007) et l'eau de mer potable (2036)</figcaption></figure>
+
+<h3>La dernière porte : le miroir</h3>
+<p>La visite se termine dans la salle 2046 devant une porte : « Découvrez la plus grande réussite de 2046 ». Derrière, pas de machine, mais un miroir portant la mention « Vous. » et les futurs choisis par le visiteur. Le cartel explique : ce sont des humains qui ont inventé ces technologies, surmonté les catastrophes et reconstruit le monde, grâce à leur intelligence et à leur solidarité. Nous sommes en 2026, le temps presse, et ce futur ne se construira pas sans le visiteur.</p>
+<figure><img src="img/web-miroir.jpg" alt=""><figcaption>La salle finale : la plus grande réussite de 2046</figcaption></figure>
+
+<h1 class="chap">Étude Technique</h1>
+<p>Dans ce chapitre, nous présentons l'architecture de la solution, les technologies utilisées, puis les choix faits pour l'accessibilité, les performances et la qualité.</p>
+
+<h2>Architecture générale</h2>
+<p>Toute la logique vit dans un seul serveur Rust. Il lit le contenu une fois au démarrage, garde les votes en mémoire et les enregistre dans un fichier JSON à chaque vote, par écriture atomique (fichier temporaire puis renommage). L'effacement est calculé uniquement côté serveur, si bien que le site et le terminal affichent exactement les mêmes lettres. Le serveur répond sur une seule adresse à trois types de clients :</p>
+<ul>
+  <li><code>/api/…</code> renvoie du JSON à l'application web ;</li>
+  <li>les chemins des pages (<code>/</code>, <code>/passe</code>, <code>/futur</code>, …) renvoient l'application web à un navigateur et un écran texte de 80 colonnes à <code>curl</code> ;</li>
+  <li>tout autre chemin est servi comme fichier statique depuis le dossier <code>web/</code>.</li>
+</ul>
+<pre class="code">GET  /api/passe          → [ Exposition du passé, ... ] triées par année
+GET  /api/futur          → { memoire_collective, etapes: [ Étape, ... ], derniers_votes: [ ... ] }
+GET  /api/futur/:annee   → Étape { annee, options: [ Futur, Futur, Futur ] }
+POST /api/futur/:annee   {"choix":"a"} → l'étape mise à jour, avec le chemin du futur choisi
+                         erreurs : 400 choix invalide · 404 année inconnue · 429 trop rapide
+GET  /api/expo/:id       → une exposition du passé ou un futur
+Futur : { id, annee, lettre, aile, titre, texte_efface, votes, part, clarte, chemin }
+Ajouter ?lang=en donne les textes anglais, avec les mêmes formes.</pre>
+<p>Le contenu complet du musée tient dans un seul fichier, <code>data/musee.json</code>, avec un bloc anglais pour chaque souvenir. Le serveur refuse de démarrer si un texte dépasse les limites (titre de 40 caractères, texte de 280, étapes du chemin de 60) ou si une traduction manque.</p>
+
+<h2>Environnement de travail</h2>
+<p>Cette section décrit l'environnement adopté pour le développement du site, ainsi que les outils et technologies mobilisés tout au long du projet.</p>
+<h3>Environnement logiciel et technologies utilisées</h3>
+<table>
+  <thead><tr><th>Technologie</th><th>Rôle dans le projet</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Rust 1.99</strong> (édition 2024)</td><td>Langage du serveur : sûreté mémoire, binaire unique, temps de réponse inférieur à la milliseconde.</td></tr>
+    <tr><td><strong>axum 0.8, tokio</strong></td><td>Serveur HTTP asynchrone : routes, API JSON, écrans texte diffusés en flux.</td></tr>
+    <tr><td><strong>serde, serde_json</strong></td><td>Lecture du contenu et des votes, réponses JSON de l'API.</td></tr>
+    <tr><td><strong>tower-http</strong></td><td>Fichiers statiques et compression Brotli (niveau 5) avec repli gzip.</td></tr>
+    <tr><td><strong>HTML, CSS, JavaScript</strong></td><td>Application monopage sans framework ni étape de compilation : routeur History API, modules ES.</td></tr>
+    <tr><td><strong>Three.js 0.169</strong></td><td>Couloir 3D du musée, chargé seulement sur la page du musée.</td></tr>
+    <tr><td><strong>Fraunces, IBM Plex Mono</strong></td><td>Typographies de la direction artistique « archive papier ».</td></tr>
+    <tr><td><strong>Docker, Railway</strong></td><td>Image en deux étapes, hébergement à Amsterdam, volume persistant pour les votes.</td></tr>
+    <tr><td><strong>Cloudflare R2</strong></td><td>Hébergement des photographies et du film, hors du serveur applicatif.</td></tr>
+    <tr><td><strong>Git, GitHub</strong></td><td>Gestion de versions et travail à plusieurs sur le même dépôt.</td></tr>
+  </tbody>
+</table>
+
+<h3>Direction artistique</h3>
+<p>Le site adopte le style d'une archive de musée : papier crème et encre, titres en Fraunces, fiches scotchées, une encre par salle (bleu de Prusse pour les innovations, violet pour les découvertes, ocre pour les aventures) et un rouge tampon pour l'action. Le passé se regarde dans une salle de projection sombre. L'effacement prend la forme de taches d'encre : les caractères ░▒▓█ restent dans la page, seul leur aspect change, afin que le texte lu par un lecteur d'écran soit le même que celui du serveur.</p>
+
+<h2>Accessibilité</h2>
+<p>Le sujet demande un musée accessible au plus grand nombre. Le site respecte les points suivants :</p>
+<ul>
+  <li>navigation complète au clavier, lien d'évitement « Aller au contenu », contrastes suffisants ;</li>
+  <li>langue de la page déclarée (<code>lang="fr"</code> ou <code>"en"</code>) et site entièrement bilingue ;</li>
+  <li>libellés pour lecteurs d'écran, par exemple « Souvenir effacé à 63 % » ;</li>
+  <li><code>prefers-reduced-motion</code> respecté : pas de film ni de glitch, vue liste du musée ;</li>
+  <li>mise en page adaptée aux téléphones : les trois salles se rangent en une colonne et chaque fiche garde la couleur de sa salle ;</li>
+  <li>une version texte complète pour le terminal, lisible sans navigateur.</li>
+</ul>
+
+<h2>Performances et hébergement</h2>
+<p>Le serveur a d'abord tourné aux États-Unis : chaque requête traversait l'Atlantique. Nous l'avons déplacé dans la région Railway la plus proche du jury, Amsterdam, et le temps avant le premier octet est passé d'environ 270 ms à environ 110 ms. Les réponses JSON sont compressées en Brotli (7,5 ko ramenés à 2,9 ko). Les photographies, recompressées en WebP de 1000 pixels (2,25 Mo ramenés à 1,33 Mo pour l'ensemble), et le film sont servis par Cloudflare R2, avec un cache navigateur d'une semaine. La scène 3D n'est chargée que sur la page du musée.</p>
+<table>
+  <thead><tr><th>Chemin</th><th class="r">Avant</th><th class="r">Après</th></tr></thead>
+  <tbody>
+    <tr><td><code>/futur/2031</code>, <code>/musee</code>, <code>/futur/bilan</code></td><td class="r">≈ 270 ms</td><td class="r">≈ 110 ms</td></tr>
+    <tr><td><code>/api/futur</code> (JSON)</td><td class="r">7 577 o, ≈ 260 ms</td><td class="r">2 923 o, ≈ 110 ms</td></tr>
+  </tbody>
+</table>
+
+<h2>Qualité et tests</h2>
+<p>Le serveur est couvert par 77 tests automatisés (<code>cargo test</code>) : 50 tests unitaires (contenu et limites de longueur, effacement, calcul des votes et de leur demi-vie, reprise après un fichier de votes corrompu, adresse IP falsifiée) et 27 tests des routes (API, codes d'erreur 400, 404 et 429, choix du format texte ou HTML, largeur de 80 colonnes de chaque écran, compression). Le parcours web a été vérifié de bout en bout dans le navigateur, sans erreur dans la console.</p>
+
+<h1 class="front">Conclusion Générale</h1>
+<p>Le sujet de cette vingtième Nuit de l'Info demandait d'imaginer un musée des réussites de l'Humanité, ouvert à toutes et tous, à partir d'un souvenir du futur qui s'efface. Nous avons voulu que cet effacement ne soit pas un décor, mais la règle du musée : le passé réel reste net, et l'avenir ne reste lisible que tant que des visiteurs le choisissent.</p>
+<p>Mnémosyne 2046 suit le récit du sujet de bout en bout, de l'IA quantique de l'entrée jusqu'au miroir de la dernière salle. Chaque vote, venu du site ou d'un terminal, modifie le même musée pour tout le monde, et chaque futur choisi s'accompagne de trois gestes à commencer dès 2026.</p>
+<p>Techniquement, un serveur Rust unique porte le contenu, les votes et l'effacement, ce qui garantit que toutes les versions du musée montrent les mêmes souvenirs. Le site reste en ligne jusqu'au 11 décembre ; à chaque nouveau visiteur de décider quels souvenirs survivront.</p>
+<p>Le projet en ligne :</p>
+<pre class="code">Site    https://mnemosyne-production-bb9beee5.up.railway.app
+Vidéo   https://pub-0b8ba08cf2734622bf6403b322e68d97.r2.dev/mnemosyne-2046.mp4
+Code    https://github.com/Mohamed-Amine-Slama/Nuit-D-info</pre>
+<p>La dernière salle le rappelle : la plus grande réussite de 2046 n'est pas une machine, c'est l'être humain qui l'a construite. Le temps presse, et ce futur ne se construira pas sans nous.</p>
+
+</body>
+</html>

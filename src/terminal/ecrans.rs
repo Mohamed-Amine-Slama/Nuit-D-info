@@ -159,7 +159,7 @@ pub fn commandes(base: &str) -> Vec<String> {
         String::new(),
     ];
     for (c, d) in rangs {
-        l.push(format!("  {}{d}", couleur(CMD, &pad(c, 20))));
+        l.push(format!("  {}{d}", couleur(CMD, &pad(c, 26))));
     }
     l.push(String::new());
     l.push(format!("  {}", gras("VOTER POUR UN AVENIR")));
@@ -181,7 +181,7 @@ pub fn accueil(memoire: f64, base: &str) -> Vec<String> {
     l.push(String::new());
     l.push(centre(&format!("{} {}", gras(&couleur(PORTAIL, "Mnémosyne 2046")), couleur(GRIS, "· le musée des souvenirs du futur")), LARGEUR));
     l.push(String::new());
-    l.extend(PITCH.iter().map(|p| format!("  {}", couleur(252, p))));
+    l.extend(PITCH.iter().map(|p| format!("  {} {}", couleur(PORTAIL, "┃"), couleur(252, p))));
     l.push(String::new());
     l.push(memoire_ligne(memoire));
     l.push(String::new());
@@ -198,11 +198,15 @@ pub fn passe(m: &Musee, base: &str) -> Vec<String> {
     ];
     film(&mut l, base);
     l.push(String::new());
+    let mut annee_avant = 0;
     for p in &m.passe {
         let c = couleur_aile(p.aile);
-        l.push(format!("  {} {} {}  {}", gras(&p.annee.to_string()), couleur(c, "━━◆"), couleur(c, p.aile.libelle()), gras(&p.titre)));
+        // A year shown once, so two memories of the same year hang off the same mark of the timeline.
+        let annee = if p.annee == annee_avant { " ".repeat(4) } else { gras(&p.annee.to_string()) };
+        annee_avant = p.annee;
+        l.push(format!("  {annee} {} {}  {}", couleur(c, "━━◆"), couleur(c, p.aile.libelle()), gras(&p.titre)));
         for t in wrap(&p.texte, 68) {
-            l.push(format!("       {}  {}", couleur(240, "┃"), couleur(250, &t)));
+            l.push(format!("       {}  {}", couleur(c, "┃"), couleur(250, &t)));
         }
         l.push(format!("       {}", couleur(240, "┃")));
     }
@@ -246,10 +250,10 @@ fn ligne_vote(v: &VoteRecent) -> String {
 
 fn rang_option(o: &OptionVue) -> String {
     let meneur = meneur(o);
-    let t = pad(&tronque(&o.titre, 34), 34);
+    let t = pad(&tronque(&o.titre, 40), 40);
     let t = if meneur { gras(&couleur(couleur_aile(o.aile), &t)) } else { couleur(gris_clarte(o.clarte), &t) };
     let etoile = if meneur { couleur(220, " ★") } else { String::new() };
-    format!("   {}) {t} {}  {:>3} %{etoile}", o.lettre, couleur(couleur_aile(o.aile), &barre(o.part, 20)), pct(o.part))
+    format!("   {}) {t} {}  {:>3} %{etoile}", o.lettre, couleur(couleur_aile(o.aile), &barre(o.part, 18)), pct(o.part))
 }
 
 pub fn futur(v: &FuturVue, base: &str) -> Vec<String> {
@@ -297,14 +301,16 @@ pub fn etape(e: &EtapeVue, base: &str) -> Vec<String> {
             couleur(c, &barre(o.part, 20)),
             pct(o.part)
         ));
-        l.push(format!("     {}", gras(&couleur(c, &o.titre))));
+        // A rule in the wing's colour down the option, so each of the three reads as its own card.
+        let bord = |s: &str| format!("   {} {s}", couleur(c, "┃"));
+        l.push(bord(&gras(&couleur(c, &o.titre))));
         let g = if o.clarte >= 1.0 { 252 } else { GRIS };
-        l.extend(wrap(&o.texte_efface, 72).iter().map(|t| format!("     {}", couleur(g, t))));
-        l.push(format!("     {}", etat_souvenir(o.clarte)));
+        l.extend(wrap(&o.texte_efface, 72).iter().map(|t| bord(&couleur(g, t))));
+        l.push(bord(&etat_souvenir(o.clarte)));
         if let Some(ch) = &o.chemin {
             let t = if meneur(o) { "LE CHEMIN · ce qu'on peut commencer dès 2026" } else { "VOTRE CHEMIN · ce que vous pouvez commencer dès 2026" };
-            l.push(format!("     {}", gras(t)));
-            l.extend(ch.iter().enumerate().map(|(k, s)| format!("       {}. {s}", k + 1)));
+            l.push(bord(&gras(t)));
+            l.extend(ch.iter().enumerate().map(|(k, s)| bord(&format!("  {}. {s}", k + 1))));
         }
         l.push(String::new());
     }
@@ -357,9 +363,16 @@ pub fn bilan(v: &FuturVue, base: &str) -> Vec<String> {
     for e in &v.etapes {
         let Some(o) = e.options.iter().find(|o| o.chemin.is_some()) else { continue };
         let c = couleur_aile(o.aile);
-        l.push(format!("  {} {} {}  {}", gras(&e.annee.to_string()), couleur(c, "━━◆"), gras(&couleur(c, &o.titre)), couleur(GRIS, &format!("{} %", pct(o.part)))));
+        l.push(format!(
+            "  {} {} {} {} {}",
+            gras(&e.annee.to_string()),
+            couleur(c, "━━◆"),
+            gras(&couleur(c, &pad(&tronque(&o.titre, 40), 40))),
+            couleur(c, &barre(o.part, 12)),
+            couleur(GRIS, &format!("{:>3} %", pct(o.part)))
+        ));
         for (k, s) in o.chemin.iter().flatten().enumerate() {
-            l.push(format!("       {}  {}. {s}", couleur(240, "┃"), k + 1));
+            l.push(format!("       {}  {}. {s}", couleur(c, "┃"), k + 1));
         }
         l.push(format!("       {}", couleur(240, "┃")));
     }
@@ -374,21 +387,23 @@ pub fn miroir(base: &str) -> Vec<String> {
     let or = |s: &str| couleur(222, s);
     let mut l = vec![String::new(), titre("LA DERNIÈRE PORTE · SALLE 2046", 222), String::new()];
     for r in [
-        "┌──────────────────────────────────────────────┐",
-        "│                                              │",
-        "│   DÉCOUVREZ LA PLUS GRANDE RÉUSSITE DE 2046  │",
-        "│                                              │",
-        "│                                         ●    │",
-        "│                                              │",
-        "└──────────────────────────────────────────────┘",
+        "┌───────────────────────────────────────────────┐",
+        "│                                               │",
+        "│   DÉCOUVREZ LA PLUS GRANDE RÉUSSITE DE 2046   │",
+        "│                                               │",
+        "│                                          ●    │",
+        "│                                               │",
+        "└───────────────────────────────────────────────┘",
     ] {
         l.push(centre(&or(r), LARGEUR));
     }
     l.push(String::new());
     l.push(centre(&couleur(GRIS, "La porte s'ouvre. Pas de machine derrière : un miroir."), LARGEUR));
     l.push(String::new());
-    for r in [".-\"\"\"\"\"\"\"\"\"\"-.", ".'              '.", "/                  \\", "|       Vous.        |", "\\                  /", "'.              .'", "'-..........-'"] {
-        l.push(centre(&gras(&couleur(252, r)), LARGEUR));
+    let glace = [".-\"\"\"\"\"\"\"\"\"\"-.", ".'              '.", "/                  \\", "|       Vous.        |", "\\                  /", "'.              .'", "'-..........-'"];
+    // Pale cyan at the rims to white at the centre: the glass catches the light where the visitor stands.
+    for (r, c) in glace.iter().zip([195, 159, 153, 255, 153, 159, 195]) {
+        l.push(centre(&gras(&couleur(c, r)), LARGEUR));
     }
     l.push(String::new());
     l.push(centre(&couleur(GRIS, "2046 · L'être humain · Inv. 2046-Vous"), LARGEUR));
@@ -410,7 +425,15 @@ pub fn miroir(base: &str) -> Vec<String> {
 pub fn musee(m: &Musee, v: &FuturVue) -> Vec<String> {
     const COL: usize = 22;
     let ailes = [Aile::Innovation, Aile::Decouverte, Aile::Aventure];
-    let rang = |annee: &str, cellules: [String; 3]| format!("  {annee}   {}", cellules.join("  "));
+    // One year over as many lines as its tallest cell, then a blank line: titles wrap instead of being cut.
+    let rangee = |l: &mut Vec<String>, annee: u16, cellules: [Vec<String>; 3]| {
+        for k in 0..cellules.iter().map(Vec::len).max().unwrap_or(0) {
+            let a = if k == 0 { gras(&annee.to_string()) } else { " ".repeat(4) };
+            let c: Vec<String> = cellules.iter().map(|c| pad(c.get(k).map_or("", String::as_str), COL)).collect();
+            l.push(format!("  {a}   {}", c.join("  ")));
+        }
+        l.push(String::new());
+    };
     let mut l = vec![
         String::new(),
         titre("LE COULOIR DU MUSÉE · 2006 → 2046", 250),
@@ -419,45 +442,58 @@ pub fn musee(m: &Musee, v: &FuturVue) -> Vec<String> {
     ];
     l.push(format!("  {}  {}", gras("ANNÉE"), ailes.map(|a| gras(&couleur(couleur_aile(a), &pad(a.libelle(), COL)))).join("  ")));
     l.push(format!("  {}", couleur(240, &format!("{}  {}", "─".repeat(5), ["─".repeat(COL), "─".repeat(COL), "─".repeat(COL)].join("  ")))));
-    let mut par_annee: BTreeMap<u16, [Vec<&str>; 3]> = BTreeMap::new();
+    let mut par_annee: BTreeMap<u16, [Vec<String>; 3]> = BTreeMap::new();
     for p in &m.passe {
         let i = ailes.iter().position(|a| *a == p.aile).unwrap_or(0);
-        par_annee.entry(p.annee).or_default()[i].push(&p.titre);
-    }
-    for (annee, voies) in &par_annee {
-        let n = voies.iter().map(Vec::len).max().unwrap_or(0);
-        for k in 0..n {
-            let cellules = [0, 1, 2].map(|i| match voies[i].get(k) {
-                Some(t) => couleur(couleur_aile(ailes[i]), &pad(&tronque(t, COL), COL)),
-                None => pad(&if k == 0 { couleur(238, "·") } else { String::new() }, COL),
-            });
-            l.push(rang(&if k == 0 { gras(&annee.to_string()) } else { "    ".to_string() }, cellules));
+        let cellule = &mut par_annee.entry(p.annee).or_default()[i];
+        for (k, t) in wrap(&p.titre, COL - 2).iter().enumerate() {
+            cellule.push(couleur(couleur_aile(p.aile), &format!("{} {t}", if k == 0 { "◆" } else { " " })));
         }
     }
-    l.push(portail());
-    for e in &v.etapes {
-        let cellules = [0, 1, 2].map(|i| match e.options.get(i) {
-            Some(o) => {
-                let t = format!("{} {:>3}%", pad(&tronque(&o.titre, COL - 5), COL - 5), pct(o.part));
-                if o.chemin.is_some() { gras(&couleur(252, &t)) } else { couleur(gris_clarte(o.clarte), &t) }
-            }
-            None => pad("", COL),
-        });
-        l.push(rang(&gras(&e.annee.to_string()), cellules));
+    for (annee, mut cellules) in par_annee {
+        cellules.iter_mut().filter(|c| c.is_empty()).for_each(|c| c.push(couleur(238, "·")));
+        rangee(&mut l, annee, cellules);
     }
+    l.push(portail());
     l.push(String::new());
+    for e in &v.etapes {
+        // Titles padded to the same height so the three bars of a year sit on one line.
+        let n = e.options.iter().map(|o| wrap(&o.titre, COL).len()).max().unwrap_or(0);
+        let cellules = [0, 1, 2].map(|i| {
+            let Some(o) = e.options.get(i) else { return Vec::new() };
+            let c = couleur_aile(o.aile);
+            let mut cel: Vec<String> = wrap(&o.titre, COL)
+                .iter()
+                .map(|t| if o.chemin.is_some() { gras(&couleur(c, t)) } else { couleur(gris_clarte(o.clarte), t) })
+                .collect();
+            cel.resize(n, String::new());
+            cel.push(format!("{} {}", couleur(c, &barre(o.part, COL - 6)), couleur(GRIS, &format!("{:>3} %", pct(o.part)))));
+            cel
+        });
+        rangee(&mut l, e.annee, cellules);
+    }
     l.push(format!("  {}", couleur(GRIS, "Plus un avenir est choisi, plus il reste net. % = votes des visiteurs.")));
     l.push(String::new());
     l
 }
 
+/// A museum label: the wing's drawing on the left, the title and text beside it (60 columns).
+fn cartel(a: Aile, titre_colore: String, texte: &str, gris: u8) -> Vec<String> {
+    let dessin = art(a);
+    let mut droite = vec![titre_colore, String::new()];
+    droite.extend(wrap(texte, 60).iter().map(|t| couleur(gris, t)));
+    (0..droite.len().max(dessin.len()))
+        .map(|k| {
+            let gauche = dessin.get(k).map_or(String::new(), |d| couleur(couleur_aile(a), d));
+            format!("  {}{}", pad(&gauche, 16), droite.get(k).map_or("", String::as_str))
+        })
+        .collect()
+}
+
 pub fn expo_passe(p: &Passe) -> Vec<String> {
     let c = couleur_aile(p.aile);
     let mut l = vec![String::new(), titre(&format!("SOUVENIR · {} · {}", p.annee, p.aile.libelle()), c), String::new()];
-    l.extend(art(p.aile).iter().map(|a| format!("    {}", couleur(c, a))));
-    l.push(String::new());
-    l.push(format!("  {}", gras(&p.titre)));
-    l.extend(wrap(&p.texte, 76).iter().map(|t| format!("  {}", couleur(252, t))));
+    l.extend(cartel(p.aile, gras(&p.titre), &p.texte, 252));
     l.push(String::new());
     l.push(format!("  {}", couleur(120, "✓ Souvenir réel : celui-là ne s'efface pas.")));
     l.push(String::new());
@@ -467,11 +503,7 @@ pub fn expo_passe(p: &Passe) -> Vec<String> {
 pub fn expo_futur(o: &OptionVue, base: &str) -> Vec<String> {
     let c = couleur_aile(o.aile);
     let mut l = vec![String::new(), titre(&format!("SOUVENIR DU FUTUR · {} · {}", o.annee, o.aile.libelle()), c), String::new()];
-    l.extend(art(o.aile).iter().map(|a| format!("    {}", couleur(c, a))));
-    l.push(String::new());
-    l.push(format!("  {}", gras(&couleur(c, &o.titre))));
-    let g = if o.clarte >= 1.0 { 252 } else { GRIS };
-    l.extend(wrap(&o.texte_efface, 76).iter().map(|t| format!("  {}", couleur(g, t))));
+    l.extend(cartel(o.aile, gras(&couleur(c, &o.titre)), &o.texte_efface, if o.clarte >= 1.0 { 252 } else { GRIS }));
     l.push(String::new());
     l.push(format!("  Mémoire du souvenir  {}  {} %", couleur(c, &barre(o.clarte, 20)), pct(o.clarte)));
     l.push(format!("  {}", etat_souvenir(o.clarte)));
@@ -517,7 +549,20 @@ mod tests {
     }
 
     fn texte(lignes: &[String]) -> String {
-        lignes.iter().map(|l| strip_ansi(l).trim().to_string()).collect::<Vec<_>>().join(" ")
+        // The ┃ rule is decoration, not text: drop it so sentences wrapped beside it read whole.
+        lignes.iter().map(|l| strip_ansi(l).trim().trim_start_matches('┃').trim().to_string()).collect::<Vec<_>>().join(" ")
+    }
+
+    #[test]
+    fn musee_et_futur_sans_titre_coupe() {
+        let (m, v) = ctx("coupe");
+        let f = v.vue_futur(&m);
+        for lignes in [musee(&m, &f), futur(&f, BASE), commandes(BASE)] {
+            let t = texte(&lignes);
+            assert!(!t.contains('…'), "titre coupé : {t}");
+        }
+        let t = texte(&commandes(BASE));
+        assert!(!t.contains("2036Un"), "commande collée à sa description : {t}");
     }
 
     #[test]

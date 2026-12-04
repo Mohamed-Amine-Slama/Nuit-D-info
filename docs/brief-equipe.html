@@ -126,6 +126,32 @@ RecentVote:   { &quot;annee&quot;: 2046, &quot;lettre&quot;: &quot;b&quot;, &quo
 - `memoire_collective` is the average `clarte` of all 15 future options. Show it in the header, as in &quot;M&#233;moire collective : 41 %&quot;.
 - The server starts each option at 2 to 5 votes, so nothing is empty at launch.
 
+## All paths (site, curl and API)
+
+One address serves everything (routes in `src/pages.rs` and `src/api.rs`). For each page path the server checks who is asking. curl, Wget and HTTPie (by User-Agent), and any client whose `Accept` header doesn&#x27;t include `text/html`, get the terminal version: 80 columns wide, in colour. Browsers get `index.html`, and the site&#x27;s router (`web/js/app.js`) takes over. Add `?format=text` or `?format=html` to force one or the other.
+
+| Path | Method | In a browser (the site) | With curl (`curl -sL ADRESSE/path`) |
+|---|---|---|---|
+| `/` | GET | Entrance: the quantum AI, then the film | Banner, pitch, collective memory, list of commands and the film commands (lines appear over 1.5 s) |
+| `/passe` | GET | The film, about 55 s | Timeline of the 17 real achievements, 2006 &#8594; 2026, ending on &#171; Le temps presse &#187; (lines appear over 1.5 s) |
+| `/futur` | GET | The guided tour: 4 steps, vote shares, recent votes | The 4 steps with their vote bars (&#9733; = leading) and the last 5 votes |
+| `/futur/2031`, `/futur/2036`, `/futur/2041`, `/futur/2046` | GET | One step: 3 futures to choose from | The 3 futures: faded text, shares, &#171; Le chemin &#187; of the leader, the vote command |
+| the same 4 paths | POST | Redirects to the step page (the site votes through `/api`) | Vote: `curl -sL -d &quot;choix=a&quot; ADRESSE/futur/2031` (`a`, `b` or `c`). Shows the share before &#8594; after, then &#171; Votre chemin &#187;. Errors: 400 missing or bad choice, 404 unknown year, 429 voting too fast (one vote every 3 s per step) |
+| `/futur/bilan` | GET | Your 2046: your path next to the collective future | The leading future of each step, its share and its chemin |
+| `/musee` | GET | The museum corridor | The corridor as a table: years &#215; the 3 wings, the 2026 line, then the futures with their vote bars |
+| `/miroir` | GET | The last door: the mirror ending | The same door and mirror, as text |
+| `/expo/:id` | GET | One exhibit | One exhibit as a museum label. Future ones add their clarity, &#171; Le chemin &#187; and the vote command |
+| `/voyage` | GET | No page (the site has no route for it) | Time-travel animation, redrawn in place, under 3 s |
+| `/film.mp4` | GET | 307 redirect to the film on R2 | The same redirect. `mpv --vo=tct --really-quiet ADRESSE/film.mp4` plays it in the terminal |
+| `/api/passe`, `/api/futur`, `/api/futur/:annee`, `/api/expo/:id` | GET, and POST on `/api/futur/:annee` to vote | JSON, see the API contract above | The same JSON |
+
+Any other path serves the matching file from `web/` (JS, CSS, images). If there&#x27;s none, a browser gets `index.html`, and curl gets a &#171; Ce souvenir n&#x27;existe pas (encore). &#187; screen with the list of commands, with status 404.
+
+The 29 ids for `/expo/:id` and `/api/expo/:id`:
+
+- **Past (17):** `smartphone-2007`, `mpesa-2007`, `boson-higgs-2012`, `crispr-2012`, `saut-stratosphere-2012`, `fusee-reutilisable-2015`, `ondes-gravitationnelles-2015`, `drones-sang-2016`, `solar-impulse-2016`, `grotte-thailande-2018`, `trou-noir-2019`, `change-4-2019`, `arn-messager-2020`, `alphafold-2020`, `ingenuity-2021`, `james-webb-2022`, `chandrayaan-3-2023`.
+- **Future (12):** `apprendre-en-ligne-2031`, `secret-memoire-2031`, `ecole-du-monde-2031`, `graphene-eau-2036`, `eau-sous-la-mer-2036`, `caravane-eau-2036`, `ferme-verticale-2041`, `ble-sans-engrais-2041`, `recolte-desert-2041`, `organes-imprimes-2046`, `traitement-genetique-2046`, `hopitaux-flottants-2046`.
+
 ## Content (one person writes it now)
 
 All the content lives in one file, `data/musee.json`, which the server reads:

@@ -1,0 +1,102 @@
+
+  [1m[38;5;214m━━ EXPOSITION PERMANENTE · 2006 → 2026 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+  [38;5;244mCe qui s'est vraiment passé. Ces souvenirs-là sont nets : ils sont réels.[0m
+
+  [1mLE FILM · le même que sur le site, dans votre terminal (1 min)[0m
+  [38;5;156mmpv --vo=tct --really-quiet \[0m
+      [38;5;156mhttps://mnemosyne-production-bb9beee5.up.railway.app/film.mp4[0m
+  [38;5;156mcurl -sL https://mnemosyne-production-bb9beee5.up.railway.app/film.mp4 \[0m
+      [38;5;156m| mplayer -really-quiet -cache 8192 -vo caca -[0m
+  [38;5;244mPlus net : un terminal plus grand, ou mpv --vo=kitty / --vo=sixel.[0m
+
+  [1m2007[0m [38;5;214m━━◆[0m [38;5;214mINNOVATIONS[0m  [1mLe smartphone tactile[0m
+       [38;5;214m┃[0m  [38;5;250mUn téléphone sans clavier met Internet, la carte du monde et[0m
+       [38;5;214m┃[0m  [38;5;250ml'appareil photo dans la poche. En quelques années, des milliards de[0m
+       [38;5;214m┃[0m  [38;5;250mpersonnes se connectent depuis n'importe où.[0m
+       [38;5;240m┃[0m
+       [38;5;214m━━◆[0m [38;5;214mINNOVATIONS[0m  [1mM-Pesa, l'argent par SMS[0m
+       [38;5;214m┃[0m  [38;5;250mAu Kenya, M-Pesa permet d'envoyer de l'argent avec un simple[0m
+       [38;5;214m┃[0m  [38;5;250mtéléphone, sans compte bancaire. Des millions de personnes accèdent[0m
+       [38;5;214m┃[0m  [38;5;250menfin aux services financiers.[0m
+       [38;5;240m┃[0m
+  [1m2012[0m [38;5;45m━━◆[0m [38;5;45mDÉCOUVERTES[0m  [1mLe boson de Higgs[0m
+       [38;5;45m┃[0m  [38;5;250mAu CERN, près de Genève, des milliers de chercheurs du monde entier[0m
+       [38;5;45m┃[0m  [38;5;250mconfirment l'existence du boson de Higgs, la particule prédite en[0m
+       [38;5;45m┃[0m  [38;5;250m1964 qui explique la masse des autres particules.[0m
+       [38;5;240m┃[0m
+       [38;5;45m━━◆[0m [38;5;45mDÉCOUVERTES[0m  [1mCRISPR, les ciseaux génétiques[0m
+       [38;5;45m┃[0m  [38;5;250mEmmanuelle Charpentier et Jennifer Doudna montrent qu'un mécanisme[0m
+       [38;5;45m┃[0m  [38;5;250mde défense des bactéries peut couper l'ADN à un endroit précis. Leur[0m
+       [38;5;45m┃[0m  [38;5;250mdécouverte reçoit le prix Nobel de chimie 2020.[0m
+       [38;5;240m┃[0m
+       [38;5;170m━━◆[0m [38;5;170mAVENTURES HUMAINES[0m  [1mLe saut depuis la stratosphère[0m
+       [38;5;170m┃[0m  [38;5;250mFelix Baumgartner saute d'une capsule à 39 km d'altitude et franchit[0m
+       [38;5;170m┃[0m  [38;5;250mle mur du son en chute libre, sans aucun véhicule. Des millions de[0m
+       [38;5;170m┃[0m  [38;5;250mpersonnes suivent le saut en direct.[0m
+       [38;5;240m┃[0m
+  [1m2015[0m [38;5;214m━━◆[0m [38;5;214mINNOVATIONS[0m  [1mLa fusée qui revient se poser[0m
+       [38;5;214m┃[0m  [38;5;250mEn décembre 2015, le premier étage d'une fusée orbitale revient se[0m
+       [38;5;214m┃[0m  [38;5;250mposer debout après un lancement. Réutiliser les fusées fait chuter[0m
+       [38;5;214m┃[0m  [38;5;250mle coût de l'accès à l'espace.[0m
+       [38;5;240m┃[0m
+       [38;5;45m━━◆[0m [38;5;45mDÉCOUVERTES[0m  [1mLes ondes gravitationnelles[0m
+       [38;5;45m┃[0m  [38;5;250mDes détecteurs captent pour la première fois les vibrations de[0m
+       [38;5;45m┃[0m  [38;5;250ml'espace-temps, produites par la fusion de deux trous noirs il y a[0m
+       [38;5;45m┃[0m  [38;5;250mplus d'un milliard d'années. Einstein les avait prédites un siècle[0m
+       [38;5;45m┃[0m  [38;5;250mplus tôt.[0m
+       [38;5;240m┃[0m
+  [1m2016[0m [38;5;214m━━◆[0m [38;5;214mINNOVATIONS[0m  [1mDes drones livrent du sang[0m
+       [38;5;214m┃[0m  [38;5;250mAu Rwanda, des drones larguent des poches de sang en parachute[0m
+       [38;5;214m┃[0m  [38;5;250mau-dessus des hôpitaux isolés. Une livraison qui prenait des heures[0m
+       [38;5;214m┃[0m  [38;5;250mpar la route ne prend plus que quelques minutes.[0m
+       [38;5;240m┃[0m
+       [38;5;170m━━◆[0m [38;5;170mAVENTURES HUMAINES[0m  [1mLe tour du monde au soleil[0m
+       [38;5;170m┃[0m  [38;5;250mL'avion Solar Impulse 2 boucle le tour du monde sans une goutte de[0m
+       [38;5;170m┃[0m  [38;5;250mcarburant, porté uniquement par l'énergie solaire. Bertrand Piccard[0m
+       [38;5;170m┃[0m  [38;5;250met André Borschberg se relaient aux commandes.[0m
+       [38;5;240m┃[0m
+  [1m2018[0m [38;5;170m━━◆[0m [38;5;170mAVENTURES HUMAINES[0m  [1mLe sauvetage de la grotte de Tham Luang[0m
+       [38;5;170m┃[0m  [38;5;250mDouze jeunes footballeurs et leur entraîneur, piégés par les eaux[0m
+       [38;5;170m┃[0m  [38;5;250mdans une grotte de Thaïlande, sont sauvés après 18 jours grâce à des[0m
+       [38;5;170m┃[0m  [38;5;250mplongeurs venus du monde entier.[0m
+       [38;5;240m┃[0m
+  [1m2019[0m [38;5;45m━━◆[0m [38;5;45mDÉCOUVERTES[0m  [1mLa première image d'un trou noir[0m
+       [38;5;45m┃[0m  [38;5;250mEn reliant des radiotélescopes de plusieurs continents en un[0m
+       [38;5;45m┃[0m  [38;5;250mtélescope grand comme la Terre, des astronomes photographient[0m
+       [38;5;45m┃[0m  [38;5;250ml'ombre du trou noir géant de la galaxie M87.[0m
+       [38;5;240m┃[0m
+       [38;5;170m━━◆[0m [38;5;170mAVENTURES HUMAINES[0m  [1mSur la face cachée de la Lune[0m
+       [38;5;170m┃[0m  [38;5;250mLa sonde chinoise Chang'e 4 réussit le premier atterrissage sur la[0m
+       [38;5;170m┃[0m  [38;5;250mface cachée de la Lune et y dépose un petit robot explorateur.[0m
+       [38;5;240m┃[0m
+  [1m2020[0m [38;5;214m━━◆[0m [38;5;214mINNOVATIONS[0m  [1mLes vaccins à ARN messager[0m
+       [38;5;214m┃[0m  [38;5;250mFruit de décennies de recherche, les vaccins à ARN messager sont[0m
+       [38;5;214m┃[0m  [38;5;250mconçus en quelques jours et autorisés en moins d'un an face au[0m
+       [38;5;214m┃[0m  [38;5;250mCovid-19. Une nouvelle façon de fabriquer des vaccins est née.[0m
+       [38;5;240m┃[0m
+       [38;5;45m━━◆[0m [38;5;45mDÉCOUVERTES[0m  [1mLe repliement des protéines résolu[0m
+       [38;5;45m┃[0m  [38;5;250mLe programme AlphaFold prédit la forme en 3D des protéines avec une[0m
+       [38;5;45m┃[0m  [38;5;250mprécision proche de l'expérience. Un casse-tête vieux de cinquante[0m
+       [38;5;45m┃[0m  [38;5;250mans pour la biologie trouve enfin une réponse.[0m
+       [38;5;240m┃[0m
+  [1m2021[0m [38;5;170m━━◆[0m [38;5;170mAVENTURES HUMAINES[0m  [1mLe premier vol sur une autre planète[0m
+       [38;5;170m┃[0m  [38;5;250mLe 19 avril 2021, le petit hélicoptère Ingenuity décolle dans l'air[0m
+       [38;5;170m┃[0m  [38;5;250mtrès fin de Mars. C'est le premier vol motorisé et contrôlé sur une[0m
+       [38;5;170m┃[0m  [38;5;250mautre planète.[0m
+       [38;5;240m┃[0m
+  [1m2022[0m [38;5;45m━━◆[0m [38;5;45mDÉCOUVERTES[0m  [1mLes premières images de James Webb[0m
+       [38;5;45m┃[0m  [38;5;250mLancé fin 2021, le télescope spatial James Webb dévoile en juillet[0m
+       [38;5;45m┃[0m  [38;5;250m2022 des galaxies formées peu après le Big Bang, avec une netteté[0m
+       [38;5;45m┃[0m  [38;5;250mjamais vue.[0m
+       [38;5;240m┃[0m
+  [1m2023[0m [38;5;170m━━◆[0m [38;5;170mAVENTURES HUMAINES[0m  [1mPrès du pôle Sud de la Lune[0m
+       [38;5;170m┃[0m  [38;5;250mLa mission indienne Chandrayaan-3 se pose près du pôle Sud de la[0m
+       [38;5;170m┃[0m  [38;5;250mLune, une première, avec un budget modeste qui inspire des millions[0m
+       [38;5;170m┃[0m  [38;5;250mde jeunes.[0m
+       [38;5;240m┃[0m
+  [1m[38;5;51m════════════════════════════ 2026 · AUJOURD'HUI ════════════════════════════[0m[0m
+
+  [38;5;252mRetour en 2026. Vos souvenirs du futur s'effacent déjà.[0m
+  [1mLe temps presse : à vous de décider lesquels survivront.[0m
+  [38;5;156mcurl -sL https://mnemosyne-production-bb9beee5.up.railway.app/futur/2031[0m
+

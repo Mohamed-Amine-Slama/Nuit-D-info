@@ -1,0 +1,89 @@
+/* Mise en page calquée sur le modèle LaTeX (classe report) : Computer Modern, chapitres à gros numéro gris.
+   En-têtes « Chapitre N. Titre » et numéros de page : posés après coup par build.py. */
+@font-face { font-family: CM; src: url(fonts/cmunrm.woff); }
+@font-face { font-family: CM; src: url(fonts/cmunbx.woff); font-weight: bold; }
+@font-face { font-family: CM; src: url(fonts/cmunti.woff); font-style: italic; }
+@font-face { font-family: CM; src: url(fonts/cmunbi.woff); font-weight: bold; font-style: italic; }
+@font-face { font-family: CMTT; src: url(fonts/cmuntt.woff); }
+@font-face { font-family: CMTT; src: url(fonts/cmuntb.woff); font-weight: bold; }
+
+@page { size: A4; margin: 88pt 71pt 80pt 71pt; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { font-family: CM, serif; font-size: 10.95pt; line-height: 1.62; color: #000; }
+body { margin: 0; hyphens: auto; }
+p { margin: 0; text-align: justify; text-indent: 1.5em; }
+h1 + p, h2 + p, h3 + p, h4 + p, .chapter + p, .front-title + p, .noindent, figure + p, pre + p, table + p, ul + p, .term + p { text-indent: 0; }
+code, .tt { font-family: CMTT, monospace; font-size: 0.95em; }
+a { color: inherit; text-decoration: none; }
+
+/* Page de garde */
+.cover { break-after: page; text-align: center; height: 670pt; display: flex; flex-direction: column; align-items: center; }
+.cover .sc { font-variant: small-caps; letter-spacing: 0.02em; }
+.cover .l1 { font-size: 12pt; margin-top: 0; }
+.cover .stars { font-size: 8pt; margin: 6pt 0 8pt; }
+.cover .logo { width: 180pt; margin: 8pt 0 14pt; }
+.cover .inst { font-size: 15pt; line-height: 1.3; }
+.cover .nuit { font-size: 15pt; margin-top: 22pt; }
+.cover .theme { font-size: 15pt; line-height: 1.35; font-variant: small-caps; }
+.cover .defi { width: 100%; border-top: 2.2pt solid #000; border-bottom: 2.2pt solid #000; padding: 18pt 0 16pt; margin: 22pt 0 18pt; font-size: 20pt; }
+.cover .lbl { font-size: 11pt; font-variant: small-caps; margin-top: 6pt; }
+.cover .who { font-size: 15pt; font-variant: small-caps; margin: 4pt 0 14pt; }
+.cover .partner { display: inline-block; margin-top: 6pt; padding: 10pt 18pt; background: #f2f2f4; font-size: 14pt; line-height: 1.25; }
+.cover .partner small { display: block; font-size: 9.5pt; color: #444; }
+.cover .annee { font-size: 11pt; font-variant: small-caps; margin-top: auto; padding-bottom: 20pt; }
+
+/* Titres de chapitre */
+.front-title { break-before: page; text-align: right; font-weight: normal; font-size: 20.7pt; margin: 22pt 0 58pt; line-height: 1.2; }
+.chapter { break-before: page; text-align: right; padding-top: 120pt; margin-bottom: 56pt; }
+.chapter .num { font-family: "Times New Roman", serif; font-weight: bold; font-size: 99.6pt; line-height: 0.9; color: #999; }
+.chapter h1 { font-weight: normal; font-size: 20.7pt; margin: 4pt 0 0; line-height: 1.2; }
+h2 { font-size: 14.3pt; margin: 26pt 0 10pt; line-height: 1.3; break-after: avoid; }
+h3 { font-size: 11.9pt; margin: 18pt 0 8pt; line-height: 1.3; break-after: avoid; }
+h4 { font-size: 10.95pt; margin: 12pt 0 4pt; break-after: avoid; }
+h2 .n, h3 .n { display: inline-block; min-width: 2.2em; }
+h3 .n { min-width: 2.8em; }
+
+/* Table des matières et des figures */
+.toc { margin: 0; padding: 0; list-style: none; }
+.toc li { display: flex; align-items: baseline; margin: 0; }
+.toc .t { flex: 0 1 auto; text-align: left; }
+.toc .dots { flex: 1 1 0; overflow: hidden; white-space: nowrap; margin: 0 0.5em; letter-spacing: 0.45em; }
+.toc .dots::after { content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; }
+.toc .p { flex: 0 0 auto; min-width: 1.4em; text-align: right; }
+.toc .c1 { font-weight: bold; margin-top: 14pt; }
+.toc .c1 .dots { visibility: hidden; }
+.toc .c2 { padding-left: 1.5em; margin-top: 4pt; }
+.toc .c3 { padding-left: 3.8em; margin-top: 3pt; }
+.toc .num { display: inline-block; min-width: 1.5em; }
+.toc .c2 .num { min-width: 2.3em; }
+.toc .c3 .num { min-width: 3.2em; }
+.lof .c2 { padding-left: 0.4em; }
+.lof .gap { margin-top: 12pt; }
+
+/* Listes, tableaux */
+ul, ol { margin: 6pt 0 8pt; padding-left: 2.2em; }
+li { margin: 3pt 0; text-align: justify; }
+table { border-collapse: collapse; margin: 10pt auto 12pt; font-size: 10pt; line-height: 1.4; break-inside: avoid; }
+th, td { border-top: 0.5pt solid #000; border-bottom: 0.5pt solid #000; padding: 4pt 7pt; text-align: left; vertical-align: top; }
+thead th { border-top: 1pt solid #000; border-bottom: 0.7pt solid #000; }
+tbody tr:last-child td { border-bottom: 1pt solid #000; }
+td.r, th.r { text-align: right; }
+
+/* Figures */
+figure { margin: 14pt 0 16pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; border: 0.4pt solid #bbb; }
+figure img.w80 { width: 80%; }
+figure .pair { display: flex; gap: 8pt; }
+figure .pair img { width: 50%; min-width: 0; }
+figcaption { margin-top: 8pt; font-size: 10.95pt; }
+
+/* Encadrés et code */
+.box { border: 0.6pt solid #000; padding: 8pt 12pt; margin: 12pt 0; break-inside: avoid; }
+.box p { text-indent: 0; }
+pre.code { font-family: CMTT, monospace; font-size: 8.2pt; line-height: 1.38; background: #f5f5f5; border-left: 2pt solid #999; padding: 7pt 10pt; margin: 10pt 0 12pt; white-space: pre-wrap; break-inside: avoid; }
+
+/* Captures de terminal (texte réel du serveur, couleurs ANSI converties par build.py) */
+.term { margin: 12pt auto 6pt; width: 100%; background: #16181d; color: #d0d0d0; border-radius: 5pt; break-inside: avoid; overflow: hidden; text-align: left; }
+.term .bar { background: #2a2d34; color: #aab; font-family: "Cascadia Mono", Consolas, monospace; font-size: 7.4pt; padding: 4pt 9pt; white-space: pre; }
+.term pre { margin: 0; padding: 7pt 10pt 9pt; font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.2pt; line-height: 1.2; white-space: pre; }
+.term .more { color: #777; font-style: italic; }

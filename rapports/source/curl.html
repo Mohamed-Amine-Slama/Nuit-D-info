@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mnémosyne 2046 · Rapport du défi « curl-moi ça » · Nuit de l'Info 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="sc l1">Ministère de l'Enseignement Supérieur et de la Recherche Scientifique</div>
+  <div class="stars">** * **</div>
+  <img class="logo" src="img/epi.svg" alt="Logo de l'EPI">
+  <div class="sc inst">EPI</div>
+  <div class="nuit">LA NUIT DE L'INFO 2026</div>
+  <div class="theme">Thème : Le musée des réussites de l'Humanité<br>(2006 → 2046)</div>
+  <div class="defi">LE <span class="sc">défi</span> : <span class="sc">curl-moi ça</span></div>
+  <div class="lbl">Réalisé par :</div>
+  <div class="who">CCL</div>
+  <div class="lbl">Proposé par :</div>
+  <div class="partner">Niort Tech<small>Hub de la Nuit de l'Info · Terminal, HTTP, backend</small></div>
+  <div class="annee">Année universitaire 2026-2027</div>
+</section>
+
+<h1 class="front" data-notoc>Table des matières</h1>
+<!--TOC-->
+
+<h1 class="front" data-notoc>Table des figures</h1>
+<!--LOF-->
+
+<h1 class="front">Introduction Générale</h1>
+<p>Le défi « curl-moi ça », apporté par le hub Niort Tech, part d'une idée simple : <em>votre application a un site, donnez-lui un terminal</em>. Le jury n'ouvre pas de navigateur. Il tape une seule commande, <code>curl -sL --max-time 10 https://votre-site</code>, et lit ce qui s'affiche. À la même adresse, un navigateur doit toujours voir le site normal, tandis que <code>curl</code> doit recevoir l'application en version terminal : du texte mis en page sur 80 colonnes, pas du HTML.</p>
+<p>Ce n'est pas un second projet. C'est la même application, avec le même contenu et les mêmes données, servie à un autre client. Notre application est <strong>Mnémosyne 2046, le musée des souvenirs du futur</strong>, notre réponse au sujet national sur le musée des réussites de l'Humanité de 2006 à 2046. Son principe se prête particulièrement bien au terminal : les réussites du futur s'effacent lettre après lettre, sauf celles que les visiteurs choisissent par leurs votes, et ces lettres effacées sont déjà des caractères ░ ▒ ▓ █.</p>
+<p>Ce rapport présente le défi et ses exigences, décrit chaque écran de la version terminal et l'interaction de vote partagée avec le site, puis détaille l'étude technique : reconnaissance du client, mise en page sur 80 colonnes, animations en flux, votes, performances et tests.</p>
+
+<h1 class="chap">Présentation du défi « curl-moi ça »</h1>
+<h2>Profil du défi</h2>
+<p>Le défi relève du thème <em>Terminal, HTTP, backend</em>. Il se greffe sur la réponse au sujet national, quel qu'il soit, et récompense les équipes dont l'application sépare ses données de leur affichage : une telle application reçoit une version terminal en quelques heures. Le jury travaille en deux temps : il lit d'abord une copie enregistrée des réponses, où seules les couleurs sont rendues, puis regarde les animations en direct pour les dix meilleures équipes. L'écran fixe doit donc être soigné avant l'animation.</p>
+
+<h2>Les attentes : quatre paliers</h2>
+<p>L'énoncé définit quatre paliers. Le premier est éliminatoire, les trois autres rapportent les points :</p>
+<ul>
+  <li><strong>L'accueil :</strong> la commande officielle sur la racine renvoie du texte, avec le nom de l'application, son propos en trois lignes et la liste des commandes disponibles, sans aucune balise HTML.</li>
+  <li><strong>Le parcours :</strong> au moins trois écrans accessibles par leur chemin, avec le vrai contenu de l'application.</li>
+  <li><strong>L'interaction :</strong> au moins une action qui modifie l'état, par exemple <code>curl -d "reponse=b" …</code>, dont l'effet se voit ensuite côté terminal et côté web.</li>
+  <li><strong>Le panache :</strong> couleurs, tableaux, ASCII, animation : surprendre le jury.</li>
+</ul>
+
+<h2>Les règles</h2>
+<ul>
+  <li>Chaque commande répond en moins de 10 secondes ; une animation sans fin est coupée à 10 secondes.</li>
+  <li>Affichage sur 80 colonnes, en UTF-8 ; les couleurs ANSI sont autorisées.</li>
+  <li>Aucune authentification pour les écrans présentés.</li>
+  <li>Le site reste en ligne jusqu'au vendredi 11 décembre, date de publication des résultats.</li>
+  <li>Pas de contenu choquant.</li>
+</ul>
+<p>L'énoncé donne aussi quatre conseils techniques : reconnaître le client par les en-têtes <code>User-Agent</code> et <code>Accept</code>, répondre en <code>text/plain; charset=utf-8</code>, prévoir une fonction côté serveur (un hébergement purement statique ne peut pas répondre différemment selon le client) et tester avec le vrai <code>curl</code> depuis un autre réseau.</p>
+
+<h2>Le barème</h2>
+<table>
+  <thead><tr><th>Critère</th><th class="r">Points</th><th>Ce qui est attendu</th></tr></thead>
+  <tbody>
+    <tr><td>L'accueil</td><td class="r">éliminatoire</td><td>Du texte sur la racine, lisible, avec la liste des commandes</td></tr>
+    <tr><td>Le parcours</td><td class="r">6</td><td>Trois écrans ou plus, contenu réel, navigation claire</td></tr>
+    <tr><td>L'interaction</td><td class="r">6</td><td>Une action qui change l'état, visible des deux côtés</td></tr>
+    <tr><td>Le panache</td><td class="r">6</td><td>Mise en page, couleurs, inventivité</td></tr>
+    <tr><td>Le lien avec le sujet national</td><td class="r">2</td><td>La version terminal sert le propos de l'application</td></tr>
+  </tbody>
+</table>
+<p>En cas d'égalité, la lisibilité à 80 colonnes départage les équipes.</p>
+
+<h1 class="chap">Cadre du projet</h1>
+<h2>Contexte du projet</h2>
+<p>Pendant la Nuit de l'Info 2026, notre équipe s'est répartie en deux : une partie a construit l'application web du sujet national, et nous avons pris en charge le serveur et le défi « curl-moi ça ». Pour que le défi soit possible, nous avons fait un choix d'architecture dès le début de la nuit : <strong>un seul serveur possède le contenu, les votes et l'effacement</strong>. Le site web ne fait que les afficher, à partir d'une API JSON dont le contrat a été fixé avec l'équipe web. Le terminal n'est donc pas une copie du site : c'est une seconde vue des mêmes données.</p>
+
+<h2>Description générale : une adresse, deux clients</h2>
+<p>Mnémosyne 2046 raconte le voyage du sujet : une obscure IA projette le visiteur en 2046, il y voit les réussites de l'Humanité, puis il revient en 2026 avec des souvenirs du futur qui s'effacent déjà. Le passé réel (dix-sept réussites de 2007 à 2023) forme l'exposition permanente, toujours nette. Les futurs (quatre étapes de 2031 à 2046, trois futurs par étape, un par salle : innovations, découvertes, aventures humaines) forment l'exposition éphémère. Chaque choix est un vote : le futur le plus choisi reste net et révèle « Le chemin », trois gestes à commencer dès 2026 ; les autres perdent des lettres.</p>
+<p>Chaque chemin du site existe dans les deux versions, à la même adresse. Le tableau suivant donne les écrans du terminal :</p>
+<table>
+  <thead><tr><th>Commande</th><th>Écran</th></tr></thead>
+  <tbody>
+    <tr><td><code>curl -sL ADRESSE</code></td><td>L'accueil : la question interdite, le nom, le propos, la mémoire collective, les commandes</td></tr>
+    <tr><td><code>curl -sL ADRESSE/passe</code></td><td>L'exposition permanente : la frise des réussites réelles, 2006 → 2026</td></tr>
+    <tr><td><code>curl -sL ADRESSE/futur</code></td><td>L'exposition éphémère : les 4 étapes, leurs votes et les derniers votes</td></tr>
+    <tr><td><code>curl -sL ADRESSE/futur/2031</code></td><td>Une étape : 3 futurs, leur netteté, le chemin du futur en tête</td></tr>
+    <tr><td><code>curl -sL -d "choix=b" ADRESSE/futur/2031</code></td><td>Voter, puis voir l'effet du vote</td></tr>
+    <tr><td><code>curl -sL ADRESSE/futur/bilan</code></td><td>Le futur que les visiteurs ont choisi</td></tr>
+    <tr><td><code>curl -sL ADRESSE/musee</code></td><td>Le couloir du musée en tableau, de 2006 à 2046</td></tr>
+    <tr><td><code>curl -sL ADRESSE/expo/&lt;id&gt;</code></td><td>Un souvenir en détail, avec son dessin ASCII</td></tr>
+    <tr><td><code>curl -sL ADRESSE/miroir</code></td><td>La dernière porte : la plus grande réussite de 2046</td></tr>
+    <tr><td><code>curl -sL ADRESSE/voyage</code></td><td>Le voyage dans le temps, en animation</td></tr>
+  </tbody>
+</table>
+<p>Dans la suite, <code>ADRESSE</code> désigne <code>https://mnemosyne-production-bb9beee5.up.railway.app</code>. Les écrans eux-mêmes affichent toujours l'adresse complète, pour que chaque commande puisse être copiée telle quelle.</p>
+
+<h2>Description du projet par écran</h2>
+<p>Les figures de cette section sont les réponses réelles du serveur, converties de l'ANSI vers la page avec leurs couleurs. Chacune commence par la commande tapée.</p>
+
+<h3>L'accueil</h3>
+<p>La racine reprend l'ouverture du sujet. Elle commence par la question qu'il ne fallait pas poser, « peux-tu voyager dans le temps ? », puis « connexion établie · année 2046 » et le nom du musée en grandes lettres de blocs, en dégradé de couleurs. Viennent ensuite le propos en trois lignes, la jauge de mémoire collective (la netteté moyenne de tous les futurs) et la liste des commandes, avec la commande de vote et celle du film. Les lignes arrivent une par une en 1,5 seconde au plus ; la copie enregistrée par le jury reste identique, car l'animation n'ajoute que des lignes.</p>
+<div class="term" data-src="live_.txt" data-cmd="curl -sL --max-time 10 https://mnemosyne-production-bb9beee5.up.railway.app"></div>
+<figure style="margin-top:4pt"><figcaption>L'accueil sur la racine : nom, propos en trois lignes et commandes</figcaption></figure>
+
+<h3>L'exposition éphémère</h3>
+<p>L'écran <code>/futur</code> montre les quatre étapes de la visite guidée. Pour chaque futur : sa lettre, son titre, une barre de votes et sa part, et une étoile pour celui qui est en tête. Le registre « Derniers votes » liste les votes récents, avec leur origine (terminal ou site), comme sur le site.</p>
+<div class="term" data-src="futur_local.txt" data-cmd="curl -sL ADRESSE/futur" data-lines="1-31"></div>
+<figure style="margin-top:4pt"><figcaption>L'exposition éphémère : quatre étapes, leurs votes et les derniers votes</figcaption></figure>
+
+<h3>Une étape de la visite guidée</h3>
+<p>Chaque étape présente ses trois futurs, une couleur par salle ; un trait vertical à la couleur de la salle borde chaque futur, qui se lit comme une carte. Le futur en tête est entièrement lisible et révèle « Le chemin ». Les autres sont effacés à proportion de leurs votes, exactement comme sur le site : les mêmes lettres manquent aux mêmes endroits, puisque c'est le serveur qui les efface. Au bas de l'écran, la commande pour voter et celle de l'étape suivante.</p>
+<div class="term" data-src="live_futur_2036.txt" data-cmd="curl -sL ADRESSE/futur/2036"></div>
+<figure style="margin-top:4pt"><figcaption>L'étape 2036 : le futur en tête est net, les autres s'effacent</figcaption></figure>
+
+<h3>L'interaction : voter depuis le terminal</h3>
+<p>Voter, c'est envoyer le choix à l'adresse de l'étape : <code>curl -sL -d "choix=b" ADRESSE/futur/2041</code>. Le serveur accepte <code>a</code>, <code>b</code> ou <code>c</code>, en majuscules comme en minuscules et même entourés d'espaces. La réponse confirme le vote, montre l'évolution de la part du futur choisi (« 20 % → 27 % »), réaffiche l'étape avec ses nouvelles parts et révèle « Votre chemin » : le chemin du futur choisi, même s'il n'est pas en tête. C'est la récompense du votant.</p>
+<div class="term" data-src="vote_ok.txt" data-cmd='curl -sL -d "choix=b" ADRESSE/futur/2041' data-lines="1-32"></div>
+<figure style="margin-top:4pt"><figcaption>Réponse à un vote envoyé depuis le terminal</figcaption></figure>
+<p>Le vote modifie l'état partagé : il est enregistré par le même serveur que celui du site. Il apparaît en quelques secondes dans le registre « Derniers votes » du site, qui se rafraîchit toutes les cinq secondes, avec la mention « depuis un terminal ». Les parts et la netteté des futurs changent sur les deux versions à la fois.</p>
+<figure><img src="img/web-derniers-votes.jpg" alt="" class="w80"><figcaption>Le même vote vu côté web, quelques secondes plus tard</figcaption></figure>
+<p>Les erreurs restent lisibles et utiles : un choix invalide renvoie le code 400 avec un exemple de commande correcte, une année inconnue le code 404 avec la liste des étapes, et deux votes trop rapprochés le code 429. Chaque erreur se termine par la liste des commandes, pour que le jury ne soit jamais bloqué.</p>
+<div class="term" data-src="vote_400.txt" data-cmd='curl -sL -d "choix=z" ADRESSE/futur/2046' data-lines="1-5"></div>
+<figure style="margin-top:4pt"><figcaption>Un choix invalide : l'erreur explique la bonne commande</figcaption></figure>
+
+<h3>Le couloir du musée</h3>
+<p>L'écran <code>/musee</code> dessine le couloir sous forme de tableau : une ligne par année, une colonne par salle thématique. En haut, l'exposition permanente ; une double ligne marque 2026, « aujourd'hui » ; en bas, les futurs avec leur part des votes. Les titres passent à la ligne dans leur colonne plutôt que d'être coupés, et chaque futur porte sa barre de votes, alignée sur celles des deux autres salles.</p>
+<div class="term" data-src="live_musee.txt" data-cmd="curl -sL ADRESSE/musee"></div>
+<figure style="margin-top:4pt"><figcaption>Le couloir du musée, de 2006 à 2046, en trois salles</figcaption></figure>
+
+<h3>L'exposition permanente et les fiches</h3>
+<p>L'écran <code>/passe</code> déroule la frise des dix-sept réussites réelles, de 2007 à 2023, sur une ligne du temps dessinée en caractères de boîte, à la couleur de chaque salle, et se termine sur « Le temps presse ». Chaque souvenir a aussi sa fiche, <code>/expo/&lt;id&gt;</code>, avec un petit dessin ASCII propre à sa salle (une ampoule, un télescope, une fusée) ; pour un futur, la fiche montre sa barre de votes, son état d'effacement et la commande pour voter.</p>
+<div class="term" data-src="live_passe.txt" data-cmd="curl -sL ADRESSE/passe" data-lines="1-24"></div>
+<figure style="margin-top:4pt"><figcaption>Le début de la frise de l'exposition permanente</figcaption></figure>
+<div class="term" data-src="expo_futur.txt" data-cmd="curl -sL ADRESSE/expo/graphene-eau-2036"></div>
+<figure style="margin-top:4pt"><figcaption>La fiche d'un futur, avec son dessin ASCII</figcaption></figure>
+
+<h3>Le bilan collectif</h3>
+<p>L'écran <code>/futur/bilan</code> présente le futur que les visiteurs ont choisi : à chaque étape, le futur le plus voté, sa barre de votes et son chemin, reliés par une ligne du temps. C'est le résultat collectif de tous les votes, du site comme du terminal.</p>
+<div class="term" data-src="live_futur_bilan.txt" data-cmd="curl -sL ADRESSE/futur/bilan"></div>
+<figure style="margin-top:4pt"><figcaption>Le futur choisi par les visiteurs et ses chemins</figcaption></figure>
+
+<h3>La dernière porte</h3>
+<p>Comme sur le site, la visite se termine devant une porte : « Découvrez la plus grande réussite de 2046 ». Derrière, pas de machine, mais un miroir dessiné en ASCII, avec la mention « Vous. » et le cartel « 2046 · L'être humain · Inv. 2046-Vous ». Le texte rappelle que ce sont des humains qui ont inventé ces technologies et reconstruit le monde, et que ce futur ne se construira pas sans le visiteur.</p>
+<div class="term" data-src="live_miroir.txt" data-cmd="curl -sL ADRESSE/miroir"></div>
+<figure style="margin-top:4pt"><figcaption>La dernière porte : le miroir de 2046</figcaption></figure>
+
+<h3>Le panache : le voyage et le film</h3>
+<p>L'écran <code>/voyage</code> est l'animation dédiée, la seule à déplacer le curseur. Les années défilent sur place de 2026 à 2046, puis « connexion établie » s'affiche et le nom du musée se reconstitue à partir de blocs brouillés en huit images successives. L'animation dure environ trois secondes, bien sous la limite de dix, et son dernier état est complet et lisible.</p>
+<div class="term" data-src="voyage.txt" data-cmd="curl -sL ADRESSE/voyage"></div>
+<figure style="margin-top:4pt"><figcaption>La fin de l'animation du voyage dans le temps</figcaption></figure>
+<p>Enfin, le film d'introduction du site existe aussi dans le terminal. Nous avons enregistré le film de la page <code>/passe</code> du site (63 secondes, H.264, 2,4 Mo) et l'adresse <code>/film.mp4</code> redirige vers ce fichier, hébergé sur Cloudflare R2. Les écrans d'accueil, du passé et du voyage donnent les deux commandes pour le lire en caractères : <code>mpv --vo=tct</code> en couleurs, ou <code>curl … | mplayer -vo caca -</code>. Le visiteur du terminal voit ainsi le même film que celui du navigateur.</p>
+
+<h2>Correspondance avec le barème</h2>
+<table>
+  <thead><tr><th>Critère</th><th>Notre réponse</th></tr></thead>
+  <tbody>
+    <tr><td>L'accueil</td><td>Texte sur la racine : nom, propos en trois lignes, mémoire collective, liste des commandes ; aucune balise HTML.</td></tr>
+    <tr><td>Le parcours</td><td>Neuf écrans par leur chemin, plus la réponse au vote, tous avec le vrai contenu et les vrais votes ; chaque écran indique la commande suivante.</td></tr>
+    <tr><td>L'interaction</td><td><code>curl -d "choix=b"</code> vote ; l'effet se voit dans la réponse, sur tous les écrans du terminal et sur le site en quelques secondes.</td></tr>
+    <tr><td>Le panache</td><td>Couleurs ANSI 256, une par salle ; titre en lettres de blocs ; jauges et barres ; tableau du couloir ; textes effacés en ░▒▓█ ; dessins ASCII ; animation du voyage ; le film du site dans le terminal.</td></tr>
+    <tr><td>Le lien avec le sujet</td><td>Le terminal raconte la même histoire et montre les mêmes souvenirs effacés : « un musée ouvert à toutes et tous, même sans navigateur ».</td></tr>
+  </tbody>
+</table>
+
+<h1 class="chap">Étude Technique</h1>
+<p>Dans ce chapitre, nous présentons la façon dont le serveur reconnaît son client, met en page les écrans, gère les votes et tient les délais, ainsi que les outils utilisés et les tests.</p>
+
+<h2>Architecture : une fonction côté serveur</h2>
+<p>Le serveur, écrit en Rust avec axum, répond à trois familles de chemins : <code>/api/…</code> renvoie du JSON à l'application web, les chemins des pages renvoient soit l'application web soit un écran texte, et tous les autres chemins sont servis comme fichiers statiques. Le contenu est lu une fois au démarrage depuis <code>data/musee.json</code>. L'effacement et les votes sont calculés côté serveur uniquement, ce qui garantit que le site et le terminal montrent exactement les mêmes données.</p>
+
+<h3>Reconnaître le client</h3>
+<p>Une requête est traitée comme venant d'un terminal si son <code>User-Agent</code> commence par <code>curl/</code>, <code>Wget/</code> ou <code>HTTPie/</code>, ou si son en-tête <code>Accept</code> ne contient pas <code>text/html</code> (<code>curl</code> envoie <code>*/*</code>). Les paramètres <code>?format=text</code> et <code>?format=html</code> forcent l'un ou l'autre. Les fichiers du site (JavaScript, CSS) sont toujours servis avant ce choix, pour qu'un navigateur qui demande un script avec <code>Accept: */*</code> le reçoive bien.</p>
+<pre class="code">pub fn veut_texte(headers: &amp;HeaderMap, query: Option&lt;&amp;str&gt;) -&gt; bool {
+    let q = query.unwrap_or("");
+    if q.split('&amp;').any(|p| p == "format=text") { return true; }
+    if q.split('&amp;').any(|p| p == "format=html") { return false; }
+    let accept = headers.get("accept").and_then(|v| v.to_str().ok()).unwrap_or("");
+    est_terminal(headers) || !accept.contains("text/html")
+}</pre>
+<p>Toutes les réponses texte portent <code>Content-Type: text/plain; charset=utf-8</code>, <code>Vary: User-Agent, Accept</code> (une même adresse donne deux réponses différentes, qu'un cache ne doit pas confondre) et <code>Cache-Control: no-store</code>, car chaque écran affiche des votes en direct.</p>
+
+<h3>Mise en page sur 80 colonnes</h3>
+<p>La largeur d'une ligne est mesurée en colonnes d'affichage avec la bibliothèque <code>unicode-width</code>, codes ANSI exclus : un caractère accentué ou un bloc ░ compte pour une colonne. Les textes sont coupés aux mots, les titres du tableau du couloir passent à la ligne dans leur colonne, un titre tronqué ailleurs ne coupe jamais un caractère en deux, et les commandes trop longues passent à la ligne avec une barre oblique inverse pour rester copiables. Les couleurs utilisent la palette ANSI de 256 couleurs : orange pour les innovations, cyan pour les découvertes, violet pour les aventures.</p>
+
+<h3>Un effacement identique partout</h3>
+<p>Le texte effacé est calculé par le serveur et envoyé tel quel au site (champ <code>texte_efface</code>) comme au terminal. Pour chaque lettre, un hachage FNV-1a de l'identifiant du souvenir et de la position de la lettre donne un seuil fixe : la lettre reste visible si la netteté du futur dépasse ce seuil, sinon elle devient un des blocs ░ ▒ ▓ █. Les lettres disparaissent donc toujours dans le même ordre, et reviennent quand le futur regagne des votes. Les espaces et la ponctuation sont conservés, et les titres ne sont jamais effacés.</p>
+<pre class="code">pub fn efface(id: &amp;str, texte: &amp;str, clarte: f64) -&gt; String {
+    texte.chars().enumerate().map(|(i, c)| {
+        if !c.is_alphanumeric() { return c; }
+        let h = fnv1a(&amp;[id.as_bytes(), &amp;(i as u32).to_le_bytes()].concat());
+        if ((h % 10_000) as f64 / 10_000.0) &lt; clarte { c } else { BLOCS[((h &gt;&gt; 32) % 4) as usize] }
+    }).collect()
+}</pre>
+<p>La netteté vaut 1 pour le futur le plus voté d'une étape ; les autres valent leurs votes divisés par ceux du premier, sans descendre sous 0,15.</p>
+
+<h3>Les votes</h3>
+<ul>
+  <li><strong>Un vote toutes les 3 secondes par étape et par adresse IP.</strong> Derrière le proxy de Railway, l'adresse du client est lue dans <code>X-Real-IP</code>, posé par Railway, et non dans <code>X-Forwarded-For</code>, que le client peut falsifier.</li>
+  <li><strong>Des votes qui s'effacent.</strong> Chaque vote perd la moitié de son poids toutes les six heures, en plus de deux à cinq votes de départ par futur. Un membre du jury qui arrive plusieurs jours après un autre trouve un musée aussi vivant, et son vote pèse autant.</li>
+  <li><strong>Un état durable.</strong> Les votes sont gardés en mémoire et écrits dans un fichier JSON sur un volume persistant à chaque vote, par écriture atomique (fichier temporaire puis renommage). Un fichier absent ou corrompu au démarrage est recréé sans planter.</li>
+  <li><strong>Le registre.</strong> Les huit derniers votes sont conservés avec leur origine (terminal ou site), affichés sur les deux versions.</li>
+</ul>
+
+<h3>Des animations dans le délai</h3>
+<p>Les écrans animés sont envoyés en flux : le serveur écrit une ligne, attend, puis écrit la suivante. L'attente est d'au plus 40 ms par ligne et d'au plus 1,5 seconde par écran ; la première ligne part immédiatement. Ces animations n'ajoutent que des lignes, sans retour chariot ni déplacement du curseur, si bien que la copie enregistrée par le jury est identique à l'écran fixe. Seul <code>/voyage</code>, l'animation dédiée, déplace le curseur, et elle dure trois secondes au plus. Les écrans texte ne sont jamais compressés par le serveur : <code>curl</code> ne le demande pas sans <code>--compressed</code>, et un compresseur retiendrait les lignes animées pour les envoyer d'un bloc.</p>
+
+<h2>Performances et hébergement</h2>
+<p>Le serveur est empaqueté dans une image Docker en deux étapes et hébergé sur Railway. Il tournait d'abord aux États-Unis ; nous l'avons déplacé à Amsterdam, la région la plus proche du jury, et le temps avant le premier octet est passé d'environ 270 ms à environ 110 ms. Toutes les commandes répondent largement sous la limite de 10 secondes :</p>
+<table>
+  <thead><tr><th>Commande</th><th class="r">Avant</th><th class="r">Après</th></tr></thead>
+  <tbody>
+    <tr><td><code>/futur/2031</code>, <code>/musee</code>, <code>/futur/bilan</code></td><td class="r">≈ 270 ms</td><td class="r">≈ 110 ms</td></tr>
+    <tr><td><code>/passe</code> (animé)</td><td class="r">3,27 s</td><td class="r">1,64 s</td></tr>
+    <tr><td><code>/</code> (animé)</td><td class="r">1,65 s</td><td class="r">1,63 s</td></tr>
+    <tr><td><code>/voyage</code> (animation)</td><td class="r">3,0 s</td><td class="r">2,87 s</td></tr>
+  </tbody>
+</table>
+<p>Le film n'est pas servi par notre serveur : <code>/film.mp4</code> répond par une redirection vers Cloudflare R2, qui sert les plages d'octets, si bien que <code>mpv</code> commence la lecture tout de suite.</p>
+
+<h2>Environnement de travail</h2>
+<p>Cette section décrit l'environnement adopté pour le développement du serveur et de la version terminal, ainsi que les outils mobilisés.</p>
+<h3>Environnement logiciel et technologies utilisées</h3>
+<table>
+  <thead><tr><th>Technologie</th><th>Rôle dans le projet</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Rust 1.99</strong> (édition 2024)</td><td>Langage du serveur : binaire unique, rendu d'un écran en quelques microsecondes.</td></tr>
+    <tr><td><strong>axum 0.8, tokio</strong></td><td>Routes HTTP, réponses en flux pour les animations.</td></tr>
+    <tr><td><strong>unicode-width</strong></td><td>Mesure de la largeur d'affichage, pour tenir les 80 colonnes.</td></tr>
+    <tr><td><strong>serde, serde_json</strong></td><td>Contenu, fichier des votes et API JSON partagée avec le site.</td></tr>
+    <tr><td><strong>tower-http</strong></td><td>Fichiers statiques du site, compression Brotli et gzip pour le site uniquement.</td></tr>
+    <tr><td><strong>Docker, Railway</strong></td><td>Image en deux étapes, hébergement à Amsterdam, volume persistant pour les votes.</td></tr>
+    <tr><td><strong>Cloudflare R2</strong></td><td>Photographies du site et film lu dans le terminal.</td></tr>
+    <tr><td><strong>curl, mpv, MPlayer</strong></td><td>Tests de chaque écran comme le jury, lecture du film en caractères.</td></tr>
+    <tr><td><strong>Git, GitHub</strong></td><td>Gestion de versions, travail en parallèle avec l'équipe du site.</td></tr>
+  </tbody>
+</table>
+
+<h2>Qualité et tests</h2>
+<p>Le serveur est couvert par 77 tests automatisés (<code>cargo test</code>) : 50 tests unitaires et 27 tests des routes. Ils vérifient notamment que :</p>
+<ul>
+  <li>chaque écran tient en 80 colonnes et ne contient aucune balise HTML, y compris avec une adresse longue ;</li>
+  <li><code>curl</code> reçoit du texte et un navigateur le site, à la même adresse, et qu'un script demandé avec <code>Accept: */*</code> reste servi comme fichier ;</li>
+  <li>le texte effacé du terminal est identique à celui de l'API ;</li>
+  <li><code>-d "choix= A "</code> compte comme <code>a</code>, et qu'un choix absent ou invalide donne une erreur 400 qui explique la commande ;</li>
+  <li>les codes 404 et 429 sont renvoyés à bon escient, et qu'une adresse IP falsifiée ne contourne pas la limite de vote ;</li>
+  <li>l'animation du voyage dure trois secondes au plus et se termine sur un écran complet ;</li>
+  <li>un fichier de votes absent ou corrompu est recréé au démarrage.</li>
+</ul>
+
+<h1 class="front">Conclusion Générale</h1>
+<p>Le défi « curl-moi ça » demandait de donner un terminal à notre application, sans en faire un second projet. Nous y sommes parvenus parce que Mnémosyne 2046 a été pensé dès le départ autour d'un serveur unique qui possède le contenu, les votes et l'effacement : le site et le terminal ne sont que deux vues des mêmes données.</p>
+<p>Le jury peut ainsi parcourir tout le musée avec <code>curl</code>, de l'accueil à la dernière porte, voter pour le futur qu'il veut garder et voir ce vote apparaître sur le site en quelques secondes. Les souvenirs du futur s'y effacent avec les mêmes blocs ░▒▓█ que sur le site, parce que ce sont littéralement les mêmes caractères.</p>
+<p>Pour essayer, dans l'ordre :</p>
+<pre class="code">curl -sL --max-time 10 https://mnemosyne-production-bb9beee5.up.railway.app
+curl -sL https://mnemosyne-production-bb9beee5.up.railway.app/futur/2031
+curl -sL -d "choix=b" https://mnemosyne-production-bb9beee5.up.railway.app/futur/2031</pre>
+<p>La vidéo de présentation du projet :</p>
+<pre class="code">https://pub-0b8ba08cf2734622bf6403b322e68d97.r2.dev/mnemosyne-2046.mp4</pre>
+<p>Un musée ouvert à toutes et tous, même sans navigateur : c'est notre façon de servir le sujet jusque dans le terminal. Le temps presse, et c'est à chaque visiteur de décider quels souvenirs survivront.</p>
+
+</body>
+</html>

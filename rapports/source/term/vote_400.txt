@@ -1,0 +1,29 @@
+
+  [1m[38;5;203m✗ Choix invalide.[0m[0m
+    Choisissez a, b ou c. Exemple : curl -sL -d "choix=a"
+    https://mnemosyne-production-bb9beee5.up.railway.app/futur/2046
+
+  [1m[38;5;250m━━ COMMANDES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[0m
+  Adresse  [38;5;156mhttps://mnemosyne-production-bb9beee5.up.railway.app[0m
+  [38;5;244mAjoutez un chemin à l'adresse :  curl -sL ADRESSE/chemin[0m
+
+  [38;5;156m/passe                    [0mLa frise du passé · 2006 → 2026
+  [38;5;156m/futur                    [0mL'avenir en 4 étapes, et les votes
+  [38;5;156m/futur/2031               [0mUne étape : 3 avenirs, à vous de choisir
+  [38;5;156m/futur/bilan              [0mLe futur que les visiteurs ont choisi
+  [38;5;156m/musee                    [0mLe couloir du musée, de 2006 à 2046
+  [38;5;156m/miroir                   [0mLa dernière porte : la plus grande réussite
+  [38;5;156m/expo/graphene-eau-2036   [0mUn souvenir en détail
+  [38;5;156m/voyage                   [0mLe voyage dans le temps (animation, en direct)
+
+  [1mVOTER POUR UN AVENIR[0m
+  [38;5;156mcurl -sL -d "choix=a" \[0m
+      [38;5;156mhttps://mnemosyne-production-bb9beee5.up.railway.app/futur/2031[0m
+
+  [1mLE FILM · le même que sur le site, dans votre terminal (1 min)[0m
+  [38;5;156mmpv --vo=tct --really-quiet \[0m
+      [38;5;156mhttps://mnemosyne-production-bb9beee5.up.railway.app/film.mp4[0m
+  [38;5;156mcurl -sL https://mnemosyne-production-bb9beee5.up.railway.app/film.mp4 \[0m
+      [38;5;156m| mplayer -really-quiet -cache 8192 -vo caca -[0m
+  [38;5;244mPlus net : un terminal plus grand, ou mpv --vo=kitty / --vo=sixel.[0m
+
