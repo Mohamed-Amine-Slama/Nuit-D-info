@@ -194,7 +194,8 @@ export function suckLetters(input, text) {
   const m = document.createElement("canvas").getContext("2d");
   m.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
   const mark = document.querySelector(".brand-mark")?.getBoundingClientRect();
-  const cx = mark ? mark.left + mark.width / 2 : innerWidth / 2, cy = mark ? mark.top + mark.height / 2 : 40;
+  // Logo caché sur la page de l'IA (largeur 0) : les lettres montent vers le haut de l'écran.
+  const cx = mark?.width ? mark.left + mark.width / 2 : innerWidth / 2, cy = mark?.width ? mark.top + mark.height / 2 : 40;
   const chars = Array.from(text).slice(0, 48);
   let x = r.left + parseFloat(cs.paddingLeft) - input.scrollLeft;
   const anims = chars.map((ch, i) => {

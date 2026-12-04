@@ -141,7 +141,7 @@ async function go(path, scrollTop = true) {
     if (token !== navToken) { res.cleanup?.(); return; }
     main.replaceChildren(view);
     cleanup = res.cleanup || null;
-    if (res.title) title = `${res.title} · Mnémosyne 2046`;
+    if (res.title) title = route.era === "entree" ? res.title : `${res.title} · Mnémosyne 2046`; // le musée n'apparaît qu'après le film
     res.ready?.();
   } catch (e) {
     if (token !== navToken) return;
@@ -179,5 +179,5 @@ const startPath = location.pathname + location.search;
 initFx(main);
 go(startPath, false);
 refreshMemory();
-announce(L("Mnémosyne 2046, le musée des souvenirs du futur.", "Mnémosyne 2046, the museum of memories from the future."));
+if (location.pathname !== "/") announce(L("Mnémosyne 2046, le musée des souvenirs du futur.", "Mnémosyne 2046, the museum of memories from the future."));
 export { isMock };

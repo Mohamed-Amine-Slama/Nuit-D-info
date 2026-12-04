@@ -16,7 +16,7 @@ export default async function ({ el, scene, navigate, isStale }) {
   render(el, html`<section class="entree">
     <div class="entree-inner">
       <h1 data-scramble>${L("Notre IA quantique la plus avancée.", "Our most advanced quantum AI.")}<span>${L("Imprévisible.", "Unpredictable.")}</span></h1>
-      <p class="tagline">${L("Mnémosyne, le musée des réussites de l’Humanité, de 2006 à 2046, vous invite à lui parler.", "Mnemosyne, the museum of humanity’s achievements from 2006 to 2046, invites you to talk to it.")}</p>
+      <p class="tagline">${L("Elle vous attend. Parlez-lui.", "It is waiting for you. Talk to it.")}</p>
       <p class="avertissement" role="note">${L("⚠ Ne lui parlez pas de voyage dans le temps.", "⚠ Do not ask it about time travel.")}</p>
       <form class="holo panel" data-form>
         <div class="holo-top"><span>${L("IA quantique · conversation", "Quantum AI · conversation")}</span><span>v. 2026</span></div>
@@ -31,7 +31,6 @@ export default async function ({ el, scene, navigate, isStale }) {
           <button class="btn btn-primary" type="submit">${L("Envoyer", "Send")}</button>
         </div>
       </form>
-      <a class="secondary" href="/musee">${L("Aller au musée", "Go to the museum")}</a>
     </div>
   </section>`);
 
@@ -95,7 +94,7 @@ export default async function ({ el, scene, navigate, isStale }) {
   addEventListener("pointermove", onMove, { passive: true });
 
   return {
-    title: L("Entrée", "Entrance"),
+    title: L("IA quantique", "Quantum AI"),
     ready() { input.focus({ preventScroll: true }); },
     cleanup() { removeEventListener("pointermove", onMove); document.body.classList.remove("warping"); scene.api?.setFocus(0); }
   };

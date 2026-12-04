@@ -133,7 +133,7 @@ fn art(a: Aile) -> [&'static str; 5] {
 pub fn commandes(base: &str) -> Vec<String> {
     let rangs = [
         ("/passe", "La frise du passé · 2006 → 2026"),
-        ("/futur", "L'avenir en 5 étapes, et les votes"),
+        ("/futur", "L'avenir en 4 étapes, et les votes"),
         ("/futur/2031", "Une étape : 3 avenirs, à vous de choisir"),
         ("/futur/bilan", "Le futur que les visiteurs ont choisi"),
         ("/musee", "Le couloir du musée, de 2006 à 2046"),

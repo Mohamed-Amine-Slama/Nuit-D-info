@@ -39,7 +39,7 @@ export default async function ({ el, scene, refreshMemory }) {
 
   render(el, html`<section class="page">
     <div class="page-head">
-      <h1 data-scramble>${nVoted === 5 ? L("Voici le futur que vous avez gardé net.", "Here is the future you kept clear.") : L("Votre futur est encore en train de s’écrire.", "Your future is still being written.")}</h1>
+      <h1 data-scramble>${nVoted === f.etapes.length ? L("Voici le futur que vous avez gardé net.", "Here is the future you kept clear.") : L("Votre futur est encore en train de s’écrire.", "Your future is still being written.")}</h1>
       <p class="lede">${L("Vos choix à gauche, ceux de tous à droite.", "Your choices on the left, everyone’s on the right.")}</p>
     </div>
     <div class="btn-row" style="margin-bottom:34px;gap:34px">

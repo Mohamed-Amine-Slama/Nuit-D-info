@@ -67,6 +67,8 @@ body[data-era="passe"] .topbar, body:has(.musee3d) .topbar { --ink: var(--cream)
 .nav a[aria-current="page"] { color: var(--ink); }
 .nav a[aria-current="page"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 9px; height: 1.5px; background: currentColor; }
 .topbar-end { display: flex; align-items: center; gap: 18px; }
+body:is([data-route="entree"], :not([data-route])) :is(.topbar .brand, .topbar .nav, .topbar .memory) { display: none; }
+body:is([data-route="entree"], :not([data-route])) .topbar { justify-content: flex-end; background: none; border-color: transparent; box-shadow: none; }
 .lang-toggle { display: inline-flex; gap: 2px; min-height: 36px; padding: 0; border: 0; background: none; cursor: pointer; font: 500 12px/1 var(--f-mono); letter-spacing: .1em; }
 .lang-toggle span { display: grid; place-items: center; min-width: 32px; padding: 0 6px; color: var(--soft); border: 1px solid transparent; }
 .lang-toggle[data-current="fr"] [data-l="fr"], .lang-toggle[data-current="en"] [data-l="en"] { color: var(--ink); border-color: currentColor; }
