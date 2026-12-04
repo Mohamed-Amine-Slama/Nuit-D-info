@@ -96,6 +96,8 @@ POST /api/futur/:annee   body {&quot;choix&quot;:&quot;a&quot;}  (Content-Type: 
                          &#8594; the updated Step; the chosen option also carries its chemin
                          errors: 400 bad choice &#183; 404 unknown year &#183; 429 voting too fast
 GET  /api/expo/:id       &#8594; PastExhibit or FutureOption
+
+Add ?lang=en to any of these for the English texts (titre, texte_efface, chemin). The shapes stay the same.
 ```
 
 ```json
@@ -118,6 +120,7 @@ RecentVote:   { &quot;annee&quot;: 2042, &quot;lettre&quot;: &quot;b&quot;, &quo
 - `votes` is the option&#x27;s current weight, rounded: its starting votes plus the real votes, each faded by its age.
 - `chemin` is an array of 3 strings for the leading option, `null` for the others. In the response to a vote, the option just chosen has its chemin too.
 - `derniers_votes` holds the last 8 votes, newest first. `source` is `&quot;terminal&quot;` (curl) or `&quot;site&quot;`, and `il_y_a_s` is how many seconds ago.
+- `titre` in `derniers_votes` is in the reader&#x27;s language, whatever language the voter used.
 - `memoire_collective` is the average `clarte` of all 15 future options. Show it in the header, as in &quot;M&#233;moire collective : 41 %&quot;.
 - The server starts each option at 2 to 5 votes, so nothing is empty at launch.
 
@@ -127,10 +130,14 @@ All the content lives in one file, `data/musee.json`, which the server reads:
 
 ```json
 {
-  &quot;passe&quot;: [ { &quot;id&quot;, &quot;annee&quot;, &quot;aile&quot;, &quot;titre&quot;, &quot;texte&quot;, &quot;image&quot; } ],
-  &quot;futur&quot;: [ { &quot;annee&quot;: 2030, &quot;options&quot;: [ { &quot;id&quot;, &quot;lettre&quot;, &quot;aile&quot;, &quot;titre&quot;, &quot;texte&quot;, &quot;chemin&quot;: [&quot;&#8230;&quot;,&quot;&#8230;&quot;,&quot;&#8230;&quot;] } ] } ]
+  &quot;passe&quot;: [ { &quot;id&quot;, &quot;annee&quot;, &quot;aile&quot;, &quot;titre&quot;, &quot;texte&quot;, &quot;image&quot;, &quot;en&quot;: { &quot;titre&quot;, &quot;texte&quot; } } ],
+  &quot;futur&quot;: [ { &quot;annee&quot;: 2030, &quot;options&quot;: [ { &quot;id&quot;, &quot;lettre&quot;, &quot;aile&quot;, &quot;titre&quot;, &quot;texte&quot;, &quot;chemin&quot;: [&quot;&#8230;&quot;,&quot;&#8230;&quot;,&quot;&#8230;&quot;],
+                                             &quot;en&quot;: { &quot;titre&quot;, &quot;texte&quot;, &quot;chemin&quot;: [&quot;&#8230;&quot;,&quot;&#8230;&quot;,&quot;&#8230;&quot;] } } ] } ]
 }
 ```
+
+- Every item needs its `en` block. The server refuses to start without it, and the English texts have the same length limits.
+- Photos live in `web/img/&lt;id&gt;.webp`, with their credits in `web/img/credits.json`. A past item points to its photo in `image`.
 
 - **Length limits** (the terminal version is 80 columns wide): `titre` 40 characters at most, `texte` 280 characters (2&#8211;3 sentences), each `chemin` step 60 characters.
 - **All visible text is in French.**

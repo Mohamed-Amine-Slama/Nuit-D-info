@@ -2,7 +2,8 @@ use crate::terminal::est_terminal;
 use crate::votes::{ErreurVote, Source, lettre_choix};
 use crate::{AppState, ip_client};
 use axum::extract::rejection::JsonRejection;
-use axum::extract::{ConnectInfo, Path, State};
+use crate::musee::Musee;
+use axum::extract::{ConnectInfo, Path, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
@@ -22,6 +23,18 @@ fn erreur(status: StatusCode, message: &str) -> Response {
     (status, Json(serde_json::json!({ "erreur": message }))).into_response()
 }
 
+/// `?lang=en` gives the English texts; anything else, French. The JSON shapes stay the same.
+#[derive(Deserialize)]
+struct Langue {
+    lang: Option<String>,
+}
+
+impl Langue {
+    fn musee<'a>(&self, s: &'a AppState) -> &'a Musee {
+        if self.lang.as_deref() == Some("en") { &s.musee_en } else { &s.musee }
+    }
+}
+
 pub fn statut_erreur(e: &ErreurVote) -> StatusCode {
     match e {
         ErreurVote::EtapeInconnue => StatusCode::NOT_FOUND,
@@ -30,16 +43,16 @@ pub fn statut_erreur(e: &ErreurVote) -> StatusCode {
     }
 }
 
-async fn passe(State(s): State<AppState>) -> Response {
-    Json(&s.musee.passe).into_response()
+async fn passe(State(s): State<AppState>, Query(l): Query<Langue>) -> Response {
+    Json(&l.musee(&s).passe).into_response()
 }
 
-async fn futur(State(s): State<AppState>) -> Response {
-    Json(s.votes.vue_futur(&s.musee)).into_response()
+async fn futur(State(s): State<AppState>, Query(l): Query<Langue>) -> Response {
+    Json(s.votes.vue_futur(l.musee(&s))).into_response()
 }
 
-async fn etape(State(s): State<AppState>, Path(annee): Path<String>) -> Response {
-    match annee.parse().ok().and_then(|a| s.votes.vue_etape(&s.musee, a)) {
+async fn etape(State(s): State<AppState>, Path(annee): Path<String>, Query(l): Query<Langue>) -> Response {
+    match annee.parse().ok().and_then(|a| s.votes.vue_etape(l.musee(&s), a)) {
         Some(v) => Json(v).into_response(),
         None => erreur(StatusCode::NOT_FOUND, "étape inconnue"),
     }
@@ -53,6 +66,7 @@ struct Choix {
 async fn voter(
     State(s): State<AppState>,
     Path(annee): Path<String>,
+    Query(l): Query<Langue>,
     headers: HeaderMap,
     connect: Option<Extension<ConnectInfo<SocketAddr>>>,
     corps: Result<Json<Choix>, JsonRejection>,
@@ -63,16 +77,17 @@ async fn voter(
     let ip = ip_client(&headers, connect.map(|Extension(ConnectInfo(a))| a));
     let source = if est_terminal(&headers) { Source::Terminal } else { Source::Site };
     match s.votes.voter(&s.musee, annee, lettre, ip, source) {
-        Ok(()) => Json(s.votes.vue_apres_vote(&s.musee, annee, lettre)).into_response(),
+        Ok(()) => Json(s.votes.vue_apres_vote(l.musee(&s), annee, lettre)).into_response(),
         Err(e) => erreur(statut_erreur(&e), &format!("{e:?}")),
     }
 }
 
-async fn expo(State(s): State<AppState>, Path(id): Path<String>) -> Response {
-    if let Some(p) = s.musee.passe_par_id(&id) {
+async fn expo(State(s): State<AppState>, Path(id): Path<String>, Query(l): Query<Langue>) -> Response {
+    let musee = l.musee(&s);
+    if let Some(p) = musee.passe_par_id(&id) {
         return Json(p).into_response();
     }
-    match s.votes.vue_option(&s.musee, &id) {
+    match s.votes.vue_option(musee, &id) {
         Some(o) => Json(o).into_response(),
         None => erreur(StatusCode::NOT_FOUND, "souvenir inconnu"),
     }

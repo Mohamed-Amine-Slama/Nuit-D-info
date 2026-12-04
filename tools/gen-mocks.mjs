@@ -1,6 +1,6 @@
-// Regenerates web/mock/*.json (fr) and *.en.json (en) from a running Rust server, so the demo mode
+// Regenerates web/mock/*.json (fr) and *.en.json (en) from a running server, so the demo mode
 // shows exactly what the server shows. Start the server with fresh seed votes first, e.g.:
-//   PORT=8047 VOTES_FILE=/tmp/fresh.json ./server/target/release/mnemosyne
+//   PORT=8047 VOTES_PATH=/tmp/fresh.json cargo run --release
 //   node tools/gen-mocks.mjs http://localhost:8047
 import fs from "node:fs";
 const base = process.argv[2] || "http://localhost:8080";

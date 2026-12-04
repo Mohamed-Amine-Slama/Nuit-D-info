@@ -1,48 +1,52 @@
 {
-  "memoire_collective": 0.69,
+  "memoire_collective": 0.8233333333333334,
   "etapes": [
     {
       "annee": 2030,
       "options": [
         {
-          "id": "fusion-2030",
+          "id": "batteries-sel-2030",
           "annee": 2030,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "The first fusion power plant",
-          "texte_efface": "In 20░▒, ▓ small arti░ici░l sta▓ lit █░s first lig░t b▒lbs: █ ▒░lo░ ▒usio▒ plant f▓█ ele█t░icity i█to █he █rid, with no CO₂ a█▒ no lo░g-liv█d ▒ast░.",
-          "votes": 31,
-          "part": 0.31,
-          "clarte": 0.65,
-          "chemin": null
-        },
-        {
-          "id": "oceans-2030",
-          "annee": 2030,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "The ocean floor fully mapped",
-          "texte_efface": "In 2030, the last dark corner of the deep was surveyed: humanity finally has a complete map of the ocean floor, drawn by ships, drones and fishers from all over the world.",
-          "votes": 48,
-          "part": 0.48,
+          "titre": "Salt batteries for everyone",
+          "texte_efface": "Sodium batteries, made with ordinary salt, store solar energy in the villages of the Sahel. No more oil lamps: the electricity lasts all night.",
+          "votes": 5,
+          "part": 0.35714285714285715,
           "clarte": 1,
           "chemin": [
-            "Share the sonar readings of every boat",
-            "Give fishers low-cost depth sounders",
-            "Train young mapmakers on every coast"
+            "Learn the basics of electricity and solar power",
+            "Support energy projects in villages",
+            "Recycle old batteries in the right place"
           ]
         },
         {
-          "id": "sahara-2030",
+          "id": "depistage-goutte-2030",
+          "annee": 2030,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Cancer found in a single drop",
+          "texte_efface": "A s▓ngl█ drop ▒f ░lood is enoug█ to d▓▒ec░ about ten ca█cers █▓fo░e the first s█mptom█. T░e test costs █ess th▓n ░ docto▓'s vis█t and ▓s ░one at the ph█rmacy.",
+          "votes": 4,
+          "part": 0.2857142857142857,
+          "clarte": 0.8,
+          "chemin": null
+        },
+        {
+          "id": "atlantique-electrique-2030",
           "annee": 2030,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "Across the Sahara by solar airship",
-          "texte_efface": "▓█ ▓03▓, a ░re█ from ▒ak▓r, ░g▓d░z a▓░ ░█ni▒ cr█s██d ▒░▓ ▒a█ar░ ▒█▒█r░ ▒▓ ai▒shi▓ d▒iv░n b█ the s░n, del▓verin█ me▒i█in▒ t▓ rem░te vi░▒▓g▓s.",
-          "votes": 21,
-          "part": 0.21,
-          "clarte": 0.44,
-          "chemin": null
+          "titre": "Across the Atlantic by electric plane",
+          "texte_efface": "A nineteen-seat electric plane flies from Dakar to Brazil without emitting any CO2 in flight. The pilots land to applause, the battery still at 12 %.",
+          "votes": 5,
+          "part": 0.35714285714285715,
+          "clarte": 1,
+          "chemin": [
+            "Discover aviation in a club or a fablab",
+            "Take the train when you can",
+            "Follow progress in batteries and hydrogen"
+          ]
         }
       ]
     },
@@ -50,44 +54,44 @@
       "annee": 2034,
       "options": [
         {
-          "id": "grippe-2034",
+          "id": "enzymes-plastique-2034",
           "annee": 2034,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "A universal flu vaccine",
-          "texte_efface": "▒n 2034, a ▒█ngle ▒░c▒█ne prote█ts █gain░t █ver█ flu, ▒ea▓o▓ af█er se▓so▓. █a▓▒ ▓n f▓ur █ont█▒█nts, it ▒░lls a▒ t▒░ sa░e ░█i▓█ ███ ov▓r █h▒ w▒r▒█.",
-          "votes": 22,
-          "part": 0.275,
-          "clarte": 0.54,
-          "chemin": null
+          "titre": "Plastic recycled forever",
+          "texte_efface": "Factories use enzymes, found in a compost heap, to break down plastic bottles and make new ones from them, again and again. The oceans begin to breathe.",
+          "votes": 5,
+          "part": 0.45454545454545453,
+          "clarte": 1,
+          "chemin": [
+            "Sort your plastic waste properly",
+            "Join a beach clean-up",
+            "Get started in green chemistry and biotech"
+          ]
         },
         {
-          "id": "oxygene-2034",
+          "id": "alzheimer-2034",
           "annee": 2034,
           "lettre": "b",
           "aile": "decouverte",
-          "titre": "Oxygen on another planet",
-          "texte_efface": "░░ 2034, a ▓▓▒esc█pe c░█ght ░██ si▓n░t█re of ▓x░▒▒n and w░▓er in t▓▒ ░k▒ ▓f a ██▓tan▓ ▒l▓n█▓. The qu░st█▒n “█▓▓ █e a▒on▒?” ha▒ t░▒ s▓ar█ ▓▓ ░█ an█▓er.",
-          "votes": 17,
-          "part": 0.2125,
-          "clarte": 0.41,
+          "titre": "Alzheimer's disease held back",
+          "texte_efface": "A t█eat▒ent, ░ound by stu▒yi▓g famili░s i▓ Colomb▒a, stops █lzh▒i▓er's disease ▒n i░s e▒rly s░█ges. Mil▒ions ░█ famil░█s ▓ind ne▒ ho▓e of g█owi░g o█d toge▒he░.",
+          "votes": 4,
+          "part": 0.36363636363636365,
+          "clarte": 0.8,
           "chemin": null
         },
         {
-          "id": "lune-2034",
+          "id": "village-lunaire-2034",
           "annee": 2034,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "The first woman on the Moon",
-          "texte_efface": "In 2034, an astronaut walked on the Moon, watched live by millions of students. She left a message there translated into more than 200 languages.",
-          "votes": 41,
-          "part": 0.5125,
-          "clarte": 1,
-          "chemin": [
-            "Encourage girls into science and piloting",
-            "Get the world’s space agencies to cooperate",
-            "Translate science into every language"
-          ]
+          "titre": "The first village on the Moon",
+          "texte_efface": "S▓█ a░░r▒▒au▓█ █▒▒m ▓▓x █o░░tr▒▓█ ░░tt▒▓ ▓██ ░░re▓ █o░th▒ ne▓▓ █░e ▒▒o▓'s ██u░░ p███, ░n ▒he▓█e█▒ 3D-█r█░te▒ f▓▓░ t▒e ▓▓n██ d░░t i░░el▒.",
+          "votes": 2,
+          "part": 0.18181818181818182,
+          "clarte": 0.4,
+          "chemin": null
         }
       ]
     },
@@ -95,44 +99,44 @@
       "annee": 2038,
       "options": [
         {
-          "id": "eau-2038",
+          "id": "fusion-2038",
           "annee": 2038,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "Fresh water from the sun",
-          "texte_efface": "In 2038, thousands of small solar stations turn seawater into drinking water, from Mauritania to Chile. No coastal school lacks clean water any more.",
-          "votes": 40,
-          "part": 0.4444,
-          "clarte": 1,
-          "chemin": [
-            "Fix leaks: every litre already counts",
-            "Test solar stills in the classroom",
-            "Train water technicians in every region"
-          ]
-        },
-        {
-          "id": "cerveau-2038",
-          "annee": 2038,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "The human brain mapped",
-          "texte_efface": "▒n 20▒8, r▒▓e█r██ers f▓░░ ▒█r▓▓ █ou▒▒▒ies com█░░t▒d ▓h▓ ▒█░▓ map of ▓ ▓u▒a▓ bra░▒’s co░nect█░▒░. I▒ ▓▓re▓dy h█▒p█ ░▓e░░ di▒e▒se█ ▓░█░ ░░█▒ght ▓ncura█l░.",
-          "votes": 12,
-          "part": 0.1333,
-          "clarte": 0.3,
+          "titre": "The first fusion power plant",
+          "texte_efface": "▓he ░irst fus▓█n █░░er ▒▓an█ conn▒cte▓ to ░░e g▒▓d █░ghts its █ir░▒ bul▓█. █ smal▒ st▓█ i░ a bo▓█le, fe░ ▒ith █yd░▒gen ▓█ke█ fr░m ░░awa▒▓r, ██kes ene▓█y w░░hou▒ CO2.",
+          "votes": 3,
+          "part": 0.25,
+          "clarte": 0.6,
           "chemin": null
         },
         {
-          "id": "muraille-2038",
+          "id": "matiere-noire-2038",
+          "annee": 2038,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Dark matter detected at last",
+          "texte_efface": "De░p ▓n █ mi░e, █ de░ector ▒ina█ly ▒atches a ▓arti█le of dar░ ma█ter, the i▒visible ma▓s t█at hold█ gala█ies tog█the░. The ▒hy▓ics ▒ex▓boo█s are r█writt▓n.",
+          "votes": 4,
+          "part": 0.3333333333333333,
+          "clarte": 0.8,
+          "chemin": null
+        },
+        {
+          "id": "muraille-verte-2038",
           "annee": 2038,
           "lettre": "c",
           "aile": "aventure",
           "titre": "The Great Green Wall completed",
-          "texte_efface": "In 2038, a belt of trees and c░ops crosses Afri▓a from Senegal to D▓ibouti. Millions of people planted i▓ by han░, a▓d th░ land is fertile again.",
-          "votes": 38,
-          "part": 0.4222,
-          "clarte": 0.95,
-          "chemin": null
+          "texte_efface": "From one end of the Sahel to the other, the Great Green Wall is finished: 8,000 km of forests and crops planted by millions of people to stop the desert.",
+          "votes": 5,
+          "part": 0.4166666666666667,
+          "clarte": 1,
+          "chemin": [
+            "Plant a tree and take care of it",
+            "Support reforestation groups",
+            "Learn how soil holds water"
+          ]
         }
       ]
     },
@@ -140,43 +144,43 @@
       "annee": 2042,
       "options": [
         {
-          "id": "batteries-2042",
+          "id": "eau-de-l-air-2042",
           "annee": 2042,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "Batteries 100 % recycled",
-          "texte_efface": "░█ █0▒2, ░█░░▒ w░█░-█▓░ ▓at█▓ry ▓e▓o█▒▒ a new █▒█. █et▒█s ▓re █a▓▒ly mi░ed ░ny ░▓░e: t▓ey circula▓e, from p░░ne ░o bi█e, f▒o▒ █i░e to ░▒▒e.",
-          "votes": 9,
-          "part": 0.15,
-          "clarte": 0.35,
+          "titre": "Drinking water from thin air",
+          "texte_efface": "Sol▒r p░n▓█s ░▒a█ pu▓l wate▒ ou░ ▓█ d░▒e██ a▓r supp▒y d█in▓▓n░ w██er to who▒e c█ti▓▓. ▒o █hi▓▒ has ▒o w█lk ▓o░ h██rs ▒o ░il▒ a █░rry▓an ▒ny mor░.",
+          "votes": 3,
+          "part": 0.2727272727272727,
+          "clarte": 0.6,
           "chemin": null
         },
         {
-          "id": "europe-2042",
+          "id": "vie-europe-2042",
           "annee": 2042,
           "lettre": "b",
           "aile": "decouverte",
-          "titre": "Life under the ice of Europa",
-          "texte_efface": "In 2042, a probe found traces of microbial life in the ocean hidden under the ice of Europa, a moon of Jupiter. Life is no longer an Earth-only exception.",
-          "votes": 26,
-          "part": 0.4333,
+          "titre": "Signs of life on Europa",
+          "texte_efface": "In the geysers of Europa, a moon of Jupiter, a probe detects molecules that only life can make. For the first time, we may no longer be alone.",
+          "votes": 5,
+          "part": 0.45454545454545453,
           "clarte": 1,
           "chemin": [
-            "Follow and support the missions to Jupiter",
-            "Study extreme life on Earth’s sea floor",
-            "Keep room for wonder in the classroom"
+            "Read astronomy and science fiction",
+            "Learn to code: space probes depend on it",
+            "Stay curious: science loves questions"
           ]
         },
         {
-          "id": "mars-2042",
+          "id": "pas-sur-mars-2042",
           "annee": 2042,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "First human steps on Mars",
-          "texte_efface": "In 2042, an inter█ational crew walked on Mars after a seven-mo█th journey. Their first message: a photo of Earth, a tiny blue dot in the red sky.",
-          "votes": 25,
-          "part": 0.4167,
-          "clarte": 0.96,
+          "titre": "The first steps on Mars",
+          "texte_efface": "Fo▒░ as▓r▒▓aut█ f▒▓m f█u█ co░░ine▒▓s ▓█t foo░ on Mar░ afte░ ▒ev▒▓ mo░ths of ▒ra▒el. ▒he▒r ▓ir▓█ mes░▒ge: “▓ak▓ ca▒▓ o▓ t▓e E░r░h, it ░s th▒ mos▓ b▒▒uti▓▓▒ of ░ll.”",
+          "votes": 3,
+          "part": 0.2727272727272727,
+          "clarte": 0.6,
           "chemin": null
         }
       ]
@@ -185,46 +189,51 @@
       "annee": 2046,
       "options": [
         {
-          "id": "energie-2046",
+          "id": "ville-circulaire-2046",
           "annee": 2046,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "Clean energy for everyone",
-          "texte_efface": "In 2046, the last village without electricity was connected to the sun and the wind. Every human being can read at night, keep vaccines cool and learn online.",
-          "votes": 33,
-          "part": 0.55,
+          "titre": "The city that throws nothing away",
+          "texte_efface": "Lagos becomes the first megacity where every object is repaired, reused or recycled. Landfills turn into parks, and repairers are the new heroes.",
+          "votes": 4,
+          "part": 0.36363636363636365,
           "clarte": 1,
           "chemin": [
-            "Put solar panels on school roofs",
-            "Train women and men as solar electricians",
-            "Cut energy waste at home"
+            "Repair something instead of throwing it away",
+            "Join a repair café near you",
+            "Buy less, but better"
           ]
         },
         {
-          "id": "matiere-2046",
+          "id": "langue-baleines-2046",
           "annee": 2046,
           "lettre": "b",
           "aile": "decouverte",
-          "titre": "Dark matter finally identified",
-          "texte_efface": "▓n ▒█▒6, █et▒▓█▒▒s b█▒ie▓ ░█▒▓░ ░o▓n▓▒█▒░ █a▒gh▓ a p█▓▓░cl░ █▒ ░█▒k ▒█t▒░▓. A ██▓░▓▓▓ of ░he U░█▓▓▒s░, ░n▒i█░bl░ ░██▓e █o▓▓█▒▒, fi▓a▒▓█ ▓░▓░s ░░▓ ▓f ░h▓ ▓░▓▒▓ws.",
-          "votes": 5,
-          "part": 0.0833,
-          "clarte": 0.15,
-          "chemin": null
+          "titre": "The first words of whales",
+          "texte_efface": "After years of underwater recordings, researchers understand the first words of sperm whales. The first conversation between two species begins.",
+          "votes": 4,
+          "part": 0.36363636363636365,
+          "clarte": 1,
+          "chemin": [
+            "Protect the oceans and the life in them",
+            "Take an interest in languages and linguistics",
+            "Listen to nature: record the sounds around you"
+          ]
         },
         {
-          "id": "recifs-2046",
+          "id": "classe-orbite-2046",
           "annee": 2046,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "The great return of the corals",
-          "texte_efface": "In 20▒6, d▒v▒rs, fisher█ and scie░█ist█ replant▓d enough co▒al f▓█ re▒fs t░ regain ▒he▒r c▒lours, from t░e M▒░di░es ▒o the ░ed Se░. T░e fish ▓▒ve come ▓a▒k.",
-          "votes": 22,
-          "part": 0.3667,
-          "clarte": 0.67,
+          "titre": "A classroom in orbit",
+          "texte_efface": "▓hirty ▒u▒il░ dra▒n ░y lot fro█ ever░ cont▒ne▓█ sp░nd █ ▓eek in or▒it. T█eir ph▓█o of t▓e Ea░th, with n▓ bor░ers in ░ight, go▓█ aro░nd t▓e world.",
+          "votes": 3,
+          "part": 0.2727272727272727,
+          "clarte": 0.75,
           "chemin": null
         }
       ]
     }
-  ]
+  ],
+  "derniers_votes": []
 }

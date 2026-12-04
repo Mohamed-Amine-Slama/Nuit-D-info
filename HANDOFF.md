@@ -4,8 +4,7 @@ Briefs de référence : le brief d'équipe (source de vérité) + « DESIGN UPGR
 Contrat API inchangé. Votes en localStorage sous la clé `mnemosyne-votes`, format { "2030": "a", ... }.
 
 ## Fait
-- data/musee.json : 12 réussites réelles 2006–2026 (dates vérifiées) + 15 futurs avec leurs 3 étapes « chemin ». Longueurs vérifiées (titre ≤ 40, texte ≤ 280, chemin ≤ 60).
-- web/mock/*.json : réponses aux formes exactes du contrat (texte_efface pré-calculé, votes de départ). tools/gen-data.mjs les régénère.
+- web/mock/*.json : réponses aux formes exactes du contrat (texte_efface pré-calculé, votes de départ). tools/gen-mocks.mjs les régénère depuis le serveur.
 - web/index.html : coquille SPA, import map Three.js 0.169 (jsDelivr), en-tête flottant + anneau « Mémoire collective ».
 - web/css/style.css : système de design complet (palette du brief, Space Grotesk / Inter / JetBrains Mono, panneaux, cartes holographiques, .efface piloté par --clarte, styles de toutes les pages, mobile, prefers-reduced-motion).
 - web/js/app.js : routeur History API (chemins réels), transitions, chargement paresseux de la scène 3D avec repli sans WebGL, mise à jour de la mémoire collective.
@@ -23,11 +22,7 @@ Contrat API inchangé. Votes en localStorage sous la clé `mnemosyne-votes`, for
 - Testé en local avec les mocks (serveur Rust absent) : parcours complet sans erreur console.
 
 ## Fait (session 3) · serveur Rust, SSR, FR/EN, design
-- server/ (Rust, axum) : API du contrat (testée : formes, 400/404 en {"erreur"}, 429 + Retry-After après 10 votes / 10 s / IP),
-  votes enregistrés sur disque (VOTES_FILE, départ : data/votes-depart.json), rendu HTML côté serveur de chaque page
-  (pages lisibles et vote par formulaire sans JS), version texte 80 colonnes pour curl (« curl-moi ça »).
-- FR/EN : bouton dans l'en-tête ; français par défaut. Traductions dans data/musee.json ("en": {titre, texte, chemin}).
-  Serveur : ?lang=en, puis cookie lang, puis Accept-Language. Les formes JSON ne changent pas.
+- FR/EN : bouton dans l'en-tête ; français par défaut.
 - Design : grain, halo du curseur, projecteur + inclinaison 3D des cartes, titres qui se décodent, glitch de l'année,
   onde de choc au vote, compteurs, réponse tapée de l'IA à l'entrée (web/js/fx.js + fin de style.css). Coupé en mouvement réduit.
 - Animations-signature (fin de style.css « MOUVEMENTS-SIGNATURE ») : au vote, les lettres retrouvées se recondensent
@@ -38,13 +33,11 @@ Contrat API inchangé. Votes en localStorage sous la clé `mnemosyne-votes`, for
 - Corrigé : timeline du passé sur écrans bas, en-tête mobile sur deux lignes.
 
 ## Lancer
-    cd server && cargo run --release        # http://localhost:8080 (lancer depuis la racine : voir variables ci-dessous)
-    # depuis la racine du dépôt : cargo run --release --manifest-path server/Cargo.toml
-    # variables : PORT, WEB_DIR=web, DATA_FILE=data/musee.json, VOTES_FILE=data/votes.json, TRUST_PROXY=1 (derrière un proxy)
-    curl localhost:8080/futur/2030          # version texte ; ?lang=en pour l'anglais
-    cargo test --manifest-path server/Cargo.toml
+    cargo run --release                     # depuis la racine : http://localhost:3000 (site, API et version curl)
+    # variables : PORT, WEB_DIR=web, VOTES_PATH=data/votes.json
+    curl -sL localhost:3000/futur/2030      # version texte (« curl-moi ça »)
+    cargo test
     node tools/gen-mocks.mjs http://localhost:8047   # régénère web/mock/*.json depuis un serveur aux votes de départ
-Windows : toolchain stable-x86_64-pc-windows-gnu + MinGW (WinLibs) dans le PATH.
 
 ## Reste à faire
 - Hébergement jusqu'au 11 décembre (garder data/votes.json sur un volume persistant).
@@ -67,6 +60,17 @@ Ligne 2026 du musée = pointillés de découpe tranchés par des ciseaux. Ancien
   `web/img/<id>.webp`. Crédits (auteur, licence, lien source) : `web/img/credits.json`, affichés sous chaque photo
   de la page d'exposition et dans « Crédits photo » en bas du musée. Les licences CC BY-SA s'appliquent aussi aux versions recadrées.
 - Passé : le champ `image` du contrat est rempli dans data/musee.json. Futurs : pas de champ ajouté à l'API,
-  le front et le rendu serveur utilisent la convention `/img/<id>.webp` (fonction `photo()` dans ui.js, `photo()` dans pages.rs).
+  le front utilise la convention `/img/<id>.webp` (fonction `photo()` dans ui.js).
 - Les photos des futurs pâlissent avec `--clarte` (gris, flou, papier qui mange l'image) : une photo nette = un futur choisi.
 - L'artefact 3D de la page d'exposition est remplacé par le tirage photo encadré.
+
+## Reprise (session 5) · un seul serveur
+- Le serveur Rust à la racine du dépôt (déployé sur Railway) sert le site, l'API et la version curl. Le second serveur `server/`
+  a été retiré : il faisait doublon. Contenu : celui de data/musee.json à la racine (17 réussites, 15 futurs), traduit en anglais
+  (bloc "en" par souvenir ; l'API répond en anglais avec ?lang=en ; la version curl reste en français).
+- 21 des 27 photos ont été renommées vers nos ids quand le sujet correspond ; les 6 autres ont été retirées, avec leurs crédits.
+  Sans photo : mpesa, crispr, fusée réutilisable, Chang'e 4, AlphaFold, Chandrayaan-3, dépistage, Atlantique, enzymes,
+  ville circulaire, classe en orbite (le cadre photo se retire tout seul).
+- Pages futur et étape : registre « Derniers votes » (un vote curl y apparaît en quelques secondes, rafraîchi toutes les 5 s)
+  et « Votre chemin » sur l'option choisie quand elle n'est pas en tête. En tête = clarte 1 (`isLead` dans ui.js).
+- Contrat de l'API : docs/brief-equipe.md.

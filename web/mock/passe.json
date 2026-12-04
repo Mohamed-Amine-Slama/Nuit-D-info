@@ -3,96 +3,136 @@
     "id": "smartphone-2007",
     "annee": 2007,
     "aile": "innovation",
-    "titre": "Le smartphone",
-    "texte": "En 2007, un téléphone à écran tactile met Internet, les cartes et l’appareil photo dans la poche. En quelques années, des milliards de personnes se connectent pour la première fois grâce à lui.",
+    "titre": "Le smartphone tactile",
+    "texte": "Un téléphone sans clavier met Internet, la carte du monde et l'appareil photo dans la poche. En quelques années, des milliards de personnes se connectent depuis n'importe où.",
+    "image": "/img/smartphone-2007.webp"
+  },
+  {
+    "id": "mpesa-2007",
+    "annee": 2007,
+    "aile": "innovation",
+    "titre": "M-Pesa, l'argent par SMS",
+    "texte": "Au Kenya, M-Pesa permet d'envoyer de l'argent avec un simple téléphone, sans compte bancaire. Des millions de personnes accèdent enfin aux services financiers.",
     "image": null
   },
   {
-    "id": "higgs-2012",
+    "id": "boson-higgs-2012",
     "annee": 2012,
     "aile": "decouverte",
     "titre": "Le boson de Higgs",
-    "texte": "En 2012, au CERN, près de Genève, les détecteurs ATLAS et CMS observent le boson de Higgs, prédit près de cinquante ans plus tôt. Il explique pourquoi les particules élémentaires ont une masse.",
+    "texte": "Au CERN, près de Genève, des milliers de chercheurs du monde entier confirment l'existence du boson de Higgs, la particule prédite en 1964 qui explique la masse des autres particules.",
+    "image": "/img/boson-higgs-2012.webp"
+  },
+  {
+    "id": "crispr-2012",
+    "annee": 2012,
+    "aile": "decouverte",
+    "titre": "CRISPR, les ciseaux génétiques",
+    "texte": "Emmanuelle Charpentier et Jennifer Doudna montrent qu'un mécanisme de défense des bactéries peut couper l'ADN à un endroit précis. Leur découverte reçoit le prix Nobel de chimie 2020.",
     "image": null
   },
   {
-    "id": "baumgartner-2012",
+    "id": "saut-stratosphere-2012",
     "annee": 2012,
     "aile": "aventure",
     "titre": "Le saut depuis la stratosphère",
-    "texte": "En 2012, l’Autrichien Felix Baumgartner saute d’un ballon à près de 39 km d’altitude au-dessus du Nouveau-Mexique. Il franchit le mur du son en chute libre, puis se pose en parachute.",
+    "texte": "Felix Baumgartner saute d'une capsule à 39 km d'altitude et franchit le mur du son en chute libre, sans aucun véhicule. Des millions de personnes suivent le saut en direct.",
+    "image": "/img/saut-stratosphere-2012.webp"
+  },
+  {
+    "id": "fusee-reutilisable-2015",
+    "annee": 2015,
+    "aile": "innovation",
+    "titre": "La fusée qui revient se poser",
+    "texte": "En décembre 2015, le premier étage d'une fusée orbitale revient se poser debout après un lancement. Réutiliser les fusées fait chuter le coût de l'accès à l'espace.",
     "image": null
   },
   {
-    "id": "ondes-2015",
+    "id": "ondes-gravitationnelles-2015",
     "annee": 2015,
     "aile": "decouverte",
     "titre": "Les ondes gravitationnelles",
-    "texte": "Le 14 septembre 2015, les détecteurs LIGO, aux États-Unis, captent pour la première fois des ondes gravitationnelles, nées de la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt.",
-    "image": null
+    "texte": "Des détecteurs captent pour la première fois les vibrations de l'espace-temps, produites par la fusion de deux trous noirs il y a plus d'un milliard d'années. Einstein les avait prédites un siècle plus tôt.",
+    "image": "/img/ondes-gravitationnelles-2015.webp"
   },
   {
-    "id": "zipline-2016",
+    "id": "drones-sang-2016",
     "annee": 2016,
     "aile": "innovation",
-    "titre": "Du sang livré par drone au Rwanda",
-    "texte": "En 2016, au Rwanda, des drones commencent à livrer des poches de sang aux hôpitaux isolés en quelques dizaines de minutes, au lieu de plusieurs heures de route. C’est le premier service national de ce genre.",
-    "image": null
+    "titre": "Des drones livrent du sang",
+    "texte": "Au Rwanda, des drones larguent des poches de sang en parachute au-dessus des hôpitaux isolés. Une livraison qui prenait des heures par la route ne prend plus que quelques minutes.",
+    "image": "/img/drones-sang-2016.webp"
   },
   {
-    "id": "solarimpulse-2016",
+    "id": "solar-impulse-2016",
     "annee": 2016,
     "aile": "aventure",
     "titre": "Le tour du monde au soleil",
-    "texte": "En 2016, Solar Impulse 2 boucle à Abou Dhabi le premier tour du monde en avion solaire, sans une goutte de carburant. Les Suisses Bertrand Piccard et André Borschberg se sont relayés aux commandes.",
-    "image": null
+    "texte": "L'avion Solar Impulse 2 boucle le tour du monde sans une goutte de carburant, porté uniquement par l'énergie solaire. Bertrand Piccard et André Borschberg se relaient aux commandes.",
+    "image": "/img/solar-impulse-2016.webp"
   },
   {
-    "id": "thamluang-2018",
+    "id": "grotte-thailande-2018",
     "annee": 2018,
     "aile": "aventure",
-    "titre": "Le sauvetage de la grotte",
-    "texte": "En 2018, en Thaïlande, douze jeunes footballeurs et leur entraîneur, piégés par les eaux dans la grotte de Tham Luang, sont sauvés après 18 jours. Des plongeurs du monde entier ont uni leurs forces.",
-    "image": null
+    "titre": "Le sauvetage de la grotte de Tham Luang",
+    "texte": "Douze jeunes footballeurs et leur entraîneur, piégés par les eaux dans une grotte de Thaïlande, sont sauvés après 18 jours grâce à des plongeurs venus du monde entier.",
+    "image": "/img/grotte-thailande-2018.webp"
   },
   {
-    "id": "trounoir-2019",
+    "id": "trou-noir-2019",
     "annee": 2019,
     "aile": "decouverte",
-    "titre": "La première image d’un trou noir",
-    "texte": "En 2019, l’Event Horizon Telescope, qui relie des radiotélescopes de plusieurs continents, publie la première image d’un trou noir : l’ombre de celui de la galaxie M87, cernée d’un anneau de lumière.",
+    "titre": "La première image d'un trou noir",
+    "texte": "En reliant des radiotélescopes de plusieurs continents en un télescope grand comme la Terre, des astronomes photographient l'ombre du trou noir géant de la galaxie M87.",
+    "image": "/img/trou-noir-2019.webp"
+  },
+  {
+    "id": "change-4-2019",
+    "annee": 2019,
+    "aile": "aventure",
+    "titre": "Sur la face cachée de la Lune",
+    "texte": "La sonde chinoise Chang'e 4 réussit le premier atterrissage sur la face cachée de la Lune et y dépose un petit robot explorateur.",
     "image": null
   },
   {
-    "id": "arnm-2020",
+    "id": "arn-messager-2020",
     "annee": 2020,
     "aile": "innovation",
     "titre": "Les vaccins à ARN messager",
-    "texte": "En 2020, les premiers vaccins à ARN messager sont autorisés moins d’un an après l’apparition du Covid-19. Ils reposent sur des décennies de recherche, dont celles de Katalin Karikó et Drew Weissman.",
+    "texte": "Fruit de décennies de recherche, les vaccins à ARN messager sont conçus en quelques jours et autorisés en moins d'un an face au Covid-19. Une nouvelle façon de fabriquer des vaccins est née.",
+    "image": "/img/arn-messager-2020.webp"
+  },
+  {
+    "id": "alphafold-2020",
+    "annee": 2020,
+    "aile": "decouverte",
+    "titre": "Le repliement des protéines résolu",
+    "texte": "Le programme AlphaFold prédit la forme en 3D des protéines avec une précision proche de l'expérience. Un casse-tête vieux de cinquante ans pour la biologie trouve enfin une réponse.",
     "image": null
   },
   {
     "id": "ingenuity-2021",
     "annee": 2021,
     "aile": "aventure",
-    "titre": "Le premier vol sur Mars",
-    "texte": "Le 19 avril 2021, le petit hélicoptère Ingenuity décolle du sol martien : c’est le premier vol motorisé et contrôlé sur une autre planète. Prévu pour cinq vols, il en réalisera 72.",
-    "image": null
+    "titre": "Le premier vol sur une autre planète",
+    "texte": "Le 19 avril 2021, le petit hélicoptère Ingenuity décolle dans l'air très fin de Mars. C'est le premier vol motorisé et contrôlé sur une autre planète.",
+    "image": "/img/ingenuity-2021.webp"
   },
   {
-    "id": "ia-2022",
-    "annee": 2022,
-    "aile": "innovation",
-    "titre": "L’IA générative pour tous",
-    "texte": "En 2022, des outils d’intelligence artificielle capables d’écrire, de traduire ou de dessiner à partir d’une simple phrase deviennent accessibles au grand public. Des millions de personnes s’en servent en quelques semaines.",
-    "image": null
-  },
-  {
-    "id": "webb-2022",
+    "id": "james-webb-2022",
     "annee": 2022,
     "aile": "decouverte",
     "titre": "Les premières images de James Webb",
-    "texte": "En juillet 2022, le télescope spatial James Webb, fruit des agences américaine, européenne et canadienne, dévoile ses premières images : des galaxies telles qu’elles étaient il y a plus de 13 milliards d’années.",
+    "texte": "Lancé fin 2021, le télescope spatial James Webb dévoile en juillet 2022 des galaxies formées peu après le Big Bang, avec une netteté jamais vue.",
+    "image": "/img/james-webb-2022.webp"
+  },
+  {
+    "id": "chandrayaan-3-2023",
+    "annee": 2023,
+    "aile": "aventure",
+    "titre": "Près du pôle Sud de la Lune",
+    "texte": "La mission indienne Chandrayaan-3 se pose près du pôle Sud de la Lune, une première, avec un budget modeste qui inspire des millions de jeunes.",
     "image": null
   }
 ]

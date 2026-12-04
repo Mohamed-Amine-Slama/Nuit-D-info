@@ -1,6 +1,5 @@
 // Langue de l'interface : français par défaut (Nuit de l'Info), anglais en option.
-// L(fr, en) choisit la chaîne ; le serveur suit le même principe (cookie « lang », ?lang=…).
-// Au premier chargement, on reprend la langue que le serveur a rendue (<html lang>).
+// L(fr, en) choisit la chaîne ; l'API renvoie les textes anglais avec ?lang=en (voir api.js).
 
 const KEY = "mnemosyne-lang";
 const norm = (v) => (v === "en" ? "en" : v === "fr" ? "fr" : null);
@@ -28,7 +27,5 @@ export function setLang(next) {
 
 function persist(l) {
   try { localStorage.setItem(KEY, l); } catch { /* rien */ }
-  // Le cookie permet au serveur de rendre la bonne langue au prochain chargement (SSR).
-  document.cookie = `lang=${l}; path=/; max-age=31536000; SameSite=Lax`;
 }
 persist(lang);

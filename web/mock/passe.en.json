@@ -3,96 +3,136 @@
     "id": "smartphone-2007",
     "annee": 2007,
     "aile": "innovation",
-    "titre": "The smartphone",
-    "texte": "In 2007, a touchscreen phone puts the Internet, maps and a camera in your pocket. Within a few years, billions of people go online for the very first time thanks to it.",
+    "titre": "The touchscreen smartphone",
+    "texte": "A phone without a keyboard puts the Internet, a map of the world and a camera in your pocket. Within a few years, billions of people go online from anywhere.",
+    "image": "/img/smartphone-2007.webp"
+  },
+  {
+    "id": "mpesa-2007",
+    "annee": 2007,
+    "aile": "innovation",
+    "titre": "M-Pesa, money by text message",
+    "texte": "In Kenya, M-Pesa lets people send money with a basic phone, without a bank account. Millions of people finally gain access to financial services.",
     "image": null
   },
   {
-    "id": "higgs-2012",
+    "id": "boson-higgs-2012",
     "annee": 2012,
     "aile": "decouverte",
     "titre": "The Higgs boson",
-    "texte": "In 2012, at CERN near Geneva, the ATLAS and CMS detectors observe the Higgs boson, predicted almost fifty years earlier. It explains why elementary particles have mass.",
+    "texte": "At CERN, near Geneva, thousands of researchers from around the world confirm the Higgs boson, the particle predicted in 1964 that explains why other particles have mass.",
+    "image": "/img/boson-higgs-2012.webp"
+  },
+  {
+    "id": "crispr-2012",
+    "annee": 2012,
+    "aile": "decouverte",
+    "titre": "CRISPR, the genetic scissors",
+    "texte": "Emmanuelle Charpentier and Jennifer Doudna show that a bacterial defence mechanism can cut DNA at a precise spot. Their discovery wins the 2020 Nobel Prize in Chemistry.",
     "image": null
   },
   {
-    "id": "baumgartner-2012",
+    "id": "saut-stratosphere-2012",
     "annee": 2012,
     "aile": "aventure",
     "titre": "The jump from the stratosphere",
-    "texte": "In 2012, Austrian Felix Baumgartner jumps from a balloon nearly 39 km above New Mexico. He breaks the sound barrier in free fall, then lands by parachute.",
+    "texte": "Felix Baumgartner jumps from a capsule 39 km up and breaks the sound barrier in free fall, with no vehicle at all. Millions of people watch the jump live.",
+    "image": "/img/saut-stratosphere-2012.webp"
+  },
+  {
+    "id": "fusee-reutilisable-2015",
+    "annee": 2015,
+    "aile": "innovation",
+    "titre": "The rocket that comes back to land",
+    "texte": "In December 2015, the first stage of an orbital rocket comes back and lands upright after a launch. Reusing rockets brings down the cost of reaching space.",
     "image": null
   },
   {
-    "id": "ondes-2015",
+    "id": "ondes-gravitationnelles-2015",
     "annee": 2015,
     "aile": "decouverte",
     "titre": "Gravitational waves",
-    "texte": "On 14 September 2015, the LIGO detectors in the United States pick up gravitational waves for the first time, born from two black holes merging. Einstein had predicted them a century earlier.",
-    "image": null
+    "texte": "Detectors pick up ripples in space-time for the first time, sent out when two black holes merged more than a billion years ago. Einstein had predicted them a century earlier.",
+    "image": "/img/ondes-gravitationnelles-2015.webp"
   },
   {
-    "id": "zipline-2016",
+    "id": "drones-sang-2016",
     "annee": 2016,
     "aile": "innovation",
-    "titre": "Blood delivered by drone in Rwanda",
-    "texte": "In 2016, in Rwanda, drones begin delivering blood to remote hospitals in a few dozen minutes instead of hours by road. It is the first national service of its kind.",
-    "image": null
+    "titre": "Drones deliver blood",
+    "texte": "In Rwanda, drones drop blood bags by parachute over remote hospitals. A delivery that took hours by road now takes only a few minutes.",
+    "image": "/img/drones-sang-2016.webp"
   },
   {
-    "id": "solarimpulse-2016",
+    "id": "solar-impulse-2016",
     "annee": 2016,
     "aile": "aventure",
     "titre": "Around the world on sunshine",
-    "texte": "In 2016, Solar Impulse 2 lands in Abu Dhabi after the first round-the-world flight in a solar plane, without a drop of fuel. Swiss pilots Bertrand Piccard and André Borschberg took turns at the controls.",
-    "image": null
+    "texte": "The Solar Impulse 2 plane flies around the world without a drop of fuel, powered only by the sun. Bertrand Piccard and André Borschberg take turns at the controls.",
+    "image": "/img/solar-impulse-2016.webp"
   },
   {
-    "id": "thamluang-2018",
+    "id": "grotte-thailande-2018",
     "annee": 2018,
     "aile": "aventure",
-    "titre": "The cave rescue",
-    "texte": "In 2018, in Thailand, twelve young footballers and their coach, trapped by floodwater in the Tham Luang cave, are rescued after 18 days. Divers from all over the world joined forces.",
-    "image": null
+    "titre": "The Tham Luang cave rescue",
+    "texte": "Twelve young footballers and their coach, trapped by floodwater in a cave in Thailand, are rescued after 18 days by divers from all over the world.",
+    "image": "/img/grotte-thailande-2018.webp"
   },
   {
-    "id": "trounoir-2019",
+    "id": "trou-noir-2019",
     "annee": 2019,
     "aile": "decouverte",
     "titre": "The first image of a black hole",
-    "texte": "In 2019, the Event Horizon Telescope, linking radio telescopes on several continents, publishes the first image of a black hole: the shadow of the one in galaxy M87, ringed with light.",
+    "texte": "By linking radio telescopes on several continents into one telescope the size of the Earth, astronomers photograph the shadow of the giant black hole in the galaxy M87.",
+    "image": "/img/trou-noir-2019.webp"
+  },
+  {
+    "id": "change-4-2019",
+    "annee": 2019,
+    "aile": "aventure",
+    "titre": "On the far side of the Moon",
+    "texte": "China's Chang'e 4 probe makes the first landing on the far side of the Moon and sets down a small rover to explore it.",
     "image": null
   },
   {
-    "id": "arnm-2020",
+    "id": "arn-messager-2020",
     "annee": 2020,
     "aile": "innovation",
-    "titre": "mRNA vaccines",
-    "texte": "In 2020, the first messenger RNA vaccines are approved less than a year after Covid-19 appeared. They build on decades of research, including that of Katalin Karikó and Drew Weissman.",
+    "titre": "The mRNA vaccines",
+    "texte": "Built on decades of research, mRNA vaccines are designed in a few days and approved in less than a year against Covid-19. A new way of making vaccines is born.",
+    "image": "/img/arn-messager-2020.webp"
+  },
+  {
+    "id": "alphafold-2020",
+    "annee": 2020,
+    "aile": "decouverte",
+    "titre": "Protein folding solved",
+    "texte": "The AlphaFold program predicts the 3D shape of proteins almost as accurately as experiments do. A fifty-year-old puzzle in biology finally has an answer.",
     "image": null
   },
   {
     "id": "ingenuity-2021",
     "annee": 2021,
     "aile": "aventure",
-    "titre": "The first flight on Mars",
-    "texte": "On 19 April 2021, the small helicopter Ingenuity lifts off from Martian soil: the first powered, controlled flight on another planet. Planned for five flights, it will make 72.",
-    "image": null
+    "titre": "The first flight on another planet",
+    "texte": "On 19 April 2021, the small Ingenuity helicopter takes off in the very thin air of Mars. It is the first powered, controlled flight on another planet.",
+    "image": "/img/ingenuity-2021.webp"
   },
   {
-    "id": "ia-2022",
-    "annee": 2022,
-    "aile": "innovation",
-    "titre": "Generative AI for everyone",
-    "texte": "In 2022, artificial intelligence tools that can write, translate or draw from a single sentence become available to the public. Millions of people use them within weeks.",
-    "image": null
-  },
-  {
-    "id": "webb-2022",
+    "id": "james-webb-2022",
     "annee": 2022,
     "aile": "decouverte",
-    "titre": "James Webb’s first images",
-    "texte": "In July 2022, the James Webb Space Telescope, built by the American, European and Canadian agencies, reveals its first images: galaxies as they were more than 13 billion years ago.",
+    "titre": "James Webb's first images",
+    "texte": "Launched at the end of 2021, the James Webb Space Telescope reveals in July 2022 galaxies that formed soon after the Big Bang, sharper than ever seen before.",
+    "image": "/img/james-webb-2022.webp"
+  },
+  {
+    "id": "chandrayaan-3-2023",
+    "annee": 2023,
+    "aile": "aventure",
+    "titre": "Near the Moon's south pole",
+    "texte": "India's Chandrayaan-3 mission lands near the Moon's south pole, a first, on a modest budget that inspires millions of young people.",
     "image": null
   }
 ]

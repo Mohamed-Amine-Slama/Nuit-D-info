@@ -225,7 +225,12 @@ impl VoteStore {
             .lock()
             .unwrap()
             .iter()
-            .map(|v| VoteRecent { il_y_a_s: (t - v.quand).max(0.0) as u64, ..v.clone() })
+            .map(|v| VoteRecent {
+                // the title in the reader's language, whatever language the voter used
+                titre: musee.etape(v.annee).and_then(|e| e.options.iter().find(|o| o.lettre == v.lettre)).map_or_else(|| v.titre.clone(), |o| o.titre.clone()),
+                il_y_a_s: (t - v.quand).max(0.0) as u64,
+                ..v.clone()
+            })
             .collect();
         FuturVue { memoire_collective, etapes, derniers_votes }
     }

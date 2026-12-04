@@ -1,77 +1,77 @@
 {
-  "fusion-2030": [
-    "Enseigner la physique des plasmas dès le lycée",
-    "Financer la recherche publique sur la fusion",
-    "Économiser l’énergie en attendant qu’elle arrive"
+  "batteries-sel-2030": [
+    "Apprendre les bases de l'électricité et du solaire",
+    "Soutenir les projets d'énergie dans les villages",
+    "Recycler ses vieilles batteries au bon endroit"
   ],
-  "oceans-2030": [
-    "Partager les relevés de sonar de chaque bateau",
-    "Équiper les pêcheurs de sondeurs bon marché",
-    "Former des jeunes cartographes sur chaque côte"
+  "depistage-goutte-2030": [
+    "S'intéresser à la biologie et aux données de santé",
+    "Participer aux journées de dépistage",
+    "Donner son sang pour sauver des vies"
   ],
-  "sahara-2030": [
-    "Construire des maquettes volantes au club de sciences",
-    "Relier les écoles d’ingénieurs du Sahel et du Maghreb",
-    "Cartographier les villages loin des routes"
+  "atlantique-electrique-2030": [
+    "Découvrir l'aéronautique dans un club ou un fablab",
+    "Préférer le train quand c'est possible",
+    "Suivre les progrès des batteries et de l'hydrogène"
   ],
-  "grippe-2034": [
-    "Se faire vacciner et expliquer pourquoi autour de soi",
-    "Soutenir les laboratoires publics de vaccins",
-    "Partager les données des virus entre pays"
+  "enzymes-plastique-2034": [
+    "Trier ses déchets plastiques correctement",
+    "Participer à un ramassage de déchets sur une plage",
+    "S'initier à la chimie verte et aux biotechnologies"
   ],
-  "oxygene-2034": [
-    "Ouvrir des clubs d’astronomie dans tous les quartiers",
-    "Publier les données des télescopes en accès libre",
-    "Protéger le ciel nocturne de la pollution lumineuse"
+  "alzheimer-2034": [
+    "Rendre visite à ses grands-parents et les écouter",
+    "S'intéresser aux neurosciences",
+    "Participer à des projets de science citoyenne"
   ],
-  "lune-2034": [
-    "Encourager les filles vers les sciences et le pilotage",
-    "Faire coopérer les agences spatiales du monde",
-    "Traduire la science dans toutes les langues"
+  "village-lunaire-2034": [
+    "Observer la Lune avec de simples jumelles",
+    "Apprendre l'impression 3D dans un fablab",
+    "Viser les sciences : les agences recrutent partout"
   ],
-  "eau-2038": [
-    "Réparer les fuites : chaque litre compte déjà",
-    "Tester des distillateurs solaires en classe",
-    "Former des techniciens de l’eau dans chaque région"
+  "fusion-2038": [
+    "Comprendre la fusion : c'est elle qui fait briller le Soleil",
+    "Économiser l'énergie dès aujourd'hui",
+    "Suivre les grands projets comme ITER, en France"
   ],
-  "cerveau-2038": [
-    "Rendre les publications scientifiques gratuites",
-    "Partager ses données de santé dans un cadre sûr",
-    "Apprendre à coder pour analyser le vivant"
+  "matiere-noire-2038": [
+    "Regarder le ciel la nuit, loin des lumières",
+    "Apprendre les maths : c'est la langue de l'univers",
+    "Visiter un laboratoire lors de la Fête de la science"
   ],
-  "muraille-2038": [
-    "Planter et entretenir un arbre près de chez soi",
-    "Soutenir les agriculteurs du Sahel qui reboisent",
-    "Apprendre les techniques anciennes de récolte d’eau"
+  "muraille-verte-2038": [
+    "Planter un arbre et en prendre soin",
+    "Soutenir les associations de reboisement",
+    "Apprendre comment les sols retiennent l'eau"
   ],
-  "batteries-2042": [
-    "Rapporter ses vieux appareils en point de collecte",
-    "Réparer ses objets plutôt que les remplacer",
-    "Étudier la chimie du recyclage"
+  "eau-de-l-air-2042": [
+    "Ne jamais gaspiller l'eau du robinet",
+    "Apprendre comment fonctionne la condensation",
+    "Soutenir les projets d'accès à l'eau potable"
   ],
-  "europe-2042": [
-    "Suivre et soutenir les missions vers Jupiter",
-    "Étudier la vie extrême des fonds marins terrestres",
-    "Garder une place pour l’émerveillement en classe"
+  "vie-europe-2042": [
+    "Lire de l'astronomie et de la science-fiction",
+    "Apprendre à coder : les sondes en dépendent",
+    "Rester curieux : la science aime les questions"
   ],
-  "mars-2042": [
-    "Apprendre à cultiver en milieu fermé",
-    "Coopérer plutôt que faire la course entre pays",
-    "Prendre soin de la seule planète déjà habitable"
+  "pas-sur-mars-2042": [
+    "Faire du sport : le corps est le premier vaisseau",
+    "Apprendre une autre langue que la sienne",
+    "Travailler en équipe : personne ne va sur Mars seul"
   ],
-  "energie-2046": [
-    "Installer des panneaux solaires sur les écoles",
-    "Former des électriciennes et électriciens solaires",
-    "Réduire le gaspillage d’énergie chez soi"
+  "ville-circulaire-2046": [
+    "Réparer un objet au lieu de le jeter",
+    "Rejoindre un repair café près de chez soi",
+    "Acheter moins, mais mieux"
   ],
-  "matiere-2046": [
-    "Soutenir les grands laboratoires souterrains",
-    "Raconter l’Univers hors des salles de classe",
-    "Continuer à financer la science fondamentale"
+  "langue-baleines-2046": [
+    "Protéger les océans et ceux qui y vivent",
+    "S'intéresser aux langues et à la linguistique",
+    "Écouter la nature : enregistrer les sons autour de soi"
   ],
-  "recifs-2046": [
-    "Choisir des crèmes solaires sans danger pour les coraux",
-    "Soutenir les pépinières de coraux locales",
-    "Réduire nos émissions pour calmer les océans"
+  "classe-orbite-2046": [
+    "Participer aux concours des agences spatiales",
+    "Se faire des amis dans d'autres pays",
+    "Croire que l'espace n'est pas réservé aux autres"
   ]
 }

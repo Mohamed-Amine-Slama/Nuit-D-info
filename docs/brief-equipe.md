@@ -61,6 +61,8 @@ POST /api/futur/:annee   body {"choix":"a"}  (Content-Type: application/json)
                          → the updated Step; the chosen option also carries its chemin
                          errors: 400 bad choice · 404 unknown year · 429 voting too fast
 GET  /api/expo/:id       → PastExhibit or FutureOption
+
+Add ?lang=en to any of these for the English texts (titre, texte_efface, chemin). The shapes stay the same.
 ```
 
 ```json
@@ -83,6 +85,7 @@ RecentVote:   { "annee": 2042, "lettre": "b", "titre": "Des traces de vie sur Eu
 - `votes` is the option's current weight, rounded: its starting votes plus the real votes, each faded by its age.
 - `chemin` is an array of 3 strings for the leading option, `null` for the others. In the response to a vote, the option just chosen has its chemin too.
 - `derniers_votes` holds the last 8 votes, newest first. `source` is `"terminal"` (curl) or `"site"`, and `il_y_a_s` is how many seconds ago.
+- `titre` in `derniers_votes` is in the reader's language, whatever language the voter used.
 - `memoire_collective` is the average `clarte` of all 15 future options. Show it in the header, as in "Mémoire collective : 41 %".
 - The server starts each option at 2 to 5 votes, so nothing is empty at launch.
 
@@ -92,10 +95,14 @@ All the content lives in one file, `data/musee.json`, which the server reads:
 
 ```json
 {
-  "passe": [ { "id", "annee", "aile", "titre", "texte", "image" } ],
-  "futur": [ { "annee": 2030, "options": [ { "id", "lettre", "aile", "titre", "texte", "chemin": ["…","…","…"] } ] } ]
+  "passe": [ { "id", "annee", "aile", "titre", "texte", "image", "en": { "titre", "texte" } } ],
+  "futur": [ { "annee": 2030, "options": [ { "id", "lettre", "aile", "titre", "texte", "chemin": ["…","…","…"],
+                                             "en": { "titre", "texte", "chemin": ["…","…","…"] } } ] } ]
 }
 ```
+
+- Every item needs its `en` block. The server refuses to start without it, and the English texts have the same length limits.
+- Photos live in `web/img/<id>.webp`, with their credits in `web/img/credits.json`. A past item points to its photo in `image`.
 
 - **Length limits** (the terminal version is 80 columns wide): `titre` 40 characters at most, `texte` 280 characters (2–3 sentences), each `chemin` step 60 characters.
 - **All visible text is in French.**

@@ -1,77 +1,77 @@
 {
-  "fusion-2030": [
-    "Teach plasma physics in high school",
-    "Fund public research on fusion",
-    "Save energy while we wait for it"
+  "batteries-sel-2030": [
+    "Learn the basics of electricity and solar power",
+    "Support energy projects in villages",
+    "Recycle old batteries in the right place"
   ],
-  "oceans-2030": [
-    "Share the sonar readings of every boat",
-    "Give fishers low-cost depth sounders",
-    "Train young mapmakers on every coast"
+  "depistage-goutte-2030": [
+    "Take an interest in biology and health data",
+    "Take part in screening days",
+    "Give blood to save lives"
   ],
-  "sahara-2030": [
-    "Build flying models at the science club",
-    "Link engineering schools of the Sahel and Maghreb",
-    "Map the villages far from any road"
+  "atlantique-electrique-2030": [
+    "Discover aviation in a club or a fablab",
+    "Take the train when you can",
+    "Follow progress in batteries and hydrogen"
   ],
-  "grippe-2034": [
-    "Get vaccinated and explain why to others",
-    "Support public vaccine laboratories",
-    "Share virus data between countries"
+  "enzymes-plastique-2034": [
+    "Sort your plastic waste properly",
+    "Join a beach clean-up",
+    "Get started in green chemistry and biotech"
   ],
-  "oxygene-2034": [
-    "Open astronomy clubs in every neighbourhood",
-    "Publish telescope data in open access",
-    "Protect the night sky from light pollution"
+  "alzheimer-2034": [
+    "Visit your grandparents and listen to them",
+    "Take an interest in neuroscience",
+    "Join citizen science projects"
   ],
-  "lune-2034": [
-    "Encourage girls into science and piloting",
-    "Get the world’s space agencies to cooperate",
-    "Translate science into every language"
+  "village-lunaire-2034": [
+    "Watch the Moon with simple binoculars",
+    "Learn 3D printing in a fablab",
+    "Aim for science: space agencies hire everywhere"
   ],
-  "eau-2038": [
-    "Fix leaks: every litre already counts",
-    "Test solar stills in the classroom",
-    "Train water technicians in every region"
+  "fusion-2038": [
+    "Understand fusion: it is what makes the Sun shine",
+    "Save energy starting today",
+    "Follow big projects like ITER, in France"
   ],
-  "cerveau-2038": [
-    "Make scientific papers free to read",
-    "Share health data within a safe framework",
-    "Learn to code to analyse living things"
+  "matiere-noire-2038": [
+    "Look at the night sky, far from city lights",
+    "Learn maths: it is the language of the universe",
+    "Visit a lab during a science festival"
   ],
-  "muraille-2038": [
-    "Plant and care for a tree near home",
-    "Support Sahel farmers who replant",
-    "Learn the old ways of harvesting water"
+  "muraille-verte-2038": [
+    "Plant a tree and take care of it",
+    "Support reforestation groups",
+    "Learn how soil holds water"
   ],
-  "batteries-2042": [
-    "Bring old devices to a collection point",
-    "Repair things rather than replace them",
-    "Study the chemistry of recycling"
+  "eau-de-l-air-2042": [
+    "Never waste tap water",
+    "Learn how condensation works",
+    "Support projects that bring clean water"
   ],
-  "europe-2042": [
-    "Follow and support the missions to Jupiter",
-    "Study extreme life on Earth’s sea floor",
-    "Keep room for wonder in the classroom"
+  "vie-europe-2042": [
+    "Read astronomy and science fiction",
+    "Learn to code: space probes depend on it",
+    "Stay curious: science loves questions"
   ],
-  "mars-2042": [
-    "Learn to grow food in a closed habitat",
-    "Cooperate instead of racing between nations",
-    "Look after the only planet already habitable"
+  "pas-sur-mars-2042": [
+    "Play sport: your body is your first spacecraft",
+    "Learn a language other than your own",
+    "Work as a team: nobody goes to Mars alone"
   ],
-  "energie-2046": [
-    "Put solar panels on school roofs",
-    "Train women and men as solar electricians",
-    "Cut energy waste at home"
+  "ville-circulaire-2046": [
+    "Repair something instead of throwing it away",
+    "Join a repair café near you",
+    "Buy less, but better"
   ],
-  "matiere-2046": [
-    "Support the great underground laboratories",
-    "Tell the story of the Universe beyond school",
-    "Keep funding fundamental science"
+  "langue-baleines-2046": [
+    "Protect the oceans and the life in them",
+    "Take an interest in languages and linguistics",
+    "Listen to nature: record the sounds around you"
   ],
-  "recifs-2046": [
-    "Choose reef-safe sunscreen",
-    "Support local coral nurseries",
-    "Cut our emissions to calm the oceans"
+  "classe-orbite-2046": [
+    "Enter the space agencies' contests",
+    "Make friends in other countries",
+    "Believe that space is not just for others"
   ]
 }

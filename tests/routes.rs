@@ -7,7 +7,6 @@ use mnemosyne::votes::VoteStore;
 use mnemosyne::{AppState, app};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 use tower::ServiceExt;
 
 fn dossier_tmp(nom: &str) -> PathBuf {
@@ -23,7 +22,7 @@ fn test_app(nom: &str) -> Router {
     let d = dossier_tmp(nom);
     let musee = Musee::charger(Path::new("data/musee.json")).unwrap();
     let votes = VoteStore::ouvrir(d.join("votes.json"));
-    app(AppState { musee: Arc::new(musee), votes: Arc::new(votes), web_dir: d.join("web") })
+    app(AppState::new(musee, votes, d.join("web")))
 }
 
 async fn envoyer(app: &Router, req: Request<Body>) -> (StatusCode, HeaderMap, String) {
@@ -304,4 +303,28 @@ async fn vote_api_revele_le_chemin_choisi() {
     let v: Value = serde_json::from_str(&corps).unwrap();
     let o = v["options"].as_array().unwrap().iter().find(|o| o["lettre"] == lettre.as_str()).unwrap();
     assert!(o["clarte"].as_f64().unwrap() < 1.0 && o["chemin"].is_array(), "{o}");
+}
+
+#[tokio::test]
+async fn api_en_anglais_avec_lang_en() {
+    let app = test_app("anglais");
+    let (_, _, etape) = envoyer(&app, get("/api/futur/2030?lang=en")).await;
+    assert_eq!(serde_json::from_str::<Value>(&etape).unwrap()["options"][0]["titre"], "Salt batteries for everyone");
+    let (_, _, passe) = envoyer(&app, get("/api/passe?lang=en")).await;
+    assert!(passe.contains("The touchscreen smartphone") && !passe.contains("\"en\""), "{passe}");
+    let (_, _, expo) = envoyer(&app, get("/api/expo/fusion-2038?lang=en")).await;
+    assert!(expo.contains("The first fusion power plant"), "{expo}");
+    let (_, _, fr) = envoyer(&app, get("/api/futur/2030")).await;
+    assert!(fr.contains("Des batteries au sel pour tous"));
+}
+
+#[tokio::test]
+async fn vote_en_anglais_et_journal_dans_la_langue_du_lecteur() {
+    let app = test_app("journal-en");
+    let (_, _, corps) = envoyer(&app, post_json("/api/futur/2030?lang=en", r#"{"choix":"a"}"#, "7.7.7.3")).await;
+    let v: Value = serde_json::from_str(&corps).unwrap();
+    assert_eq!(v["options"][0]["chemin"][0], "Learn the basics of electricity and solar power");
+    assert_eq!(api_futur(&app).await["derniers_votes"][0]["titre"], "Des batteries au sel pour tous");
+    let (_, _, en) = envoyer(&app, get("/api/futur?lang=en")).await;
+    assert_eq!(serde_json::from_str::<Value>(&en).unwrap()["derniers_votes"][0]["titre"], "Salt batteries for everyone");
 }

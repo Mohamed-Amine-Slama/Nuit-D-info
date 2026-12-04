@@ -19,8 +19,15 @@ use votes::VoteStore;
 #[derive(Clone)]
 pub struct AppState {
     pub musee: Arc<Musee>,
+    pub musee_en: Arc<Musee>,
     pub votes: Arc<VoteStore>,
     pub web_dir: PathBuf,
+}
+
+impl AppState {
+    pub fn new(musee: Musee, votes: VoteStore, web_dir: PathBuf) -> AppState {
+        AppState { musee_en: Arc::new(musee.en()), musee: Arc::new(musee), votes: Arc::new(votes), web_dir }
+    }
 }
 
 pub fn app(state: AppState) -> Router {

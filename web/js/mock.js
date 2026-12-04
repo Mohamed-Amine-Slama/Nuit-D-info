@@ -6,7 +6,7 @@
 import { ApiError } from "./api.js";
 import { lang } from "./i18n.js";
 
-// Fichiers par langue : passe.json / passe.en.json, etc. (générés depuis le serveur : tools/gen-mocks.sh)
+// Fichiers par langue : passe.json / passe.en.json, etc. (générés depuis le serveur : tools/gen-mocks.mjs)
 const load = (f) => fetch(`/mock/${f}${lang === "en" ? ".en" : ""}.json`).then((r) => { if (!r.ok) throw new ApiError(500, "Demo data missing"); return r.json(); });
 const cache = {};
 const dataFor = () => (cache[lang] ||= Promise.all([load("passe"), load("futur"), load("chemins")]));
