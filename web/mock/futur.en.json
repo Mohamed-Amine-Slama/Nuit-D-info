@@ -1,186 +1,137 @@
 {
-  "memoire_collective": 0.8233333333333334,
+  "memoire_collective": 0.7319444444444444,
   "etapes": [
     {
-      "annee": 2030,
+      "annee": 2031,
       "options": [
         {
-          "id": "batteries-sel-2030",
-          "annee": 2030,
+          "id": "apprendre-en-ligne-2031",
+          "annee": 2031,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "Salt batteries for everyone",
-          "texte_efface": "Sodium batteries, made with ordinary salt, store solar energy in the villages of the Sahel. No more oil lamps: the electricity lasts all night.",
+          "titre": "School and work online for everyone",
+          "texte_efface": "Everything goes digital: people learn and work from home, anywhere on the planet. No more crossing the city every morning: a connection is enough to follow the best courses in the world and join a team on the other side of the Earth.",
           "votes": 5,
-          "part": 0.35714285714285715,
+          "part": 0.5,
           "clarte": 1,
           "chemin": [
-            "Learn the basics of electricity and solar power",
-            "Support energy projects in villages",
-            "Recycle old batteries in the right place"
+            "Learn how to learn on your own, with method",
+            "Share what you know online",
+            "Help someone close to you use digital tools"
           ]
         },
         {
-          "id": "depistage-goutte-2030",
-          "annee": 2030,
+          "id": "secret-memoire-2031",
+          "annee": 2031,
           "lettre": "b",
           "aile": "decouverte",
-          "titre": "Cancer found in a single drop",
-          "texte_efface": "A s▓ngl█ drop ▒f ░lood is enoug█ to d▓▒ec░ about ten ca█cers █▓fo░e the first s█mptom█. T░e test costs █ess th▓n ░ docto▓'s vis█t and ▓s ░one at the ph█rmacy.",
-          "votes": 4,
-          "part": 0.2857142857142857,
-          "clarte": 0.8,
+          "titre": "The brain gives up the secret of memory",
+          "texte_efface": "Neu█░sci▓▒tis█░ ▓▒sco█░r h▒w t▓▓ ▓rai█ en░▒ave█ a ▒emo█▓ fo░ goo▓ dur█░g s▒eep. On▒ine ▓█ur█░s fin▒lly ▓dap█ to █ac█ lea▓▒er'█ p▓▓e: █ear▒▓ng ██c▒▓es ██sie░ fo▒ ▒▓ery██e, ░▒ a▒y a░▒.",
+          "votes": 3,
+          "part": 0.3,
+          "clarte": 0.6,
           "chemin": null
         },
         {
-          "id": "atlantique-electrique-2030",
-          "annee": 2030,
+          "id": "ecole-du-monde-2031",
+          "annee": 2031,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "Across the Atlantic by electric plane",
-          "texte_efface": "A nineteen-seat electric plane flies from Dakar to Brazil without emitting any CO2 in flight. The pilots land to applause, the battery still at 12 %.",
-          "votes": 5,
-          "part": 0.35714285714285715,
-          "clarte": 1,
-          "chemin": [
-            "Discover aviation in a club or a fablab",
-            "Take the train when you can",
-            "Follow progress in batteries and hydrogen"
-          ]
-        }
-      ]
-    },
-    {
-      "annee": 2034,
-      "options": [
-        {
-          "id": "enzymes-plastique-2034",
-          "annee": 2034,
-          "lettre": "a",
-          "aile": "innovation",
-          "titre": "Plastic recycled forever",
-          "texte_efface": "Factories use enzymes, found in a compost heap, to break down plastic bottles and make new ones from them, again and again. The oceans begin to breathe.",
-          "votes": 5,
-          "part": 0.45454545454545453,
-          "clarte": 1,
-          "chemin": [
-            "Sort your plastic waste properly",
-            "Join a beach clean-up",
-            "Get started in green chemistry and biotech"
-          ]
-        },
-        {
-          "id": "alzheimer-2034",
-          "annee": 2034,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "Alzheimer's disease held back",
-          "texte_efface": "A t█eat▒ent, ░ound by stu▒yi▓g famili░s i▓ Colomb▒a, stops █lzh▒i▓er's disease ▒n i░s e▒rly s░█ges. Mil▒ions ░█ famil░█s ▓ind ne▒ ho▓e of g█owi░g o█d toge▒he░.",
-          "votes": 4,
-          "part": 0.36363636363636365,
-          "clarte": 0.8,
-          "chemin": null
-        },
-        {
-          "id": "village-lunaire-2034",
-          "annee": 2034,
-          "lettre": "c",
-          "aile": "aventure",
-          "titre": "The first village on the Moon",
-          "texte_efface": "S▓█ a░░r▒▒au▓█ █▒▒m ▓▓x █o░░tr▒▓█ ░░tt▒▓ ▓██ ░░re▓ █o░th▒ ne▓▓ █░e ▒▒o▓'s ██u░░ p███, ░n ▒he▓█e█▒ 3D-█r█░te▒ f▓▓░ t▒e ▓▓n██ d░░t i░░el▒.",
+          "titre": "A classroom the size of the planet",
+          "texte_efface": "░u▒▒▒s ▓ro█ a ▒und█░d ▒o▒▓tr██s fo░░o▒ t▓▓ s██e ▒▓ve █es░o▒, t▓█ns█at░▒ ▒▓st██t░▒ in██ ░░e▒▒ o▓▓ ▓an██a░░. ▒ c▓▓░d ▒▒o▓ a █em░▒e A░░e▒▒ v▓ll█░e l▓ar█░ a▒▒n▓▓i██ ▓█p█░s ▒▒ ▓▓k██, D▓▓a█ an░ L▒▒▓, an█ ma░▒s ▓r▓█░▒s ▓n █ve░░ ▒▒n░▒n▒▓t.",
           "votes": 2,
-          "part": 0.18181818181818182,
+          "part": 0.2,
           "clarte": 0.4,
           "chemin": null
         }
       ]
     },
     {
-      "annee": 2038,
+      "annee": 2036,
       "options": [
         {
-          "id": "fusion-2038",
-          "annee": 2038,
+          "id": "graphene-eau-2036",
+          "annee": 2036,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "The first fusion power plant",
-          "texte_efface": "▓he ░irst fus▓█n █░░er ▒▓an█ conn▒cte▓ to ░░e g▒▓d █░ghts its █ir░▒ bul▓█. █ smal▒ st▓█ i░ a bo▓█le, fe░ ▒ith █yd░▒gen ▓█ke█ fr░m ░░awa▒▓r, ██kes ene▓█y w░░hou▒ CO2.",
+          "titre": "Graphene makes seawater drinkable",
+          "texte_efface": "After droughts that cost millions of lives, graphene membranes, a single atom thick, remove salt and pollution from seawater for almost nothing. Drinking water returns to the driest regions of the world.",
           "votes": 3,
-          "part": 0.25,
-          "clarte": 0.6,
-          "chemin": null
-        },
-        {
-          "id": "matiere-noire-2038",
-          "annee": 2038,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "Dark matter detected at last",
-          "texte_efface": "De░p ▓n █ mi░e, █ de░ector ▒ina█ly ▒atches a ▓arti█le of dar░ ma█ter, the i▒visible ma▓s t█at hold█ gala█ies tog█the░. The ▒hy▓ics ▒ex▓boo█s are r█writt▓n.",
-          "votes": 4,
-          "part": 0.3333333333333333,
-          "clarte": 0.8,
-          "chemin": null
-        },
-        {
-          "id": "muraille-verte-2038",
-          "annee": 2038,
-          "lettre": "c",
-          "aile": "aventure",
-          "titre": "The Great Green Wall completed",
-          "texte_efface": "From one end of the Sahel to the other, the Great Green Wall is finished: 8,000 km of forests and crops planted by millions of people to stop the desert.",
-          "votes": 5,
-          "part": 0.4166666666666667,
+          "part": 0.42857142857142855,
           "clarte": 1,
           "chemin": [
-            "Plant a tree and take care of it",
-            "Support reforestation groups",
-            "Learn how soil holds water"
+            "Never waste tap water",
+            "Get curious about materials chemistry",
+            "Support access to water around the world"
           ]
+        },
+        {
+          "id": "eau-sous-la-mer-2036",
+          "annee": 2036,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Fresh water hidden beneath the oceans",
+          "texte_efface": "Ge██og░▒ts ma█ h░░e ▒eserve█ o░ fr▓sh wa░░r ▒rapped un░▒r ▓he se░░ed, off t█e ░▒as▓s. Pu░░ed with c░re ▒nd fi█ter░d ▒hro█gh gr▒▒he▓e, the░ s▒ppl█ w░ol▒ ci▓ie█ du░in▒ th█ g░ea▒ wa▓er ░ri▒is.",
+          "votes": 2,
+          "part": 0.2857142857142857,
+          "clarte": 0.6666666666666666,
+          "chemin": null
+        },
+        {
+          "id": "caravane-eau-2036",
+          "annee": 2036,
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "The great water caravan",
+          "texte_efface": "V█lunt▓e▒s ▓░░m al▒ ove░ █he w▓rld carr█ █raph▓n▒ f▓░░ers ░o th█ mo▓░ remo░e v██l█ges of th▓ ░ahe▓, by t▒uc▓, by c░mel █n█ by dr▓ne. ▒ithin █hr░e ░ear▓, ev█r▒ vi█lage f▒na▓l░ has c█ea░ █░ter.",
+          "votes": 2,
+          "part": 0.2857142857142857,
+          "clarte": 0.6666666666666666,
+          "chemin": null
         }
       ]
     },
     {
-      "annee": 2042,
+      "annee": 2041,
       "options": [
         {
-          "id": "eau-de-l-air-2042",
-          "annee": 2042,
+          "id": "ferme-verticale-2041",
+          "annee": 2041,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "Drinking water from thin air",
-          "texte_efface": "Sol▒r p░n▓█s ░▒a█ pu▓l wate▒ ou░ ▓█ d░▒e██ a▓r supp▒y d█in▓▓n░ w██er to who▒e c█ti▓▓. ▒o █hi▓▒ has ▒o w█lk ▓o░ h██rs ▒o ░il▒ a █░rry▓an ▒ny mor░.",
-          "votes": 3,
-          "part": 0.2727272727272727,
-          "clarte": 0.6,
-          "chemin": null
-        },
-        {
-          "id": "vie-europe-2042",
-          "annee": 2042,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "Signs of life on Europa",
-          "texte_efface": "In the geysers of Europa, a moon of Jupiter, a probe detects molecules that only life can make. For the first time, we may no longer be alone.",
-          "votes": 5,
-          "part": 0.45454545454545453,
+          "titre": "Smart vertical farms",
+          "texte_efface": "In towers in the heart of cities, sensors and an AI adjust light, water and nutrients plant by plant. Production doubles, without pesticides, and these farms use 95% less water than fields.",
+          "votes": 4,
+          "part": 0.4444444444444444,
           "clarte": 1,
           "chemin": [
-            "Read astronomy and science fiction",
-            "Learn to code: space probes depend on it",
-            "Stay curious: science loves questions"
+            "Grow a vegetable patch, even on a balcony",
+            "Learn the basics of agronomy",
+            "Eat local and seasonal food"
           ]
         },
         {
-          "id": "pas-sur-mars-2042",
-          "annee": 2042,
+          "id": "ble-sans-engrais-2041",
+          "annee": 2041,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Wheat that makes its own fertiliser",
+          "texte_efface": "B██log▓▓▒▓ ▓e░ch ▓h▓a░ and ▒██z░ ▓o c░pt░re ██t░oge▒ █r░m █he ▓▓░, ▒█ p░a█ alr▓█d█ do. ▓▓ mor░ ch█░ica▓ ▓▓rti▒▒s▓▓s: ▒ar░es▒█ h░▓▓ up, a░d ▒██l░ an▒ █i░e█░ br▓█▒he █░a░n.",
+          "votes": 2,
+          "part": 0.2222222222222222,
+          "clarte": 0.5,
+          "chemin": null
+        },
+        {
+          "id": "recolte-desert-2041",
+          "annee": 2041,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "The first steps on Mars",
-          "texte_efface": "Fo▒░ as▓r▒▓aut█ f▒▓m f█u█ co░░ine▒▓s ▓█t foo░ on Mar░ afte░ ▒ev▒▓ mo░ths of ▒ra▒el. ▒he▒r ▓ir▓█ mes░▒ge: “▓ak▓ ca▒▓ o▓ t▓e E░r░h, it ░s th▒ mos▓ b▒▒uti▓▓▒ of ░ll.”",
+          "titre": "The first harvest in the open desert",
+          "texte_efface": "A t▓am o░ agrono░ists gro█░ ▓oma░oes an█ █░t▓uce █░ ▓he mid▓le o░ the Nam▓█ ▒▒ser▓, i▒ vert▓ca▒ g▓█e▒houses po▒ered by t░e sun an▓ de▒alina▒ed seaw▒te░. The desert be▒o░es a ve░etable g▓█de▒.",
           "votes": 3,
-          "part": 0.2727272727272727,
-          "clarte": 0.6,
+          "part": 0.3333333333333333,
+          "clarte": 0.75,
           "chemin": null
         }
       ]
@@ -189,47 +140,43 @@
       "annee": 2046,
       "options": [
         {
-          "id": "ville-circulaire-2046",
+          "id": "organes-imprimes-2046",
           "annee": 2046,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "The city that throws nothing away",
-          "texte_efface": "Lagos becomes the first megacity where every object is repaired, reused or recycled. Landfills turn into parks, and repairers are the new heroes.",
+          "titre": "Organs printed in 3D",
+          "texte_efface": "3D pr▒░ters build a kidn▓y o█ a ▓ive░ from th▒ pat█ent's own cells. No ▓▓re ░aiting ░or a █ono░, n█ mo░e reject▓on: a t▓ansp░ant be░omes ord█nar▓ ca█e.",
           "votes": 4,
           "part": 0.36363636363636365,
-          "clarte": 1,
-          "chemin": [
-            "Repair something instead of throwing it away",
-            "Join a repair café near you",
-            "Buy less, but better"
-          ]
+          "clarte": 0.8,
+          "chemin": null
         },
         {
-          "id": "langue-baleines-2046",
+          "id": "traitement-genetique-2046",
           "annee": 2046,
           "lettre": "b",
           "aile": "decouverte",
-          "titre": "The first words of whales",
-          "texte_efface": "After years of underwater recordings, researchers understand the first words of sperm whales. The first conversation between two species begins.",
-          "votes": 4,
-          "part": 0.36363636363636365,
+          "titre": "The gene therapy that cures everything",
+          "texte_efface": "Doctors can now repair the DNA in our cells, directly inside the body. A single treatment corrects the error behind the illness: cancers, rare diseases, heart and brain diseases retreat one after another.",
+          "votes": 5,
+          "part": 0.45454545454545453,
           "clarte": 1,
           "chemin": [
-            "Protect the oceans and the life in them",
-            "Take an interest in languages and linguistics",
-            "Listen to nature: record the sounds around you"
+            "Love biology and ask questions",
+            "Donate blood and bone marrow",
+            "Volunteer for a research study"
           ]
         },
         {
-          "id": "classe-orbite-2046",
+          "id": "hopitaux-flottants-2046",
           "annee": 2046,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "A classroom in orbit",
-          "texte_efface": "▓hirty ▒u▒il░ dra▒n ░y lot fro█ ever░ cont▒ne▓█ sp░nd █ ▓eek in or▒it. T█eir ph▓█o of t▓e Ea░th, with n▓ bor░ers in ░ight, go▓█ aro░nd t▓e world.",
-          "votes": 3,
-          "part": 0.2727272727272727,
-          "clarte": 0.75,
+          "titre": "Floating hospitals on the rivers",
+          "texte_efface": "░o░▒▓█a█ ▒oat░ tra██l ▓▓ t░▒ █m█zo█ an▓ ░h░ ▓█n█▒ to ░░ing █he ▓e██ tr▓▓█m░░▓ t█ ▒he ░░st █emo▒▓ ▒il░░░es. No ▓▓░ ░▒ █e█▒ be░░░d: pr█░░es▓ rea▒▓█s ░▓e █▒▒s █░ t█e ░▓rt█.",
+          "votes": 2,
+          "part": 0.18181818181818182,
+          "clarte": 0.4,
           "chemin": null
         }
       ]

@@ -134,10 +134,10 @@ pub fn commandes(base: &str) -> Vec<String> {
     let rangs = [
         ("/passe", "La frise du passé · 2006 → 2026"),
         ("/futur", "L'avenir en 5 étapes, et les votes"),
-        ("/futur/2030", "Une étape : 3 avenirs, à vous de choisir"),
+        ("/futur/2031", "Une étape : 3 avenirs, à vous de choisir"),
         ("/futur/bilan", "Le futur que les visiteurs ont choisi"),
         ("/musee", "Le couloir du musée, de 2006 à 2046"),
-        ("/expo/fusion-2038", "Un souvenir en détail"),
+        ("/expo/graphene-eau-2036", "Un souvenir en détail"),
         ("/voyage", "Le voyage dans le temps (animation, en direct)"),
     ];
     let mut l = vec![
@@ -151,7 +151,7 @@ pub fn commandes(base: &str) -> Vec<String> {
     }
     l.push(String::new());
     l.push(format!("  {}", gras("VOTER POUR UN AVENIR")));
-    commande(&mut l, "curl -sL -d \"choix=a\" ", &format!("{base}/futur/2030"));
+    commande(&mut l, "curl -sL -d \"choix=a\" ", &format!("{base}/futur/2031"));
     l.push(String::new());
     l
 }
@@ -237,8 +237,8 @@ fn rang_option(o: &OptionVue) -> String {
 pub fn futur(v: &FuturVue, base: &str) -> Vec<String> {
     let mut l = vec![
         String::new(),
-        titre("EXPOSITION ÉPHÉMÈRE · 2030 → 2046", 45),
-        "  Cinq étapes, trois avenirs possibles à chaque fois. Chaque choix est un vote :".to_string(),
+        titre("EXPOSITION ÉPHÉMÈRE · 2031 → 2046", 45),
+        "  Quatre étapes, trois avenirs à chaque fois. Chaque choix est un vote :".to_string(),
         "  les avenirs choisis restent nets, ceux qu'on oublie s'effacent.".to_string(),
         String::new(),
         memoire_ligne(v.memoire_collective),
@@ -251,12 +251,12 @@ pub fn futur(v: &FuturVue, base: &str) -> Vec<String> {
     l.extend(v.derniers_votes.iter().take(5).map(ligne_vote));
     l.push(String::new());
     for (i, e) in v.etapes.iter().enumerate() {
-        l.push(format!("  {} {}", gras(&e.annee.to_string()), couleur(240, &format!("· étape {}/5 {}", i + 1, "─".repeat(60)))));
+        l.push(format!("  {} {}", gras(&e.annee.to_string()), couleur(240, &format!("· étape {}/{} {}", i + 1, ANNEES_FUTUR.len(), "─".repeat(60)))));
         l.extend(e.options.iter().map(rang_option));
         l.push(String::new());
     }
     l.push(format!("  {}", gras("Voir une étape et voter :")));
-    commande(&mut l, "curl -sL ", &format!("{base}/futur/2030"));
+    commande(&mut l, "curl -sL ", &format!("{base}/futur/2031"));
     l.push(String::new());
     l
 }
@@ -265,7 +265,7 @@ pub fn etape(e: &EtapeVue, base: &str) -> Vec<String> {
     let rang = ANNEES_FUTUR.iter().position(|a| *a == e.annee).map_or(0, |i| i + 1);
     let mut l = vec![
         String::new(),
-        titre(&format!("{} · VISITE GUIDÉE {rang}/5", e.annee), 45),
+        titre(&format!("{} · VISITE GUIDÉE {rang}/{}", e.annee, ANNEES_FUTUR.len()), 45),
         "  Trois avenirs possibles. Lequel voulez-vous garder en mémoire ?".to_string(),
         String::new(),
     ];
@@ -532,7 +532,7 @@ mod tests {
     #[test]
     fn vote_ok_montre_avant_apres() {
         let (m, v) = ctx("voteok");
-        let e = v.vue_etape(&m, 2030).unwrap();
+        let e = v.vue_etape(&m, 2031).unwrap();
         let t = texte(&vote_ok(&e, &e, 'a', BASE));
         assert!(t.contains("Vote enregistré") && t.contains('→'), "{t}");
     }
@@ -540,26 +540,26 @@ mod tests {
     #[test]
     fn futur_montre_les_derniers_votes() {
         let (m, v) = ctx("journal");
-        v.voter(&m, 2042, 'b', "1.2.3.4".parse().unwrap(), Source::Terminal).unwrap();
+        v.voter(&m, 2046, 'b', "1.2.3.4".parse().unwrap(), Source::Terminal).unwrap();
         let lignes = futur(&v.vue_futur(&m), BASE);
         verifie(&lignes);
         let t = texte(&lignes);
-        assert!(t.contains("DERNIERS VOTES") && t.contains("terminal") && t.contains("Des traces de vie sur Europe"), "{t}");
+        assert!(t.contains("DERNIERS VOTES") && t.contains("terminal") && t.contains("La thérapie génique qui guérit tout"), "{t}");
     }
 
     #[test]
     fn vote_minoritaire_revele_votre_chemin_sans_etoile() {
         let (m, v) = ctx("revele");
-        v.definir("batteries-sel-2030", 50);
-        v.definir("depistage-goutte-2030", 10);
-        v.definir("atlantique-electrique-2030", 5);
-        let avant = v.vue_etape(&m, 2030).unwrap();
-        let apres = v.vue_apres_vote(&m, 2030, 'c').unwrap();
+        v.definir("apprendre-en-ligne-2031", 50);
+        v.definir("secret-memoire-2031", 10);
+        v.definir("ecole-du-monde-2031", 5);
+        let avant = v.vue_etape(&m, 2031).unwrap();
+        let apres = v.vue_apres_vote(&m, 2031, 'c').unwrap();
         let lignes = vote_ok(&avant, &apres, 'c', BASE);
         verifie(&lignes);
         let t = texte(&lignes);
         assert!(t.contains("VOTRE CHEMIN"), "{t}");
-        assert!(t.contains(&m.option("atlantique-electrique-2030").unwrap().1.chemin[0]), "{t}");
+        assert!(t.contains(&m.option("ecole-du-monde-2031").unwrap().1.chemin[0]), "{t}");
         assert_eq!(t.matches('★').count(), 1, "seul le meneur a l'étoile : {t}");
     }
 }

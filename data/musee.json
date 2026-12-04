@@ -53,75 +53,277 @@
       "en": { "titre": "Near the Moon's south pole", "texte": "India's Chandrayaan-3 mission lands near the Moon's south pole, a first, on a modest budget that inspires millions of young people." } }
   ],
   "futur": [
-    { "annee": 2030, "options": [
-      { "id": "batteries-sel-2030", "lettre": "a", "aile": "innovation", "titre": "Des batteries au sel pour tous",
-        "texte": "Des batteries au sodium, fabriquées avec du sel ordinaire, stockent l'énergie solaire dans les villages du Sahel. Plus de lampe à pétrole : l'électricité tient toute la nuit.",
-        "chemin": ["Apprendre les bases de l'électricité et du solaire", "Soutenir les projets d'énergie dans les villages", "Recycler ses vieilles batteries au bon endroit"],
-        "en": { "titre": "Salt batteries for everyone", "texte": "Sodium batteries, made with ordinary salt, store solar energy in the villages of the Sahel. No more oil lamps: the electricity lasts all night.", "chemin": ["Learn the basics of electricity and solar power", "Support energy projects in villages", "Recycle old batteries in the right place"] } },
-      { "id": "depistage-goutte-2030", "lettre": "b", "aile": "decouverte", "titre": "Le cancer détecté dans une goutte",
-        "texte": "Une simple goutte de sang suffit à détecter une dizaine de cancers avant les premiers symptômes. Le test coûte moins cher qu'une consultation et se fait en pharmacie.",
-        "chemin": ["S'intéresser à la biologie et aux données de santé", "Participer aux journées de dépistage", "Donner son sang pour sauver des vies"],
-        "en": { "titre": "Cancer found in a single drop", "texte": "A single drop of blood is enough to detect about ten cancers before the first symptoms. The test costs less than a doctor's visit and is done at the pharmacy.", "chemin": ["Take an interest in biology and health data", "Take part in screening days", "Give blood to save lives"] } },
-      { "id": "atlantique-electrique-2030", "lettre": "c", "aile": "aventure", "titre": "L'Atlantique en avion électrique",
-        "texte": "Un avion électrique de dix-neuf places relie Dakar au Brésil sans émettre de CO2 en vol. Les pilotes atterrissent sous les applaudissements, la batterie encore à 12 %.",
-        "chemin": ["Découvrir l'aéronautique dans un club ou un fablab", "Préférer le train quand c'est possible", "Suivre les progrès des batteries et de l'hydrogène"],
-        "en": { "titre": "Across the Atlantic by electric plane", "texte": "A nineteen-seat electric plane flies from Dakar to Brazil without emitting any CO2 in flight. The pilots land to applause, the battery still at 12 %.", "chemin": ["Discover aviation in a club or a fablab", "Take the train when you can", "Follow progress in batteries and hydrogen"] } }
-    ] },
-    { "annee": 2034, "options": [
-      { "id": "enzymes-plastique-2034", "lettre": "a", "aile": "innovation", "titre": "Le plastique recyclé à l'infini",
-        "texte": "Des usines utilisent des enzymes, découvertes dans un compost, pour dissoudre les bouteilles en plastique et en refaire des neuves, sans fin. Les océans commencent à respirer.",
-        "chemin": ["Trier ses déchets plastiques correctement", "Participer à un ramassage de déchets sur une plage", "S'initier à la chimie verte et aux biotechnologies"],
-        "en": { "titre": "Plastic recycled forever", "texte": "Factories use enzymes, found in a compost heap, to break down plastic bottles and make new ones from them, again and again. The oceans begin to breathe.", "chemin": ["Sort your plastic waste properly", "Join a beach clean-up", "Get started in green chemistry and biotech"] } },
-      { "id": "alzheimer-2034", "lettre": "b", "aile": "decouverte", "titre": "La maladie d'Alzheimer freinée",
-        "texte": "Un traitement, découvert grâce à l'étude de familles en Colombie, arrête la maladie d'Alzheimer à ses débuts. Des millions de familles retrouvent l'espoir de vieillir ensemble.",
-        "chemin": ["Rendre visite à ses grands-parents et les écouter", "S'intéresser aux neurosciences", "Participer à des projets de science citoyenne"],
-        "en": { "titre": "Alzheimer's disease held back", "texte": "A treatment, found by studying families in Colombia, stops Alzheimer's disease in its early stages. Millions of families find new hope of growing old together.", "chemin": ["Visit your grandparents and listen to them", "Take an interest in neuroscience", "Join citizen science projects"] } },
-      { "id": "village-lunaire-2034", "lettre": "c", "aile": "aventure", "titre": "Le premier village lunaire",
-        "texte": "Six astronautes de six pays s'installent trois mois près du pôle Sud de la Lune, dans des abris imprimés en 3D avec la poussière lunaire elle-même.",
-        "chemin": ["Observer la Lune avec de simples jumelles", "Apprendre l'impression 3D dans un fablab", "Viser les sciences : les agences recrutent partout"],
-        "en": { "titre": "The first village on the Moon", "texte": "Six astronauts from six countries settle for three months near the Moon's south pole, in shelters 3D-printed from the lunar dust itself.", "chemin": ["Watch the Moon with simple binoculars", "Learn 3D printing in a fablab", "Aim for science: space agencies hire everywhere"] } }
-    ] },
-    { "annee": 2038, "options": [
-      { "id": "fusion-2038", "lettre": "a", "aile": "innovation", "titre": "La première centrale à fusion",
-        "texte": "La première centrale à fusion raccordée au réseau allume ses premières ampoules. Une petite étoile en bouteille, nourrie d'hydrogène tiré de l'eau de mer, produit une énergie sans CO2.",
-        "chemin": ["Comprendre la fusion : c'est elle qui fait briller le Soleil", "Économiser l'énergie dès aujourd'hui", "Suivre les grands projets comme ITER, en France"],
-        "en": { "titre": "The first fusion power plant", "texte": "The first fusion power plant connected to the grid lights its first bulbs. A small star in a bottle, fed with hydrogen taken from seawater, makes energy without CO2.", "chemin": ["Understand fusion: it is what makes the Sun shine", "Save energy starting today", "Follow big projects like ITER, in France"] } },
-      { "id": "matiere-noire-2038", "lettre": "b", "aile": "decouverte", "titre": "La matière noire enfin détectée",
-        "texte": "Au fond d'une mine, un détecteur capte enfin une particule de matière noire, cette masse invisible qui tient les galaxies ensemble. Les manuels de physique sont réécrits.",
-        "chemin": ["Regarder le ciel la nuit, loin des lumières", "Apprendre les maths : c'est la langue de l'univers", "Visiter un laboratoire lors de la Fête de la science"],
-        "en": { "titre": "Dark matter detected at last", "texte": "Deep in a mine, a detector finally catches a particle of dark matter, the invisible mass that holds galaxies together. The physics textbooks are rewritten.", "chemin": ["Look at the night sky, far from city lights", "Learn maths: it is the language of the universe", "Visit a lab during a science festival"] } },
-      { "id": "muraille-verte-2038", "lettre": "c", "aile": "aventure", "titre": "La Grande Muraille verte achevée",
-        "texte": "D'un bout à l'autre du Sahel, la Grande Muraille verte est achevée : 8 000 km de forêts et de cultures plantées par des millions de personnes pour arrêter le désert.",
-        "chemin": ["Planter un arbre et en prendre soin", "Soutenir les associations de reboisement", "Apprendre comment les sols retiennent l'eau"],
-        "en": { "titre": "The Great Green Wall completed", "texte": "From one end of the Sahel to the other, the Great Green Wall is finished: 8,000 km of forests and crops planted by millions of people to stop the desert.", "chemin": ["Plant a tree and take care of it", "Support reforestation groups", "Learn how soil holds water"] } }
-    ] },
-    { "annee": 2042, "options": [
-      { "id": "eau-de-l-air-2042", "lettre": "a", "aile": "innovation", "titre": "L'eau potable tirée de l'air",
-        "texte": "Des panneaux solaires capables d'extraire l'eau de l'air du désert fournissent de l'eau potable à des villes entières. Plus aucun enfant ne marche des heures pour remplir un bidon.",
-        "chemin": ["Ne jamais gaspiller l'eau du robinet", "Apprendre comment fonctionne la condensation", "Soutenir les projets d'accès à l'eau potable"],
-        "en": { "titre": "Drinking water from thin air", "texte": "Solar panels that pull water out of desert air supply drinking water to whole cities. No child has to walk for hours to fill a jerrycan any more.", "chemin": ["Never waste tap water", "Learn how condensation works", "Support projects that bring clean water"] } },
-      { "id": "vie-europe-2042", "lettre": "b", "aile": "decouverte", "titre": "Des traces de vie sur Europe",
-        "texte": "Une sonde détecte, dans les geysers d'Europe, une lune de Jupiter, des molécules que seule la vie sait produire. Pour la première fois, nous ne sommes peut-être plus seuls.",
-        "chemin": ["Lire de l'astronomie et de la science-fiction", "Apprendre à coder : les sondes en dépendent", "Rester curieux : la science aime les questions"],
-        "en": { "titre": "Signs of life on Europa", "texte": "In the geysers of Europa, a moon of Jupiter, a probe detects molecules that only life can make. For the first time, we may no longer be alone.", "chemin": ["Read astronomy and science fiction", "Learn to code: space probes depend on it", "Stay curious: science loves questions"] } },
-      { "id": "pas-sur-mars-2042", "lettre": "c", "aile": "aventure", "titre": "Les premiers pas sur Mars",
-        "texte": "Quatre astronautes de quatre continents posent le pied sur Mars après sept mois de voyage. Leur premier message : « Prenez soin de la Terre, c'est la plus belle de toutes. »",
-        "chemin": ["Faire du sport : le corps est le premier vaisseau", "Apprendre une autre langue que la sienne", "Travailler en équipe : personne ne va sur Mars seul"],
-        "en": { "titre": "The first steps on Mars", "texte": "Four astronauts from four continents set foot on Mars after seven months of travel. Their first message: “Take care of the Earth, it is the most beautiful of all.”", "chemin": ["Play sport: your body is your first spacecraft", "Learn a language other than your own", "Work as a team: nobody goes to Mars alone"] } }
-    ] },
-    { "annee": 2046, "options": [
-      { "id": "ville-circulaire-2046", "lettre": "a", "aile": "innovation", "titre": "La ville qui ne jette plus rien",
-        "texte": "Lagos devient la première mégapole où chaque objet est réparé, réutilisé ou recyclé. Les décharges deviennent des parcs, et les réparateurs sont les nouveaux héros.",
-        "chemin": ["Réparer un objet au lieu de le jeter", "Rejoindre un repair café près de chez soi", "Acheter moins, mais mieux"],
-        "en": { "titre": "The city that throws nothing away", "texte": "Lagos becomes the first megacity where every object is repaired, reused or recycled. Landfills turn into parks, and repairers are the new heroes.", "chemin": ["Repair something instead of throwing it away", "Join a repair café near you", "Buy less, but better"] } },
-      { "id": "langue-baleines-2046", "lettre": "b", "aile": "decouverte", "titre": "Les premiers mots des baleines",
-        "texte": "Grâce à des années d'enregistrements sous-marins, des chercheurs comprennent les premiers mots des cachalots. Le premier dialogue entre deux espèces commence.",
-        "chemin": ["Protéger les océans et ceux qui y vivent", "S'intéresser aux langues et à la linguistique", "Écouter la nature : enregistrer les sons autour de soi"],
-        "en": { "titre": "The first words of whales", "texte": "After years of underwater recordings, researchers understand the first words of sperm whales. The first conversation between two species begins.", "chemin": ["Protect the oceans and the life in them", "Take an interest in languages and linguistics", "Listen to nature: record the sounds around you"] } },
-      { "id": "classe-orbite-2046", "lettre": "c", "aile": "aventure", "titre": "Une classe en orbite",
-        "texte": "Trente élèves tirés au sort sur tous les continents passent une semaine en orbite. Leur photo de la Terre, sans frontières visibles, fait le tour du monde.",
-        "chemin": ["Participer aux concours des agences spatiales", "Se faire des amis dans d'autres pays", "Croire que l'espace n'est pas réservé aux autres"],
-        "en": { "titre": "A classroom in orbit", "texte": "Thirty pupils drawn by lot from every continent spend a week in orbit. Their photo of the Earth, with no borders in sight, goes around the world.", "chemin": ["Enter the space agencies' contests", "Make friends in other countries", "Believe that space is not just for others"] } }
-    ] }
+    {
+      "annee": 2031,
+      "options": [
+        {
+          "id": "apprendre-en-ligne-2031",
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "L'école et le travail en ligne pour tous",
+          "texte": "Tout devient numérique : on apprend et on travaille depuis chez soi, n'importe où sur la planète. Plus besoin de traverser la ville chaque matin : une connexion suffit pour suivre les meilleurs cours du monde et rejoindre une équipe à l'autre bout de la Terre.",
+          "chemin": [
+            "Apprendre à apprendre seul, avec méthode",
+            "Partager ses connaissances en ligne",
+            "Aider un proche à se servir du numérique"
+          ],
+          "en": {
+            "titre": "School and work online for everyone",
+            "texte": "Everything goes digital: people learn and work from home, anywhere on the planet. No more crossing the city every morning: a connection is enough to follow the best courses in the world and join a team on the other side of the Earth.",
+            "chemin": [
+              "Learn how to learn on your own, with method",
+              "Share what you know online",
+              "Help someone close to you use digital tools"
+            ]
+          }
+        },
+        {
+          "id": "secret-memoire-2031",
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Le cerveau livre le secret de la mémoire",
+          "texte": "Des neuroscientifiques découvrent comment le cerveau grave un souvenir pour toujours pendant le sommeil. Les cours en ligne s'adaptent enfin au rythme de chaque élève : apprendre devient plus facile pour tous, à tout âge.",
+          "chemin": [
+            "S'intéresser aux sciences du cerveau",
+            "Dormir assez avant un examen",
+            "Chercher ce qui vous aide à retenir"
+          ],
+          "en": {
+            "titre": "The brain gives up the secret of memory",
+            "texte": "Neuroscientists discover how the brain engraves a memory for good during sleep. Online courses finally adapt to each learner's pace: learning becomes easier for everyone, at any age.",
+            "chemin": [
+              "Get curious about brain science",
+              "Sleep enough before an exam",
+              "Find out what helps you remember"
+            ]
+          }
+        },
+        {
+          "id": "ecole-du-monde-2031",
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "Une classe à l'échelle de la planète",
+          "texte": "Des élèves de cent pays suivent le même cours en direct, traduit à l'instant dans leur langue. Un enfant d'un village isolé des Andes apprend avec ceux de Tokyo, de Dakar et de Lyon, et se fait des amis sur tous les continents.",
+          "chemin": [
+            "Apprendre une nouvelle langue",
+            "Correspondre avec un élève d'un autre pays",
+            "Rendre les cours accessibles à tous"
+          ],
+          "en": {
+            "titre": "A classroom the size of the planet",
+            "texte": "Pupils from a hundred countries follow the same live lesson, translated instantly into their own language. A child from a remote Andean village learns alongside pupils in Tokyo, Dakar and Lyon, and makes friends on every continent.",
+            "chemin": [
+              "Learn a new language",
+              "Write to a pupil in another country",
+              "Make lessons accessible to everyone"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "annee": 2036,
+      "options": [
+        {
+          "id": "graphene-eau-2036",
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "Le graphène rend l'eau de mer potable",
+          "texte": "Après des sécheresses qui ont coûté des millions de vies, des membranes de graphène, épaisses d'un seul atome, retirent le sel et la pollution de l'eau de mer pour presque rien. L'eau potable revient dans les régions les plus sèches du monde.",
+          "chemin": [
+            "Ne jamais gaspiller l'eau du robinet",
+            "S'intéresser à la chimie des matériaux",
+            "Soutenir l'accès à l'eau dans le monde"
+          ],
+          "en": {
+            "titre": "Graphene makes seawater drinkable",
+            "texte": "After droughts that cost millions of lives, graphene membranes, a single atom thick, remove salt and pollution from seawater for almost nothing. Drinking water returns to the driest regions of the world.",
+            "chemin": [
+              "Never waste tap water",
+              "Get curious about materials chemistry",
+              "Support access to water around the world"
+            ]
+          }
+        },
+        {
+          "id": "eau-sous-la-mer-2036",
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "De l'eau douce cachée sous les océans",
+          "texte": "Des géologues cartographient d'immenses réserves d'eau douce piégées sous le fond de la mer, au large des côtes. Pompées avec soin et filtrées au graphène, elles abreuvent des villes entières pendant la grande crise de l'eau.",
+          "chemin": [
+            "S'intéresser à la géologie et aux océans",
+            "Protéger les nappes d'eau près de chez soi",
+            "Participer à un relevé scientifique citoyen"
+          ],
+          "en": {
+            "titre": "Fresh water hidden beneath the oceans",
+            "texte": "Geologists map huge reserves of fresh water trapped under the seabed, off the coasts. Pumped with care and filtered through graphene, they supply whole cities during the great water crisis.",
+            "chemin": [
+              "Get curious about geology and the oceans",
+              "Protect the groundwater near you",
+              "Take part in a citizen science survey"
+            ]
+          }
+        },
+        {
+          "id": "caravane-eau-2036",
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "La grande caravane de l'eau",
+          "texte": "Des volontaires du monde entier acheminent des filtres au graphène jusqu'aux villages les plus isolés du Sahel, en camion, à dos de chameau et en drone. En trois ans, chaque village a enfin son eau propre.",
+          "chemin": [
+            "S'engager dans une association humanitaire",
+            "Apprendre une langue parlée en Afrique",
+            "Organiser une collecte pour l'eau potable"
+          ],
+          "en": {
+            "titre": "The great water caravan",
+            "texte": "Volunteers from all over the world carry graphene filters to the most remote villages of the Sahel, by truck, by camel and by drone. Within three years, every village finally has clean water.",
+            "chemin": [
+              "Join a humanitarian organisation",
+              "Learn a language spoken in Africa",
+              "Organise a fundraiser for drinking water"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "annee": 2041,
+      "options": [
+        {
+          "id": "ferme-verticale-2041",
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "Les fermes verticales intelligentes",
+          "texte": "Dans des tours au cœur des villes, des capteurs et une IA règlent la lumière, l'eau et les nutriments plante par plante. La production double, sans pesticides, et ces fermes utilisent 95 % d'eau en moins que les champs.",
+          "chemin": [
+            "Cultiver un potager, même sur un balcon",
+            "Apprendre les bases de l'agronomie",
+            "Manger local et de saison"
+          ],
+          "en": {
+            "titre": "Smart vertical farms",
+            "texte": "In towers in the heart of cities, sensors and an AI adjust light, water and nutrients plant by plant. Production doubles, without pesticides, and these farms use 95% less water than fields.",
+            "chemin": [
+              "Grow a vegetable patch, even on a balcony",
+              "Learn the basics of agronomy",
+              "Eat local and seasonal food"
+            ]
+          }
+        },
+        {
+          "id": "ble-sans-engrais-2041",
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Le blé qui fabrique son engrais",
+          "texte": "Des biologistes apprennent au blé et au maïs à capter l'azote de l'air, comme le font déjà les pois. Plus besoin d'engrais chimiques : les récoltes tiennent, et les sols comme les rivières respirent à nouveau.",
+          "chemin": [
+            "S'intéresser à la biologie des plantes",
+            "Composter ses déchets de cuisine",
+            "Visiter une ferme près de chez soi"
+          ],
+          "en": {
+            "titre": "Wheat that makes its own fertiliser",
+            "texte": "Biologists teach wheat and maize to capture nitrogen from the air, as peas already do. No more chemical fertilisers: harvests hold up, and soils and rivers breathe again.",
+            "chemin": [
+              "Get curious about plant biology",
+              "Compost your kitchen waste",
+              "Visit a farm near you"
+            ]
+          }
+        },
+        {
+          "id": "recolte-desert-2041",
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "La première récolte en plein désert",
+          "texte": "Une équipe d'agronomes fait pousser tomates et salades au milieu du désert du Namib, dans des serres verticales alimentées par le soleil et l'eau de mer dessalée. Le désert devient un potager.",
+          "chemin": [
+            "Apprendre à cultiver avec peu d'eau",
+            "Participer à un chantier de reboisement",
+            "Oser partir loin pour un projet utile"
+          ],
+          "en": {
+            "titre": "The first harvest in the open desert",
+            "texte": "A team of agronomists grows tomatoes and lettuce in the middle of the Namib desert, in vertical greenhouses powered by the sun and desalinated seawater. The desert becomes a vegetable garden.",
+            "chemin": [
+              "Learn to grow food with little water",
+              "Join a tree-planting project",
+              "Dare to go far for a useful project"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "annee": 2046,
+      "options": [
+        {
+          "id": "organes-imprimes-2046",
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "Des organes imprimés en 3D",
+          "texte": "Des imprimantes 3D fabriquent un rein ou un foie à partir des propres cellules du patient. Plus d'attente d'un donneur, plus de rejet : la greffe devient un soin ordinaire.",
+          "chemin": [
+            "Découvrir l'impression 3D dans un fab lab",
+            "S'inscrire comme donneur d'organes",
+            "Étudier la biologie et l'ingénierie"
+          ],
+          "en": {
+            "titre": "Organs printed in 3D",
+            "texte": "3D printers build a kidney or a liver from the patient's own cells. No more waiting for a donor, no more rejection: a transplant becomes ordinary care.",
+            "chemin": [
+              "Try 3D printing at a fab lab",
+              "Register as an organ donor",
+              "Study biology and engineering"
+            ]
+          }
+        },
+        {
+          "id": "traitement-genetique-2046",
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "La thérapie génique qui guérit tout",
+          "texte": "Les médecins savent désormais réparer l'ADN de nos cellules, directement dans le corps. Un seul traitement corrige l'erreur à l'origine du mal : cancers, maladies rares, maladies du cœur et du cerveau reculent les unes après les autres.",
+          "chemin": [
+            "Aimer la biologie et poser des questions",
+            "Donner son sang et sa moelle osseuse",
+            "Participer à une recherche comme volontaire"
+          ],
+          "en": {
+            "titre": "The gene therapy that cures everything",
+            "texte": "Doctors can now repair the DNA in our cells, directly inside the body. A single treatment corrects the error behind the illness: cancers, rare diseases, heart and brain diseases retreat one after another.",
+            "chemin": [
+              "Love biology and ask questions",
+              "Donate blood and bone marrow",
+              "Volunteer for a research study"
+            ]
+          }
+        },
+        {
+          "id": "hopitaux-flottants-2046",
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "Des hôpitaux flottants sur les fleuves",
+          "texte": "Des bateaux-hôpitaux remontent l'Amazone et le Congo pour apporter le traitement génétique aux villages les plus isolés. Personne n'est oublié : le progrès arrive jusqu'au bout du monde.",
+          "chemin": [
+            "Apprendre les gestes de premiers secours",
+            "S'engager dans une ONG de santé",
+            "Découvrir les cultures d'autres pays"
+          ],
+          "en": {
+            "titre": "Floating hospitals on the rivers",
+            "texte": "Hospital boats travel up the Amazon and the Congo to bring the gene treatment to the most remote villages. No one is left behind: progress reaches the ends of the Earth.",
+            "chemin": [
+              "Learn first aid",
+              "Join a health NGO",
+              "Discover the cultures of other countries"
+            ]
+          }
+        }
+      ]
+    }
   ]
 }

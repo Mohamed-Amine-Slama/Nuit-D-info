@@ -56,7 +56,7 @@ export const api = {
 const passeCache = {};
 export const passeCached = () => (passeCache[lang] ||= api.passe().catch((e) => { passeCache[lang] = null; throw e; }));
 
-// ---- Votes du visiteur : localStorage, format { "2030": "a", ... } ----
+// ---- Votes du visiteur : localStorage, format { "2031": "a", ... } ----
 const KEY = "mnemosyne-votes";
 export const votes = {
   all() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } },

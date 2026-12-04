@@ -66,7 +66,7 @@ pub struct Musee {
     pub futur: Vec<Etape>,
 }
 
-pub const ANNEES_FUTUR: [u16; 5] = [2030, 2034, 2038, 2042, 2046];
+pub const ANNEES_FUTUR: [u16; 4] = [2031, 2036, 2041, 2046];
 const ORDRE: [(char, Aile); 3] = [('a', Aile::Innovation), ('b', Aile::Decouverte), ('c', Aile::Aventure)];
 
 fn longueur(err: &mut Vec<String>, id: &str, champ: &str, s: &str, max: usize) {
@@ -186,9 +186,9 @@ mod tests {
     }
 
     #[test]
-    fn futur_a_5_etapes() {
+    fn futur_a_4_etapes() {
         let annees: Vec<u16> = reel().futur.iter().map(|e| e.annee).collect();
-        assert_eq!(annees, vec![2030, 2034, 2038, 2042, 2046]);
+        assert_eq!(annees, ANNEES_FUTUR);
     }
 
     #[test]
@@ -219,8 +219,8 @@ mod tests {
         let m = reel();
         let en = m.en();
         let o = &en.futur[0].options[0];
-        assert_eq!((o.id.as_str(), o.titre.as_str()), ("batteries-sel-2030", "Salt batteries for everyone"));
-        assert_eq!(o.chemin[0], "Learn the basics of electricity and solar power");
+        assert_eq!((o.id.as_str(), o.titre.as_str()), ("apprendre-en-ligne-2031", "School and work online for everyone"));
+        assert_eq!(o.chemin[0], "Learn how to learn on your own, with method");
         assert_eq!(en.passe[0].titre, "The touchscreen smartphone");
         assert_eq!(en.passe[0].image, m.passe[0].image);
     }

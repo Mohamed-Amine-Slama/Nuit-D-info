@@ -58,7 +58,7 @@ async fn api_futur_forme() {
     let v: Value = serde_json::from_str(&corps).unwrap();
     assert!(v["memoire_collective"].is_f64());
     let etapes = v["etapes"].as_array().unwrap();
-    assert_eq!(etapes.len(), 5);
+    assert_eq!(etapes.len(), 4);
     for e in etapes {
         let opts = e["options"].as_array().unwrap();
         assert_eq!(opts.len(), 3);
@@ -73,40 +73,40 @@ async fn api_futur_forme() {
 #[tokio::test]
 async fn api_vote_json() {
     let app = test_app("vote-json");
-    let avant = votes_option(&app, 2030, "a").await;
-    let (st, _, _) = envoyer(&app, post_json("/api/futur/2030", r#"{"choix":"a"}"#, "5.5.5.5")).await;
+    let avant = votes_option(&app, 2031, "a").await;
+    let (st, _, _) = envoyer(&app, post_json("/api/futur/2031", r#"{"choix":"a"}"#, "5.5.5.5")).await;
     assert_eq!(st, StatusCode::OK);
-    assert_eq!(votes_option(&app, 2030, "a").await, avant + 1);
+    assert_eq!(votes_option(&app, 2031, "a").await, avant + 1);
 }
 
 #[tokio::test]
 async fn api_vote_400() {
     let app = test_app("vote-400");
-    let (st, _, _) = envoyer(&app, post_json("/api/futur/2030", r#"{"choix":"z"}"#, "5.5.5.6")).await;
+    let (st, _, _) = envoyer(&app, post_json("/api/futur/2031", r#"{"choix":"z"}"#, "5.5.5.6")).await;
     assert_eq!(st, StatusCode::BAD_REQUEST);
-    let (st, _, _) = envoyer(&app, post_json("/api/futur/2030", "pas du json", "5.5.5.6")).await;
+    let (st, _, _) = envoyer(&app, post_json("/api/futur/2031", "pas du json", "5.5.5.6")).await;
     assert_eq!(st, StatusCode::BAD_REQUEST);
 }
 
 #[tokio::test]
 async fn api_vote_404() {
     let app = test_app("vote-404");
-    let (st, _, _) = envoyer(&app, post_json("/api/futur/2031", r#"{"choix":"a"}"#, "5.5.5.7")).await;
+    let (st, _, _) = envoyer(&app, post_json("/api/futur/2030", r#"{"choix":"a"}"#, "5.5.5.7")).await;
     assert_eq!(st, StatusCode::NOT_FOUND);
 }
 
 #[tokio::test]
 async fn api_vote_429() {
     let app = test_app("vote-429");
-    envoyer(&app, post_json("/api/futur/2034", r#"{"choix":"b"}"#, "5.5.5.8")).await;
-    let (st, _, _) = envoyer(&app, post_json("/api/futur/2034", r#"{"choix":"c"}"#, "5.5.5.8")).await;
+    envoyer(&app, post_json("/api/futur/2036", r#"{"choix":"b"}"#, "5.5.5.8")).await;
+    let (st, _, _) = envoyer(&app, post_json("/api/futur/2036", r#"{"choix":"c"}"#, "5.5.5.8")).await;
     assert_eq!(st, StatusCode::TOO_MANY_REQUESTS);
 }
 
 #[tokio::test]
 async fn api_expo() {
     let app = test_app("expo");
-    let (st, _, corps) = envoyer(&app, get("/api/expo/fusion-2038")).await;
+    let (st, _, corps) = envoyer(&app, get("/api/expo/graphene-eau-2036")).await;
     assert_eq!(st, StatusCode::OK);
     assert!(corps.contains("texte_efface"));
     let (st, _, _) = envoyer(&app, get("/api/expo/smartphone-2007")).await;
@@ -172,7 +172,7 @@ async fn inconnu_curl_404_texte() {
 #[tokio::test]
 async fn inconnu_navigateur_index() {
     let app = test_app("inconnu-nav");
-    let (st, _, corps) = envoyer(&app, get_ua("/futur/2030", NAV, ACCEPT_NAV)).await;
+    let (st, _, corps) = envoyer(&app, get_ua("/futur/2031", NAV, ACCEPT_NAV)).await;
     assert_eq!(st, StatusCode::OK);
     assert!(corps.contains("<html"));
     let (st, _, corps) = envoyer(&app, get_ua("/une/route/du/site", NAV, ACCEPT_NAV)).await;
@@ -183,7 +183,7 @@ async fn inconnu_navigateur_index() {
 #[tokio::test]
 async fn vote_form_curl() {
     let app = test_app("vote-form");
-    let (st, _, corps) = envoyer(&app, post_form("/futur/2030", "choix= A ", "7.7.7.1")).await;
+    let (st, _, corps) = envoyer(&app, post_form("/futur/2031", "choix= A ", "7.7.7.1")).await;
     assert_eq!(st, StatusCode::OK, "{corps}");
     assert!(corps.contains("Vote enregistré"));
 }
@@ -191,7 +191,7 @@ async fn vote_form_curl() {
 #[tokio::test]
 async fn vote_form_sans_choix() {
     let app = test_app("vote-vide");
-    let (st, _, corps) = envoyer(&app, post_form("/futur/2030", "", "7.7.7.2")).await;
+    let (st, _, corps) = envoyer(&app, post_form("/futur/2031", "", "7.7.7.2")).await;
     assert_eq!(st, StatusCode::BAD_REQUEST);
     assert!(corps.contains("choix=a"));
 }
@@ -199,10 +199,10 @@ async fn vote_form_sans_choix() {
 #[tokio::test]
 async fn vote_visible_api_apres_curl() {
     let app = test_app("deux-cotes");
-    let avant = votes_option(&app, 2042, "c").await;
-    let (st, _, _) = envoyer(&app, post_form("/futur/2042", "choix=c", "7.7.7.3")).await;
+    let avant = votes_option(&app, 2046, "c").await;
+    let (st, _, _) = envoyer(&app, post_form("/futur/2046", "choix=c", "7.7.7.3")).await;
     assert_eq!(st, StatusCode::OK);
-    assert_eq!(votes_option(&app, 2042, "c").await, avant + 1);
+    assert_eq!(votes_option(&app, 2046, "c").await, avant + 1);
 }
 
 #[tokio::test]
@@ -216,7 +216,7 @@ async fn annee_non_numerique_404() {
 #[tokio::test]
 async fn toutes_les_pages_curl_repondent() {
     let app = test_app("pages");
-    for uri in ["/passe", "/futur", "/futur/2038", "/futur/bilan", "/musee", "/expo/fusion-2038", "/expo/crispr-2012"] {
+    for uri in ["/passe", "/futur", "/futur/2041", "/futur/bilan", "/musee", "/expo/graphene-eau-2036", "/expo/crispr-2012"] {
         let (st, h, corps) = envoyer(&app, get_ua(uri, CURL, "*/*")).await;
         assert_eq!(st, StatusCode::OK, "{uri}");
         assert!(h["content-type"].to_str().unwrap().starts_with("text/plain"), "{uri}");
@@ -270,16 +270,16 @@ async fn api_futur(app: &Router) -> Value {
 #[tokio::test]
 async fn vote_curl_apparait_dans_derniers_votes() {
     let app = test_app("journal-curl");
-    envoyer(&app, post_form("/futur/2034", "choix=c", "7.7.7.1")).await;
+    envoyer(&app, post_form("/futur/2036", "choix=c", "7.7.7.1")).await;
     let d = &api_futur(&app).await["derniers_votes"][0];
-    assert_eq!((d["annee"].as_u64(), d["lettre"].as_str(), d["source"].as_str()), (Some(2034), Some("c"), Some("terminal")));
+    assert_eq!((d["annee"].as_u64(), d["lettre"].as_str(), d["source"].as_str()), (Some(2036), Some("c"), Some("terminal")));
     assert!(d["il_y_a_s"].as_u64().unwrap() < 5);
 }
 
 #[tokio::test]
 async fn vote_du_site_apparait_comme_site() {
     let app = test_app("journal-site");
-    envoyer(&app, post_json("/api/futur/2030", r#"{"choix":"b"}"#, "7.7.7.2")).await;
+    envoyer(&app, post_json("/api/futur/2031", r#"{"choix":"b"}"#, "7.7.7.2")).await;
     assert_eq!(api_futur(&app).await["derniers_votes"][0]["source"], "site");
 }
 
@@ -308,23 +308,23 @@ async fn vote_api_revele_le_chemin_choisi() {
 #[tokio::test]
 async fn api_en_anglais_avec_lang_en() {
     let app = test_app("anglais");
-    let (_, _, etape) = envoyer(&app, get("/api/futur/2030?lang=en")).await;
-    assert_eq!(serde_json::from_str::<Value>(&etape).unwrap()["options"][0]["titre"], "Salt batteries for everyone");
+    let (_, _, etape) = envoyer(&app, get("/api/futur/2031?lang=en")).await;
+    assert_eq!(serde_json::from_str::<Value>(&etape).unwrap()["options"][0]["titre"], "School and work online for everyone");
     let (_, _, passe) = envoyer(&app, get("/api/passe?lang=en")).await;
     assert!(passe.contains("The touchscreen smartphone") && !passe.contains("\"en\""), "{passe}");
-    let (_, _, expo) = envoyer(&app, get("/api/expo/fusion-2038?lang=en")).await;
-    assert!(expo.contains("The first fusion power plant"), "{expo}");
-    let (_, _, fr) = envoyer(&app, get("/api/futur/2030")).await;
-    assert!(fr.contains("Des batteries au sel pour tous"));
+    let (_, _, expo) = envoyer(&app, get("/api/expo/graphene-eau-2036?lang=en")).await;
+    assert!(expo.contains("Graphene makes seawater drinkable"), "{expo}");
+    let (_, _, fr) = envoyer(&app, get("/api/futur/2031")).await;
+    assert!(fr.contains("L'école et le travail en ligne pour tous"));
 }
 
 #[tokio::test]
 async fn vote_en_anglais_et_journal_dans_la_langue_du_lecteur() {
     let app = test_app("journal-en");
-    let (_, _, corps) = envoyer(&app, post_json("/api/futur/2030?lang=en", r#"{"choix":"a"}"#, "7.7.7.3")).await;
+    let (_, _, corps) = envoyer(&app, post_json("/api/futur/2031?lang=en", r#"{"choix":"a"}"#, "7.7.7.3")).await;
     let v: Value = serde_json::from_str(&corps).unwrap();
-    assert_eq!(v["options"][0]["chemin"][0], "Learn the basics of electricity and solar power");
-    assert_eq!(api_futur(&app).await["derniers_votes"][0]["titre"], "Des batteries au sel pour tous");
+    assert_eq!(v["options"][0]["chemin"][0], "Learn how to learn on your own, with method");
+    assert_eq!(api_futur(&app).await["derniers_votes"][0]["titre"], "L'école et le travail en ligne pour tous");
     let (_, _, en) = envoyer(&app, get("/api/futur?lang=en")).await;
-    assert_eq!(serde_json::from_str::<Value>(&en).unwrap()["derniers_votes"][0]["titre"], "Salt batteries for everyone");
+    assert_eq!(serde_json::from_str::<Value>(&en).unwrap()["derniers_votes"][0]["titre"], "School and work online for everyone");
 }

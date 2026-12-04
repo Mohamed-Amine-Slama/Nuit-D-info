@@ -28,7 +28,7 @@ export const WINGS = {
   aventure: { get label() { return L("Aventure", "Adventure"); }, color: "#B86E2A", hex: 0xd8964a }
 };
 export const LANES = ["innovation", "decouverte", "aventure"];
-export const YEARS = [2030, 2034, 2038, 2042, 2046];
+export const YEARS = [2031, 2036, 2041, 2046];
 
 const ICONS = {
   innovation: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',

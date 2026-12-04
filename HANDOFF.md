@@ -1,7 +1,7 @@
 # Mnémosyne 2046 · état du front-end (passage à Claude Code)
 
 Briefs de référence : le brief d'équipe (source de vérité) + « DESIGN UPGRADE » (Three.js).
-Contrat API inchangé. Votes en localStorage sous la clé `mnemosyne-votes`, format { "2030": "a", ... }.
+Contrat API inchangé. Votes en localStorage sous la clé `mnemosyne-votes`, format { "2031": "a", ... }.
 
 ## Fait
 - web/mock/*.json : réponses aux formes exactes du contrat (texte_efface pré-calculé, votes de départ). tools/gen-mocks.mjs les régénère depuis le serveur.
@@ -35,7 +35,7 @@ Contrat API inchangé. Votes en localStorage sous la clé `mnemosyne-votes`, for
 ## Lancer
     cargo run --release                     # depuis la racine : http://localhost:3000 (site, API et version curl)
     # variables : PORT, WEB_DIR=web, VOTES_PATH=data/votes.json
-    curl -sL localhost:3000/futur/2030      # version texte (« curl-moi ça »)
+    curl -sL localhost:3000/futur/2031      # version texte (« curl-moi ça »)
     cargo test
     node tools/gen-mocks.mjs http://localhost:8047   # régénère web/mock/*.json depuis un serveur aux votes de départ
 
@@ -78,6 +78,9 @@ Ligne 2026 du musée = pointillés de découpe tranchés par des ciseaux. Ancien
 ## Retour au sujet (session 5, suite)
 - Le parcours suit l'histoire du sujet : l'entrée présente notre IA quantique avec l'avertissement « Ne lui parlez pas de voyage dans le temps » ; elle répond à tout « Voulez-vous me poser une question sur le voyage dans le temps ? » et la question interdite (ou un oui) lance le voyage (sans vrai modèle de langage), le film /passe joue
   les 17 réussites réelles puis le futur en tête de chaque année, et finit par un glitch, le noir, « Retour en 2026. Vos
-  souvenirs du futur s'effacent déjà. » puis la visite guidée en 2030. Le vocabulaire du sujet est sur le site et en curl :
+  souvenirs du futur s'effacent déjà. » puis la visite guidée en 2031. Le vocabulaire du sujet est sur le site et en curl :
   exposition permanente, exposition éphémère, visite guidée, salles thématiques.
 - Décision et raisons : docs/superpowers/specs/2026-12-04-ouverture-sujet-design.md.
+- Le futur a 4 étapes à thème (data/musee.json, ANNEES_FUTUR) : 2031 éducation, 2036 eau (graphène), 2041 alimentation
+  (fermes verticales), 2046 santé (thérapie génique). L'idée principale de chaque année est l'option qui part en tête
+  (ses votes de départ, tirés de l'id, sont les plus hauts) ; pas encore de photos pour ces 12 futurs.

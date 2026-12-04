@@ -77,7 +77,7 @@ async fn html(s: &AppState) -> Response {
     }
 }
 
-const ETAPES_CONNUES: &str = "Les étapes de l'avenir sont 2030, 2034, 2038, 2042 et 2046.";
+const ETAPES_CONNUES: &str = "Les étapes de l'avenir sont 2031, 2036, 2041 et 2046.";
 
 fn introuvable(base: &str, detail: &str) -> Response {
     texte(StatusCode::NOT_FOUND, ecrans::erreur("Ce souvenir n'existe pas (encore).", detail, base))

@@ -283,7 +283,7 @@ mod tests {
         let p = chemin_tmp("persiste");
         let id = m.futur[0].options[0].id.clone();
         let avant = VoteStore::ouvrir(p.clone()).votes(&id);
-        VoteStore::ouvrir(p.clone()).voter(&m, 2030, 'a', ip("1.2.3.4"), Source::Terminal).unwrap();
+        VoteStore::ouvrir(p.clone()).voter(&m, 2031, 'a', ip("1.2.3.4"), Source::Terminal).unwrap();
         assert_eq!(VoteStore::ouvrir(p).votes(&id), avant + 1);
     }
 
@@ -291,10 +291,10 @@ mod tests {
     fn meneur_clarte_1_et_chemin() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("meneur"));
-        s.definir("batteries-sel-2030", 50);
-        s.definir("depistage-goutte-2030", 10);
-        s.definir("atlantique-electrique-2030", 5);
-        let v = s.vue_etape(&m, 2030).unwrap();
+        s.definir("apprendre-en-ligne-2031", 50);
+        s.definir("secret-memoire-2031", 10);
+        s.definir("ecole-du-monde-2031", 5);
+        let v = s.vue_etape(&m, 2031).unwrap();
         assert_eq!(v.options[0].clarte, 1.0);
         assert!(v.options[0].chemin.is_some());
         assert!(v.options[1].chemin.is_none() && v.options[2].chemin.is_none());
@@ -305,16 +305,16 @@ mod tests {
     fn plancher_0_15() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("plancher"));
-        s.definir("batteries-sel-2030", 100);
-        s.definir("depistage-goutte-2030", 1);
-        assert_eq!(s.vue_etape(&m, 2030).unwrap().options[1].clarte, 0.15);
+        s.definir("apprendre-en-ligne-2031", 100);
+        s.definir("secret-memoire-2031", 1);
+        assert_eq!(s.vue_etape(&m, 2031).unwrap().options[1].clarte, 0.15);
     }
 
     #[test]
     fn parts_somme_1() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("parts"));
-        let somme: f64 = s.vue_etape(&m, 2038).unwrap().options.iter().map(|o| o.part).sum();
+        let somme: f64 = s.vue_etape(&m, 2041).unwrap().options.iter().map(|o| o.part).sum();
         assert!((somme - 1.0).abs() < 1e-9);
     }
 
@@ -322,27 +322,27 @@ mod tests {
     fn trop_rapide() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("rapide"));
-        s.voter(&m, 2030, 'b', ip("9.9.9.9"), Source::Terminal).unwrap();
-        assert_eq!(s.voter(&m, 2030, 'c', ip("9.9.9.9"), Source::Terminal), Err(ErreurVote::TropRapide));
-        assert_eq!(s.voter(&m, 2034, 'c', ip("9.9.9.9"), Source::Terminal), Ok(()));
-        assert_eq!(s.voter(&m, 2030, 'c', ip("8.8.8.8"), Source::Terminal), Ok(()));
+        s.voter(&m, 2031, 'b', ip("9.9.9.9"), Source::Terminal).unwrap();
+        assert_eq!(s.voter(&m, 2031, 'c', ip("9.9.9.9"), Source::Terminal), Err(ErreurVote::TropRapide));
+        assert_eq!(s.voter(&m, 2036, 'c', ip("9.9.9.9"), Source::Terminal), Ok(()));
+        assert_eq!(s.voter(&m, 2031, 'c', ip("8.8.8.8"), Source::Terminal), Ok(()));
     }
 
     #[test]
     fn recents_purge_les_vieux_votants() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("purge"));
-        s.recents.lock().unwrap().insert((ip("1.1.1.1"), 2030), Instant::now() - COOLDOWN * 2);
-        s.voter(&m, 2030, 'a', ip("2.2.2.2"), Source::Terminal).unwrap();
-        assert!(!s.recents.lock().unwrap().contains_key(&(ip("1.1.1.1"), 2030)));
+        s.recents.lock().unwrap().insert((ip("1.1.1.1"), 2031), Instant::now() - COOLDOWN * 2);
+        s.voter(&m, 2031, 'a', ip("2.2.2.2"), Source::Terminal).unwrap();
+        assert!(!s.recents.lock().unwrap().contains_key(&(ip("1.1.1.1"), 2031)));
     }
 
     #[test]
     fn choix_invalide() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("invalide"));
-        assert_eq!(s.voter(&m, 2030, 'd', ip("1.1.1.1"), Source::Terminal), Err(ErreurVote::ChoixInvalide));
-        assert_eq!(s.voter(&m, 2031, 'a', ip("1.1.1.1"), Source::Terminal), Err(ErreurVote::EtapeInconnue));
+        assert_eq!(s.voter(&m, 2031, 'd', ip("1.1.1.1"), Source::Terminal), Err(ErreurVote::ChoixInvalide));
+        assert_eq!(s.voter(&m, 2030, 'a', ip("1.1.1.1"), Source::Terminal), Err(ErreurVote::EtapeInconnue));
     }
 
     #[test]
@@ -351,14 +351,14 @@ mod tests {
         let s = VoteStore::ouvrir(chemin_tmp("memoire"));
         let f = s.vue_futur(&m);
         let toutes: Vec<f64> = f.etapes.iter().flat_map(|e| e.options.iter().map(|o| o.clarte)).collect();
-        assert_eq!(toutes.len(), 15);
-        assert!((f.memoire_collective - toutes.iter().sum::<f64>() / 15.0).abs() < 1e-9);
+        assert_eq!(toutes.len(), 12);
+        assert!((f.memoire_collective - toutes.iter().sum::<f64>() / 12.0).abs() < 1e-9);
     }
 
     #[test]
     fn un_vote_s_efface_de_moitie_en_6_h() {
         let s = VoteStore::ouvrir(chemin_tmp("demi-vie"));
-        let id = "fusion-2038";
+        let id = "graphene-eau-2036";
         s.memoires.lock().unwrap().insert(id.to_string(), Memoire { poids: 2.0, maj: maintenant() - DEMI_VIE });
         assert!((s.poids(id, maintenant()) - (graine(id) as f64 + 1.0)).abs() < 1e-3);
     }
@@ -367,9 +367,9 @@ mod tests {
     fn ancien_format_repart_des_graines() {
         let p = chemin_tmp("ancien");
         std::fs::create_dir_all(p.parent().unwrap()).unwrap();
-        std::fs::write(&p, r#"{"fusion-2038": 40}"#).unwrap();
+        std::fs::write(&p, r#"{"graphene-eau-2036": 40}"#).unwrap();
         let s = VoteStore::ouvrir(p);
-        assert_eq!(s.votes("fusion-2038"), graine("fusion-2038"));
+        assert_eq!(s.votes("graphene-eau-2036"), graine("graphene-eau-2036"));
     }
 
     #[test]
@@ -377,13 +377,13 @@ mod tests {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("journal"));
         for i in 0..10 {
-            s.voter(&m, 2030, 'a', ip(&format!("10.0.0.{i}")), Source::Terminal).unwrap();
+            s.voter(&m, 2031, 'a', ip(&format!("10.0.0.{i}")), Source::Terminal).unwrap();
         }
-        s.voter(&m, 2042, 'b', ip("10.0.1.1"), Source::Site).unwrap();
+        s.voter(&m, 2046, 'b', ip("10.0.1.1"), Source::Site).unwrap();
         let j = s.vue_futur(&m).derniers_votes;
         assert_eq!(j.len(), 8);
-        assert_eq!((j[0].annee, j[0].lettre, j[0].source), (2042, 'b', Source::Site));
-        assert_eq!(j[0].titre, "Des traces de vie sur Europe");
+        assert_eq!((j[0].annee, j[0].lettre, j[0].source), (2046, 'b', Source::Site));
+        assert_eq!(j[0].titre, "La thérapie génique qui guérit tout");
         assert_eq!(j[1].source, Source::Terminal);
     }
 
@@ -391,22 +391,22 @@ mod tests {
     fn apres_vote_le_chemin_choisi_est_revele() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("revele"));
-        s.definir("batteries-sel-2030", 50);
-        s.definir("depistage-goutte-2030", 10);
-        s.definir("atlantique-electrique-2030", 5);
-        let v = s.vue_apres_vote(&m, 2030, 'c').unwrap();
+        s.definir("apprendre-en-ligne-2031", 50);
+        s.definir("secret-memoire-2031", 10);
+        s.definir("ecole-du-monde-2031", 5);
+        let v = s.vue_apres_vote(&m, 2031, 'c').unwrap();
         assert!(v.options[0].chemin.is_some() && v.options[2].chemin.is_some());
         assert!(v.options[1].chemin.is_none());
-        assert!(s.vue_etape(&m, 2030).unwrap().options[2].chemin.is_none(), "la vue collective ne change pas");
+        assert!(s.vue_etape(&m, 2031).unwrap().options[2].chemin.is_none(), "la vue collective ne change pas");
     }
 
     #[test]
     fn un_vote_qui_rejoint_le_meneur_le_rend_net() {
         let m = musee();
         let s = VoteStore::ouvrir(chemin_tmp("egalite"));
-        s.definir("ville-circulaire-2046", 4);
-        s.definir("langue-baleines-2046", 4);
-        s.definir("classe-orbite-2046", 3);
+        s.definir("organes-imprimes-2046", 4);
+        s.definir("traitement-genetique-2046", 4);
+        s.definir("hopitaux-flottants-2046", 3);
         s.voter(&m, 2046, 'c', ip("5.5.5.5"), Source::Terminal).unwrap();
         let c = &s.vue_etape(&m, 2046).unwrap().options[2];
         assert_eq!(c.clarte, 1.0, "à égalité avec le meneur, le souvenir est net");

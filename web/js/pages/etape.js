@@ -56,7 +56,7 @@ export default async function ({ el, params, navigate, scene, refreshMemory, isS
     render(el, html`<section class="page">
       ${stepsNav()}
       <header class="chamber-head">
-        <p class="kicker">${L("Visite guidée", "Guided tour")} · ${idx + 1} / 5</p>
+        <p class="kicker">${L("Visite guidée", "Guided tour")} · ${idx + 1} / ${YEARS.length}</p>
         <h1 class="big-year ${enter ? "enter" : ""}" data-text="${annee}"><span class="sr-only">${L("Année", "Year")} ${annee}</span>${odometer(annee, enter ? fromYear : annee)}</h1>
         <p class="lede">${mine
           ? L("Le plus choisi reste lisible. Les autres s’effacent.", "The most chosen stays readable. The others fade.")

@@ -1,77 +1,62 @@
 {
-  "batteries-sel-2030": [
-    "Learn the basics of electricity and solar power",
-    "Support energy projects in villages",
-    "Recycle old batteries in the right place"
+  "apprendre-en-ligne-2031": [
+    "Learn how to learn on your own, with method",
+    "Share what you know online",
+    "Help someone close to you use digital tools"
   ],
-  "depistage-goutte-2030": [
-    "Take an interest in biology and health data",
-    "Take part in screening days",
-    "Give blood to save lives"
+  "secret-memoire-2031": [
+    "Get curious about brain science",
+    "Sleep enough before an exam",
+    "Find out what helps you remember"
   ],
-  "atlantique-electrique-2030": [
-    "Discover aviation in a club or a fablab",
-    "Take the train when you can",
-    "Follow progress in batteries and hydrogen"
+  "ecole-du-monde-2031": [
+    "Learn a new language",
+    "Write to a pupil in another country",
+    "Make lessons accessible to everyone"
   ],
-  "enzymes-plastique-2034": [
-    "Sort your plastic waste properly",
-    "Join a beach clean-up",
-    "Get started in green chemistry and biotech"
-  ],
-  "alzheimer-2034": [
-    "Visit your grandparents and listen to them",
-    "Take an interest in neuroscience",
-    "Join citizen science projects"
-  ],
-  "village-lunaire-2034": [
-    "Watch the Moon with simple binoculars",
-    "Learn 3D printing in a fablab",
-    "Aim for science: space agencies hire everywhere"
-  ],
-  "fusion-2038": [
-    "Understand fusion: it is what makes the Sun shine",
-    "Save energy starting today",
-    "Follow big projects like ITER, in France"
-  ],
-  "matiere-noire-2038": [
-    "Look at the night sky, far from city lights",
-    "Learn maths: it is the language of the universe",
-    "Visit a lab during a science festival"
-  ],
-  "muraille-verte-2038": [
-    "Plant a tree and take care of it",
-    "Support reforestation groups",
-    "Learn how soil holds water"
-  ],
-  "eau-de-l-air-2042": [
+  "graphene-eau-2036": [
     "Never waste tap water",
-    "Learn how condensation works",
-    "Support projects that bring clean water"
+    "Get curious about materials chemistry",
+    "Support access to water around the world"
   ],
-  "vie-europe-2042": [
-    "Read astronomy and science fiction",
-    "Learn to code: space probes depend on it",
-    "Stay curious: science loves questions"
+  "eau-sous-la-mer-2036": [
+    "Get curious about geology and the oceans",
+    "Protect the groundwater near you",
+    "Take part in a citizen science survey"
   ],
-  "pas-sur-mars-2042": [
-    "Play sport: your body is your first spacecraft",
-    "Learn a language other than your own",
-    "Work as a team: nobody goes to Mars alone"
+  "caravane-eau-2036": [
+    "Join a humanitarian organisation",
+    "Learn a language spoken in Africa",
+    "Organise a fundraiser for drinking water"
   ],
-  "ville-circulaire-2046": [
-    "Repair something instead of throwing it away",
-    "Join a repair café near you",
-    "Buy less, but better"
+  "ferme-verticale-2041": [
+    "Grow a vegetable patch, even on a balcony",
+    "Learn the basics of agronomy",
+    "Eat local and seasonal food"
   ],
-  "langue-baleines-2046": [
-    "Protect the oceans and the life in them",
-    "Take an interest in languages and linguistics",
-    "Listen to nature: record the sounds around you"
+  "ble-sans-engrais-2041": [
+    "Get curious about plant biology",
+    "Compost your kitchen waste",
+    "Visit a farm near you"
   ],
-  "classe-orbite-2046": [
-    "Enter the space agencies' contests",
-    "Make friends in other countries",
-    "Believe that space is not just for others"
+  "recolte-desert-2041": [
+    "Learn to grow food with little water",
+    "Join a tree-planting project",
+    "Dare to go far for a useful project"
+  ],
+  "organes-imprimes-2046": [
+    "Try 3D printing at a fab lab",
+    "Register as an organ donor",
+    "Study biology and engineering"
+  ],
+  "traitement-genetique-2046": [
+    "Love biology and ask questions",
+    "Donate blood and bone marrow",
+    "Volunteer for a research study"
+  ],
+  "hopitaux-flottants-2046": [
+    "Learn first aid",
+    "Join a health NGO",
+    "Discover the cultures of other countries"
   ]
 }

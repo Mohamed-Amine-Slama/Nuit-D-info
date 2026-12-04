@@ -97,7 +97,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
         target.cam.set(0, 0.5, 10); target.look.set(0, 0, 0); target.orbPos.set(0, 0, -14); target.orbScale = 1.6;
         target.fog.copy(WARM_FOG); target.dust.copy(GOLD); target.grid = 0; break;
       case "futur": {
-        const y = opts.annee ? (opts.annee - 2030) / 16 : 0;
+        const y = opts.annee ? (opts.annee - 2031) / 15 : 0;
         target.cam.set(0, 1.2, 11); target.look.set(0, 0, -4); target.orbPos.set(0, 3.2 + y, -10); target.orbScale = 0.9 + y * 0.4;
         target.fog.copy(NIGHT_FOG); target.dust.set(0xe8dcc0); target.grid = 0.4; break;
       }

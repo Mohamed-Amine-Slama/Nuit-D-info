@@ -1,186 +1,137 @@
 {
-  "memoire_collective": 0.8233333333333334,
+  "memoire_collective": 0.7319444444444444,
   "etapes": [
     {
-      "annee": 2030,
+      "annee": 2031,
       "options": [
         {
-          "id": "batteries-sel-2030",
-          "annee": 2030,
+          "id": "apprendre-en-ligne-2031",
+          "annee": 2031,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "Des batteries au sel pour tous",
-          "texte_efface": "Des batteries au sodium, fabriquées avec du sel ordinaire, stockent l'énergie solaire dans les villages du Sahel. Plus de lampe à pétrole : l'électricité tient toute la nuit.",
+          "titre": "L'école et le travail en ligne pour tous",
+          "texte_efface": "Tout devient numérique : on apprend et on travaille depuis chez soi, n'importe où sur la planète. Plus besoin de traverser la ville chaque matin : une connexion suffit pour suivre les meilleurs cours du monde et rejoindre une équipe à l'autre bout de la Terre.",
           "votes": 5,
-          "part": 0.35714285714285715,
+          "part": 0.5,
           "clarte": 1,
           "chemin": [
-            "Apprendre les bases de l'électricité et du solaire",
-            "Soutenir les projets d'énergie dans les villages",
-            "Recycler ses vieilles batteries au bon endroit"
+            "Apprendre à apprendre seul, avec méthode",
+            "Partager ses connaissances en ligne",
+            "Aider un proche à se servir du numérique"
           ]
         },
         {
-          "id": "depistage-goutte-2030",
-          "annee": 2030,
+          "id": "secret-memoire-2031",
+          "annee": 2031,
           "lettre": "b",
           "aile": "decouverte",
-          "titre": "Le cancer détecté dans une goutte",
-          "texte_efface": "Une sim█le go▓▒te de sang suffi█ à dé▓▒ct░r une dizaine de ca█▓er░ avant les pr█miers ▓ym░tômes. Le tes█ coûte mo░ns che▓ qu'un█ consu▓ta░ion et se fai█ en ph▓rm░█ie.",
-          "votes": 4,
-          "part": 0.2857142857142857,
-          "clarte": 0.8,
+          "titre": "Le cerveau livre le secret de la mémoire",
+          "texte_efface": "Des ░eur▓▒cie█░i▓▒que█ déc▒uvr▓▓▓ com█░nt ▒e c█▓ve▒u g█▓ve ░▒ so▓▒eni█ pou▒ to▓▓ou▒s p▓▓█an█ le so▒mei▓. Le█ cou█s █░ li▓▒e s'░d▓▓ten█ en▒▓n a█ r▒▓hme █e c░▒qu▒ ▒▓ève : ap░▒en▒re ░▒vi▒▓t pl█s f░▒ile ▓our ▒ous, à ▒out ▓ge.",
+          "votes": 3,
+          "part": 0.3,
+          "clarte": 0.6,
           "chemin": null
         },
         {
-          "id": "atlantique-electrique-2030",
-          "annee": 2030,
+          "id": "ecole-du-monde-2031",
+          "annee": 2031,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "L'Atlantique en avion électrique",
-          "texte_efface": "Un avion électrique de dix-neuf places relie Dakar au Brésil sans émettre de CO2 en vol. Les pilotes atterrissent sous les applaudissements, la batterie encore à 12 %.",
-          "votes": 5,
-          "part": 0.35714285714285715,
-          "clarte": 1,
-          "chemin": [
-            "Découvrir l'aéronautique dans un club ou un fablab",
-            "Préférer le train quand c'est possible",
-            "Suivre les progrès des batteries et de l'hydrogène"
-          ]
-        }
-      ]
-    },
-    {
-      "annee": 2034,
-      "options": [
-        {
-          "id": "enzymes-plastique-2034",
-          "annee": 2034,
-          "lettre": "a",
-          "aile": "innovation",
-          "titre": "Le plastique recyclé à l'infini",
-          "texte_efface": "Des usines utilisent des enzymes, découvertes dans un compost, pour dissoudre les bouteilles en plastique et en refaire des neuves, sans fin. Les océans commencent à respirer.",
-          "votes": 5,
-          "part": 0.45454545454545453,
-          "clarte": 1,
-          "chemin": [
-            "Trier ses déchets plastiques correctement",
-            "Participer à un ramassage de déchets sur une plage",
-            "S'initier à la chimie verte et aux biotechnologies"
-          ]
-        },
-        {
-          "id": "alzheimer-2034",
-          "annee": 2034,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "La maladie d'Alzheimer freinée",
-          "texte_efface": "Un █rai▒ement, découv░rt ▒râ▓e à l'ét░de ▓e famil▒es en Col█mbi▒, arrête la mal▒die d'A▒zheim░█ à ses d▒buts. █es mil░█on▓ de fa▒ill▓s retr█uve░t l'espoir de vieil█ir ░ns▒mb░e.",
-          "votes": 4,
-          "part": 0.36363636363636365,
-          "clarte": 0.8,
-          "chemin": null
-        },
-        {
-          "id": "village-lunaire-2034",
-          "annee": 2034,
-          "lettre": "c",
-          "aile": "aventure",
-          "titre": "Le premier village lunaire",
-          "texte_efface": "S▓█ a░░r▒▒au▓█s ▒▒ s▓▓ ██y░ s'▒▓█t░░le▒▓ ▓██i░ mo▓█ p░ès ▒u ▓▓l█ Su▒ d▓ l█ █u░░, ███s ░e▒ ab▓█s ▒▒pr▓█é█ en ▒D ▓░ec la ▓o███i░░e l░░ai▒▒ ▓▓l█-mêm▓.",
+          "titre": "Une classe à l'échelle de la planète",
+          "texte_efface": "░e▒ ▒l▓▓es ░e ▒ent ░a░▒ ▒▓iv██t le ░ê▒▒ ▓▓ur█ en ▓ir██t, t▒▒▓u▓█ à l'░▒s▒▓nt █a░▒ le██ ░░n▒▒▒. ▓▒ en██n░ d'▒▒ ▓▓░l▒▒▒ ▓▓ol█ d░▒ An░░s ▒▓p▓en█ ave▓ c█░x ▒▒ ▓▓k██, █e ░ak▒▒ ▓▓ ██ ▒y▓▓, █t ░░ ▒▒▓▓ de█ am░▒ ▒▓r █░▒s ▓e▓ co░░i▒▒n░▒.",
           "votes": 2,
-          "part": 0.18181818181818182,
+          "part": 0.2,
           "clarte": 0.4,
           "chemin": null
         }
       ]
     },
     {
-      "annee": 2038,
+      "annee": 2036,
       "options": [
         {
-          "id": "fusion-2038",
-          "annee": 2038,
+          "id": "graphene-eau-2036",
+          "annee": 2036,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "La première centrale à fusion",
-          "texte_efface": "▓a █░emiè▒e c▓█tr█░░ à ▒▓si█░ rac▒ord▓█ a█ ░ése▒▓ a█░ume ▒es ▓█em░▒res ▓█po█░es. ▒ne ▓█ti░▒ éto▓█e █░ b░u▒eil▓█, ░▒urri▓ d'█░dr░gè░░ ti▒▓ de █'ea░ de █er, ░rod▒▓t u██ én░rgi▓ san░ CO2.",
+          "titre": "Le graphène rend l'eau de mer potable",
+          "texte_efface": "Après des sécheresses qui ont coûté des millions de vies, des membranes de graphène, épaisses d'un seul atome, retirent le sel et la pollution de l'eau de mer pour presque rien. L'eau potable revient dans les régions les plus sèches du monde.",
           "votes": 3,
-          "part": 0.25,
-          "clarte": 0.6,
-          "chemin": null
-        },
-        {
-          "id": "matiere-noire-2038",
-          "annee": 2038,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "La matière noire enfin détectée",
-          "texte_efface": "Au fo▓d █'un░ mi█e, ░n déte▒teu█ ca▒te enf█n ▓ne p█rt▓cu█e d░ ma█ièr░ noire, cette ▒as▓e i█vi▓ible qui t█ent les gal░xies e▒se▓ble. Le▓ ma█uels de physi▓ue ░ont réé░rits.",
-          "votes": 4,
-          "part": 0.3333333333333333,
-          "clarte": 0.8,
-          "chemin": null
-        },
-        {
-          "id": "muraille-verte-2038",
-          "annee": 2038,
-          "lettre": "c",
-          "aile": "aventure",
-          "titre": "La Grande Muraille verte achevée",
-          "texte_efface": "D'un bout à l'autre du Sahel, la Grande Muraille verte est achevée : 8 000 km de forêts et de cultures plantées par des millions de personnes pour arrêter le désert.",
-          "votes": 5,
-          "part": 0.4166666666666667,
+          "part": 0.42857142857142855,
           "clarte": 1,
           "chemin": [
-            "Planter un arbre et en prendre soin",
-            "Soutenir les associations de reboisement",
-            "Apprendre comment les sols retiennent l'eau"
+            "Ne jamais gaspiller l'eau du robinet",
+            "S'intéresser à la chimie des matériaux",
+            "Soutenir l'accès à l'eau dans le monde"
           ]
+        },
+        {
+          "id": "eau-sous-la-mer-2036",
+          "annee": 2036,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "De l'eau douce cachée sous les océans",
+          "texte_efface": "De█ gé░▒ogues ca░░og▒aphien█ d'▒mm▓ns█s ░░se▒ves d'█au ▒ou▓e █ié░░es sous l█ f░▒d ▓e █a ░░r, au lar░e ▒▒s ▓ôt█s. ░om▒ées av░c ▒▒in et fil░ré▒s a█ g░ap▒▒ne, e█les ab▒euv█nt de▒ vi▓le█ en▒iè▓es █en░ant la gr█░de cr▓se █e ░'ea▒.",
+          "votes": 2,
+          "part": 0.2857142857142857,
+          "clarte": 0.6666666666666666,
+          "chemin": null
+        },
+        {
+          "id": "caravane-eau-2036",
+          "annee": 2036,
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "La grande caravane de l'eau",
+          "texte_efface": "D█s vo▓o▒ta▓░░s du mond░ █ntie▓ ac░emin█n█ des f▒lt▓░░ au ░raph█▒e ▓░░qu'a░x v██l█ges le▒ p▓░░ is▓lés du Sa▓█░, en cam██n, à dos de c▒ameau █t ░n ░ron▓. En t▒ois ans, c▒aq▓e villag█ a e█░in ▓on ▒a█ p░o█re.",
+          "votes": 2,
+          "part": 0.2857142857142857,
+          "clarte": 0.6666666666666666,
+          "chemin": null
         }
       ]
     },
     {
-      "annee": 2042,
+      "annee": 2041,
       "options": [
         {
-          "id": "eau-de-l-air-2042",
-          "annee": 2042,
+          "id": "ferme-verticale-2041",
+          "annee": 2041,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "L'eau potable tirée de l'air",
-          "texte_efface": "Des pan░e▓█x ░▒l██re▓ capab▒es ░'▓█▓r░▒r█ l'▓au de ▒'ai█ d▓ d░▒e██ f▓urniss▒nt █e ▓'e░▒ ██ta▓▒e à d▒s v█ll▓▓ ░▒t██re▓. P░us auc█░ en▓an█ ne mar░h▓ de▒ h░ure▓ p█▒r ▒emp░i▓ un ▓i░on.",
-          "votes": 3,
-          "part": 0.2727272727272727,
-          "clarte": 0.6,
-          "chemin": null
-        },
-        {
-          "id": "vie-europe-2042",
-          "annee": 2042,
-          "lettre": "b",
-          "aile": "decouverte",
-          "titre": "Des traces de vie sur Europe",
-          "texte_efface": "Une sonde détecte, dans les geysers d'Europe, une lune de Jupiter, des molécules que seule la vie sait produire. Pour la première fois, nous ne sommes peut-être plus seuls.",
-          "votes": 5,
-          "part": 0.45454545454545453,
+          "titre": "Les fermes verticales intelligentes",
+          "texte_efface": "Dans des tours au cœur des villes, des capteurs et une IA règlent la lumière, l'eau et les nutriments plante par plante. La production double, sans pesticides, et ces fermes utilisent 95 % d'eau en moins que les champs.",
+          "votes": 4,
+          "part": 0.4444444444444444,
           "clarte": 1,
           "chemin": [
-            "Lire de l'astronomie et de la science-fiction",
-            "Apprendre à coder : les sondes en dépendent",
-            "Rester curieux : la science aime les questions"
+            "Cultiver un potager, même sur un balcon",
+            "Apprendre les bases de l'agronomie",
+            "Manger local et de saison"
           ]
         },
         {
-          "id": "pas-sur-mars-2042",
-          "annee": 2042,
+          "id": "ble-sans-engrais-2041",
+          "annee": 2041,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Le blé qui fabrique son engrais",
+          "texte_efface": "D██ bi▓▓▒▓i▓t░s ▒▓p▓e░nent ▒█ b░▒ e▓ ░u ░aï▒ █ ░apt▒█ l'a██te ▓▓ l'▒██, c█░me ▓█ ██nt ▓▓▓▓ le░ po█░. P▓█▓ bes▒▒n ▓'en▒ra░s ▒██m░▓▓es : l░s ▒██o░░es ██e░n█░t, ▓█ le▓ ░o░s ░omm█ le░ ri▓█▓▓es ▒▒spi░e▓t █ ▓ouv▒▒u.",
+          "votes": 2,
+          "part": 0.2222222222222222,
+          "clarte": 0.5,
+          "chemin": null
+        },
+        {
+          "id": "recolte-desert-2041",
+          "annee": 2041,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "Les premiers pas sur Mars",
-          "texte_efface": "Qu▒░re ▓s▒▓ona█te▒ de █u█tre ░ont▒▓en▓█ ▓ose░t l▓ pi░█ sur ░▒rs ▓prè░ sept ░▒is de ░▒ya▒e. Le▓█ pre░▒er m▒▓sa▓█ : « P▓█n▓z s░i░ █e l░ Terr▒, c'▓st ▒a p▓▓▒ be█░e d▒ tou▓▓▒. »",
+          "titre": "La première récolte en plein désert",
+          "texte_efface": "Une éq▒i░e d'agr░nomes fa█░ ▓ous░er tom█t█░ ▓t sa█░d▓s au m▓li▒u du déser▓ d▒ Nam▓█, ▒ans d▓s ▒er▓█s vertic▓le▒ ali▓en▒é░s par le █ol▒il et l'░au d▒ m░░ dessalée. ▓e ▒é░ert dev░ent un p▓█ag▒r.",
           "votes": 3,
-          "part": 0.2727272727272727,
-          "clarte": 0.6,
+          "part": 0.3333333333333333,
+          "clarte": 0.75,
           "chemin": null
         }
       ]
@@ -189,47 +140,43 @@
       "annee": 2046,
       "options": [
         {
-          "id": "ville-circulaire-2046",
+          "id": "organes-imprimes-2046",
           "annee": 2046,
           "lettre": "a",
           "aile": "innovation",
-          "titre": "La ville qui ne jette plus rien",
-          "texte_efface": "Lagos devient la première mégapole où chaque objet est réparé, réutilisé ou recyclé. Les décharges deviennent des parcs, et les réparateurs sont les nouveaux héros.",
+          "titre": "Des organes imprimés en 3D",
+          "texte_efface": "De█ i▒░rimantes 3D fabri▓uen█ un rei░ ou u█ f▒░e à par░ir des propres c▓▓lul░s du pa░ient. Plu░ d'█tte░te d'un ▓onneur, plus de rej░t : ▓a g█eff▓ de█ient ▓n ▒oin ▓rd▒naire.",
           "votes": 4,
           "part": 0.36363636363636365,
-          "clarte": 1,
-          "chemin": [
-            "Réparer un objet au lieu de le jeter",
-            "Rejoindre un repair café près de chez soi",
-            "Acheter moins, mais mieux"
-          ]
+          "clarte": 0.8,
+          "chemin": null
         },
         {
-          "id": "langue-baleines-2046",
+          "id": "traitement-genetique-2046",
           "annee": 2046,
           "lettre": "b",
           "aile": "decouverte",
-          "titre": "Les premiers mots des baleines",
-          "texte_efface": "Grâce à des années d'enregistrements sous-marins, des chercheurs comprennent les premiers mots des cachalots. Le premier dialogue entre deux espèces commence.",
-          "votes": 4,
-          "part": 0.36363636363636365,
+          "titre": "La thérapie génique qui guérit tout",
+          "texte_efface": "Les médecins savent désormais réparer l'ADN de nos cellules, directement dans le corps. Un seul traitement corrige l'erreur à l'origine du mal : cancers, maladies rares, maladies du cœur et du cerveau reculent les unes après les autres.",
+          "votes": 5,
+          "part": 0.45454545454545453,
           "clarte": 1,
           "chemin": [
-            "Protéger les océans et ceux qui y vivent",
-            "S'intéresser aux langues et à la linguistique",
-            "Écouter la nature : enregistrer les sons autour de soi"
+            "Aimer la biologie et poser des questions",
+            "Donner son sang et sa moelle osseuse",
+            "Participer à une recherche comme volontaire"
           ]
         },
         {
-          "id": "classe-orbite-2046",
+          "id": "hopitaux-flottants-2046",
           "annee": 2046,
           "lettre": "c",
           "aile": "aventure",
-          "titre": "Une classe en orbite",
-          "texte_efface": "▓rente ▒l▒ve░ tir▒s ░u sor░ su█ tous les c▒nt▓█ent░ pa█s▓nt une se▒ai▓█ █n orbi▓█. Leur phot░ de la Ter▓e, s░ns fron░ières vi▓█bles, f█i▓ le tou▓ du mond░.",
-          "votes": 3,
-          "part": 0.2727272727272727,
-          "clarte": 0.75,
+          "titre": "Des hôpitaux flottants sur les fleuves",
+          "texte_efface": "░e░ ▓█t█▒▒x-h░░ita██ r▓▓░n░▒▓█ █'A█░zo▓▓ e░ ▓█ █▒▒go ░░ur ██po▓▓e█ le ▓▓█i░░▓▓n█ ▒én█░░qu▓ aux ▓▒▒la░░░ le█ pl▓▓ i░▒▓█s. ▒er░░░n▒ n'█░░ o▓█lié : l░ ▓ro█▒▒s █░░i█e ░▓sq█'▒u █░░t ▓█ mo▒▓█.",
+          "votes": 2,
+          "part": 0.18181818181818182,
+          "clarte": 0.4,
           "chemin": null
         }
       ]

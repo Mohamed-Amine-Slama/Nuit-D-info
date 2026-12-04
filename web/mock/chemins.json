@@ -1,77 +1,62 @@
 {
-  "batteries-sel-2030": [
-    "Apprendre les bases de l'électricité et du solaire",
-    "Soutenir les projets d'énergie dans les villages",
-    "Recycler ses vieilles batteries au bon endroit"
+  "apprendre-en-ligne-2031": [
+    "Apprendre à apprendre seul, avec méthode",
+    "Partager ses connaissances en ligne",
+    "Aider un proche à se servir du numérique"
   ],
-  "depistage-goutte-2030": [
-    "S'intéresser à la biologie et aux données de santé",
-    "Participer aux journées de dépistage",
-    "Donner son sang pour sauver des vies"
+  "secret-memoire-2031": [
+    "S'intéresser aux sciences du cerveau",
+    "Dormir assez avant un examen",
+    "Chercher ce qui vous aide à retenir"
   ],
-  "atlantique-electrique-2030": [
-    "Découvrir l'aéronautique dans un club ou un fablab",
-    "Préférer le train quand c'est possible",
-    "Suivre les progrès des batteries et de l'hydrogène"
+  "ecole-du-monde-2031": [
+    "Apprendre une nouvelle langue",
+    "Correspondre avec un élève d'un autre pays",
+    "Rendre les cours accessibles à tous"
   ],
-  "enzymes-plastique-2034": [
-    "Trier ses déchets plastiques correctement",
-    "Participer à un ramassage de déchets sur une plage",
-    "S'initier à la chimie verte et aux biotechnologies"
-  ],
-  "alzheimer-2034": [
-    "Rendre visite à ses grands-parents et les écouter",
-    "S'intéresser aux neurosciences",
-    "Participer à des projets de science citoyenne"
-  ],
-  "village-lunaire-2034": [
-    "Observer la Lune avec de simples jumelles",
-    "Apprendre l'impression 3D dans un fablab",
-    "Viser les sciences : les agences recrutent partout"
-  ],
-  "fusion-2038": [
-    "Comprendre la fusion : c'est elle qui fait briller le Soleil",
-    "Économiser l'énergie dès aujourd'hui",
-    "Suivre les grands projets comme ITER, en France"
-  ],
-  "matiere-noire-2038": [
-    "Regarder le ciel la nuit, loin des lumières",
-    "Apprendre les maths : c'est la langue de l'univers",
-    "Visiter un laboratoire lors de la Fête de la science"
-  ],
-  "muraille-verte-2038": [
-    "Planter un arbre et en prendre soin",
-    "Soutenir les associations de reboisement",
-    "Apprendre comment les sols retiennent l'eau"
-  ],
-  "eau-de-l-air-2042": [
+  "graphene-eau-2036": [
     "Ne jamais gaspiller l'eau du robinet",
-    "Apprendre comment fonctionne la condensation",
-    "Soutenir les projets d'accès à l'eau potable"
+    "S'intéresser à la chimie des matériaux",
+    "Soutenir l'accès à l'eau dans le monde"
   ],
-  "vie-europe-2042": [
-    "Lire de l'astronomie et de la science-fiction",
-    "Apprendre à coder : les sondes en dépendent",
-    "Rester curieux : la science aime les questions"
+  "eau-sous-la-mer-2036": [
+    "S'intéresser à la géologie et aux océans",
+    "Protéger les nappes d'eau près de chez soi",
+    "Participer à un relevé scientifique citoyen"
   ],
-  "pas-sur-mars-2042": [
-    "Faire du sport : le corps est le premier vaisseau",
-    "Apprendre une autre langue que la sienne",
-    "Travailler en équipe : personne ne va sur Mars seul"
+  "caravane-eau-2036": [
+    "S'engager dans une association humanitaire",
+    "Apprendre une langue parlée en Afrique",
+    "Organiser une collecte pour l'eau potable"
   ],
-  "ville-circulaire-2046": [
-    "Réparer un objet au lieu de le jeter",
-    "Rejoindre un repair café près de chez soi",
-    "Acheter moins, mais mieux"
+  "ferme-verticale-2041": [
+    "Cultiver un potager, même sur un balcon",
+    "Apprendre les bases de l'agronomie",
+    "Manger local et de saison"
   ],
-  "langue-baleines-2046": [
-    "Protéger les océans et ceux qui y vivent",
-    "S'intéresser aux langues et à la linguistique",
-    "Écouter la nature : enregistrer les sons autour de soi"
+  "ble-sans-engrais-2041": [
+    "S'intéresser à la biologie des plantes",
+    "Composter ses déchets de cuisine",
+    "Visiter une ferme près de chez soi"
   ],
-  "classe-orbite-2046": [
-    "Participer aux concours des agences spatiales",
-    "Se faire des amis dans d'autres pays",
-    "Croire que l'espace n'est pas réservé aux autres"
+  "recolte-desert-2041": [
+    "Apprendre à cultiver avec peu d'eau",
+    "Participer à un chantier de reboisement",
+    "Oser partir loin pour un projet utile"
+  ],
+  "organes-imprimes-2046": [
+    "Découvrir l'impression 3D dans un fab lab",
+    "S'inscrire comme donneur d'organes",
+    "Étudier la biologie et l'ingénierie"
+  ],
+  "traitement-genetique-2046": [
+    "Aimer la biologie et poser des questions",
+    "Donner son sang et sa moelle osseuse",
+    "Participer à une recherche comme volontaire"
+  ],
+  "hopitaux-flottants-2046": [
+    "Apprendre les gestes de premiers secours",
+    "S'engager dans une ONG de santé",
+    "Découvrir les cultures d'autres pays"
   ]
 }

@@ -16,15 +16,15 @@ About the name: Mnemosyne is the Greek goddess of memory and mother of the Muses
 
 ## The visitor's journey (page paths)
 
-The journey follows the subject's story: an obscure AI projects you twenty years ahead, you see the future's achievements, then you are thrown back to 2026 with memories that are already fading. The museum uses the subject's words: the past is the « Exposition permanente », the futures the « Exposition éphémère · s'efface », the five votes the « Visite guidée », the three wings the « Salles thématiques ».
+The journey follows the subject's story: an obscure AI projects you twenty years ahead, you see the future's achievements, then you are thrown back to 2026 with memories that are already fading. The museum uses the subject's words: the past is the « Exposition permanente », the futures the « Exposition éphémère · s'efface », the four votes the « Visite guidée », the three wings the « Salles thématiques ».
 
 1. **Entrance `/`**: « Notre IA quantique la plus avancée. Imprévisible. », with the warning « ⚠ Ne lui parlez pas de voyage dans le temps. » and a chat. Whatever the visitor writes, the AI answers « Voulez-vous me poser une question sur le voyage dans le temps ? ». As soon as the visitor asks about time travel (or answers yes), the time-travel transition starts and the film follows. There is no real language model: the reply is fixed, and the typed text is never sent or stored.
-2. **The film `/passe`**: about 55 s, with pause and skip, built in the page from `/api/passe` and `/api/futur`. It plays the 17 real achievements from 2006 to 2026 (the permanent exhibition), then the leading future of each year from 2030 to 2046 (the futures glimpsed). It ends like the subject's video: the film glitches, everything turns black, and « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » then « À vous de décider lesquels survivront. » stay for a few seconds before the visit continues at `/futur/2030`. With reduced motion there is no film or glitch: a list, the two sentences and a button.
-3. **The guided tour `/futur`, then `/futur/2030` … `/futur/2046`**: five steps, 2030, 2034, 2038, 2042 and 2046.
+2. **The film `/passe`**: about 55 s, with pause and skip, built in the page from `/api/passe` and `/api/futur`. It plays the 17 real achievements from 2006 to 2026 (the permanent exhibition), then the leading future of each year from 2031 to 2046 (the futures glimpsed). It ends like the subject's video: the film glitches, everything turns black, and « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » then « À vous de décider lesquels survivront. » stay for a few seconds before the visit continues at `/futur/2031`. With reduced motion there is no film or glitch: a list, the two sentences and a button.
+3. **The guided tour `/futur`, then `/futur/2031` … `/futur/2046`**: four steps, one theme each: 2031 Éducation (school and work go fully online), 2036 Eau (after deadly droughts, graphene makes seawater drinkable), 2041 Alimentation (smart vertical farms double production and save water), 2046 Santé (a gene therapy repairs our cells and cures diseases). Each idea is option one of its year and starts in the lead; two other futures on the same theme complete the vote.
    - At each step the visitor picks 1 of 3 achievements, always one per wing: `a` = innovation, `b` = découverte, `c` = aventure.
    - **Every choice is a vote.** After voting, show the current vote shares and the visitor's « Votre chemin » (see the fading mechanic), then move on to the next step.
-   - **Show the recent votes** (`derniers_votes` in `/api/futur`) on `/futur` and on each step page, for example « il y a 8 s · depuis un terminal · 2042 → Des traces de vie sur Europe ». Refresh them every 5 s. A vote made with curl must appear on the site within seconds: the jury checks this.
-   - Allow one vote per step per browser: remember the votes in localStorage, as `{ "2030": "a", ... }`. If the visitor already voted on a step, show the results and let them continue.
+   - **Show the recent votes** (`derniers_votes` in `/api/futur`) on `/futur` and on each step page, for example « il y a 8 s · depuis un terminal · 2046 → La thérapie génique qui guérit tout ». Refresh them every 5 s. A vote made with curl must appear on the site within seconds: the jury checks this.
+   - Allow one vote per step per browser: remember the votes in localStorage, as `{ "2031": "a", ... }`. If the visitor already voted on a step, show the results and let them continue.
 4. **Your 2046 `/futur/bilan`**: the visitor's own path, read from localStorage, side by side with the collective future, which is the most-voted option at each step.
 5. **The museum `/musee`**: the whole corridor.
    - One row per year from 2006 at the top to 2046 at the bottom, with three lanes (one per wing).
@@ -71,14 +71,14 @@ Add ?lang=en to any of these for the English texts (titre, texte_efface, chemin)
 PastExhibit:  { "id": "smartphone-2007", "annee": 2007, "aile": "innovation",
                 "titre": "Le smartphone", "texte": "…", "image": null }
 
-Step:         { "annee": 2030, "options": [ FutureOption, FutureOption, FutureOption ] }
+Step:         { "annee": 2031, "options": [ FutureOption, FutureOption, FutureOption ] }
 
-FutureOption: { "id": "fusion-2030", "annee": 2030, "lettre": "a", "aile": "innovation",
-                "titre": "La première centrale à fusion",
+FutureOption: { "id": "graphene-eau-2036", "annee": 2036, "lettre": "a", "aile": "innovation",
+                "titre": "Le graphène rend l'eau de mer potable",
                 "texte_efface": "En 2░30, une ét▓ile mini█ture a allumé…",
                 "votes": 31, "part": 0.31, "clarte": 0.65, "chemin": null }
 
-RecentVote:   { "annee": 2042, "lettre": "b", "titre": "Des traces de vie sur Europe",
+RecentVote:   { "annee": 2046, "lettre": "b", "titre": "La thérapie génique qui guérit tout",
                 "source": "terminal", "il_y_a_s": 8 }
 ```
 
@@ -98,7 +98,7 @@ All the content lives in one file, `data/musee.json`, which the server reads:
 ```json
 {
   "passe": [ { "id", "annee", "aile", "titre", "texte", "image", "en": { "titre", "texte" } } ],
-  "futur": [ { "annee": 2030, "options": [ { "id", "lettre", "aile", "titre", "texte", "chemin": ["…","…","…"],
+  "futur": [ { "annee": 2031, "options": [ { "id", "lettre", "aile", "titre", "texte", "chemin": ["…","…","…"],
                                              "en": { "titre", "texte", "chemin": ["…","…","…"] } } ] } ]
 }
 ```

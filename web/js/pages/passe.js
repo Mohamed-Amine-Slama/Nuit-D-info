@@ -1,8 +1,8 @@
 // /passe · le film du voyage (≈ 55 s, pause, passer) : les réussites réelles 2006 → 2026 (/api/passe), puis les futurs
 // entrevus en 2046 (l'option en tête de chaque année, /api/futur). Fin, comme dans le sujet : la pellicule saute, le noir,
-// « Retour en 2026… », puis la visite guidée commence en 2030. Mouvement réduit : une liste, sans film ni glitch.
+// « Retour en 2026… », puis la visite guidée commence en 2031. Mouvement réduit : une liste, sans film ni glitch.
 import { api, passeCached } from "../api.js";
-import { html, render, wingTag, icon, reducedMotion, announce, odometer, setOdometer, leaderOf, imgOf, isFuture } from "../ui.js";
+import { html, render, wingTag, icon, reducedMotion, announce, odometer, setOdometer, leaderOf, imgOf, isFuture, YEARS } from "../ui.js";
 import { L } from "../i18n.js";
 
 const START = 2006, TODAY = 2026, END = 2046;
@@ -20,7 +20,7 @@ export default async function ({ el, scene, navigate, isStale }) {
   const at = (y) => (y - START) / (END - START);
   const expo = (y) => (y <= TODAY
     ? L("Exposition permanente · 2006 → 2026", "Permanent exhibition · 2006 → 2026")
-    : L("Exposition éphémère · 2030 → 2046", "Temporary exhibition · 2030 → 2046"));
+    : L("Exposition éphémère · 2031 → 2046", "Temporary exhibition · 2031 → 2046"));
   const retour = [
     L("Retour en 2026. Vos souvenirs du futur s’effacent déjà.", "Back in 2026. Your memories of the future are already fading."),
     L("À vous de décider lesquels survivront.", "You decide which ones survive.")
@@ -39,7 +39,7 @@ export default async function ({ el, scene, navigate, isStale }) {
       <ol class="passe-list">${reels.map(cardTpl)}</ol>
       <div class="c-portal" role="separator"><div class="bar"></div><p class="lbl">${L("2026 · AUJOURD’HUI", "2026 · TODAY")}</p></div>
       <div class="page-head">${retour.map((t) => html`<p class="lede">${t}</p>`)}</div>
-      <div class="btn-row"><a class="btn btn-primary" href="/futur/2030">${L("Commencer la visite guidée", "Start the guided tour")}</a><a class="btn btn-ghost" href="/musee">${L("Le musée", "The museum")}</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="/futur/${YEARS[0]}">${L("Commencer la visite guidée", "Start the guided tour")}</a><a class="btn btn-ghost" href="/musee">${L("Le musée", "The museum")}</a></div>
     </section>`);
     return { title: L("Le passé", "The past") };
   }
@@ -86,7 +86,7 @@ export default async function ({ el, scene, navigate, isStale }) {
     expoEl.textContent = expo(items[n].annee);
     announce(`${items[n].annee} : ${items[n].titre}`);
   }
-  // La pellicule saute, le noir tombe (en-tête compris), les deux phrases restent quelques secondes, puis 2030.
+  // La pellicule saute, le noir tombe (en-tête compris), les deux phrases restent quelques secondes, puis 2031.
   async function finish() {
     if (done) return;
     done = true;
@@ -101,7 +101,7 @@ export default async function ({ el, scene, navigate, isStale }) {
     section.classList.add("retour");
     announce(retour.join(" "));
     await wait(4500);
-    if (!isStale()) navigate("/futur/2030");
+    if (!isStale()) navigate(`/futur/${YEARS[0]}`);
   }
   function tick(now) {
     raf = requestAnimationFrame(tick);

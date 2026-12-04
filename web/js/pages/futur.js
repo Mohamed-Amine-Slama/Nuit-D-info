@@ -1,4 +1,4 @@
-// /futur · l'antichambre : les cinq jalons et la mémoire collective.
+// /futur · l'antichambre : les quatre jalons et la mémoire collective.
 import { api, votes } from "../api.js";
 import { html, render, leaderOf, pct, registre, suivreRegistre, YEARS } from "../ui.js";
 import { L } from "../i18n.js";
@@ -13,15 +13,15 @@ export default async function ({ el, scene, refreshMemory }) {
 
   render(el, html`<section class="page">
     <div class="page-head" style="--mem:${m}">
-      <p class="kicker">${L("Visite guidée · Exposition éphémère · 2030 → 2046", "Guided tour · Temporary exhibition · 2030 → 2046")}</p>
-      <h1 data-scramble>${L("Cinq souvenirs à sauver.", "Five memories to save.")}</h1>
+      <p class="kicker">${L("Visite guidée · Exposition éphémère · 2031 → 2046", "Guided tour · Temporary exhibition · 2031 → 2046")}</p>
+      <h1 data-scramble>${L("Quatre souvenirs à sauver.", "Four memories to save.")}</h1>
       <p class="lede">${L("Un vote par année. Le plus choisi reste lisible.", "One vote per year. The most chosen stays readable.")}</p>
     </div>
     <div class="memory-big" style="--mem:${m};margin-bottom:34px">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="track" cx="20" cy="20" r="16"></circle><circle class="value" cx="20" cy="20" r="16" pathLength="100"></circle></svg>
       <p><b data-count="${pct(m)}">${pct(m)} %</b><span class="muted">${L("de mémoire encore nette", "of memory still clear")}</span></p>
     </div>
-    <ol class="milestones" aria-label="${L("Les cinq étapes", "The five steps")}">
+    <ol class="milestones" aria-label="${L("Les quatre étapes", "The four steps")}">
       ${f.etapes.map((s) => {
         const done = mine[s.annee];
         const lead = leaderOf(s);
@@ -35,7 +35,7 @@ export default async function ({ el, scene, refreshMemory }) {
     ${registre()}
     <div class="btn-row">
       ${next
-        ? html`<a class="btn btn-primary" href="/futur/${next}">${next === 2030 ? L("Commencer en 2030", "Start in 2030") : `${L("Reprendre en", "Resume in")} ${next}`}</a>`
+        ? html`<a class="btn btn-primary" href="/futur/${next}">${next === YEARS[0] ? L(`Commencer en ${next}`, `Start in ${next}`) : `${L("Reprendre en", "Resume in")} ${next}`}</a>`
         : html`<a class="btn btn-primary" href="/futur/bilan">${L("Voir mon 2046", "See my 2046")}</a>`}
       <a class="btn btn-ghost" href="/musee">${L("Parcourir le musée", "Explore the museum")}</a>
     </div>
