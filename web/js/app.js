@@ -21,6 +21,7 @@ function webglOk() {
 export const lowPower = () =>
   matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || !!navigator.connection?.saveData;
 
+let sceneBoot = null;
 async function bootScene() {
   if (!webglOk()) { document.body.classList.add("no-webgl"); return; }
   try {
@@ -93,7 +94,7 @@ const ROUTES = [
   { re: /^\/futur\/?$/, load: () => import("./pages/futur.js"), nav: "futur", era: "futur" },
   { re: /^\/futur\/bilan\/?$/, load: () => import("./pages/bilan.js"), nav: "futur", era: "futur" },
   { re: /^\/futur\/(\d{4})\/?$/, load: () => import("./pages/etape.js"), nav: "futur", era: "futur" },
-  { re: /^\/musee\/?$/, load: () => import("./pages/musee.js"), nav: "musee", era: "musee" },
+  { re: /^\/musee\/?$/, load: () => import("./pages/musee.js"), nav: "musee", era: "musee", scene: true },
   { re: /^\/expo\/([^/]+)\/?$/, load: () => import("./pages/expo.js"), nav: "musee", era: "musee" }
 ];
 
@@ -134,6 +135,7 @@ async function go(path, scrollTop = true) {
   try {
     if (!route) throw Object.assign(new Error("404"), { status: 404 });
     const mod = await route.load();
+    if (route.scene && !reducedMotion()) await (sceneBoot ||= bootScene()); // three.js n'est chargé que pour le couloir 3D
     const view = document.createElement("div");
     const res = (await mod.default({ el: view, params, navigate, scene, refreshMemory, lowPower: lowPower(), hasWebGL: () => !!scene.api, isStale: () => token !== navToken })) || {};
     if (token !== navToken) { res.cleanup?.(); return; }
@@ -177,6 +179,5 @@ const startPath = location.pathname + location.search;
 initFx(main);
 go(startPath, false);
 refreshMemory();
-if ("requestIdleCallback" in window) requestIdleCallback(bootScene, { timeout: 800 }); else setTimeout(bootScene, 200);
 announce(L("Mnémosyne 2046, le musée des souvenirs du futur.", "Mnémosyne 2046, the museum of memories from the future."));
 export { isMock };

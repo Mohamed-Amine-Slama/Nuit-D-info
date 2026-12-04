@@ -111,7 +111,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
   const setFocus = (x) => { focusX = Math.max(-1, Math.min(1, Number(x) || 0)); };
   const pulse = () => { pulseT = 1; };
   function warp() {
-    if (reducedMotion) return Promise.resolve();
+    if (reducedMotion || !running) return Promise.resolve(); // canvas caché : rien à montrer, rien à attendre
     warpT = 0;
     return new Promise((r) => { warpResolve = r; });
   }
@@ -242,7 +242,7 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
   resize();
 
   const clock = new THREE.Clock();
-  let raf = 0, running = true, t = 0;
+  let raf = 0, running = false, shown = false, t = 0;
   const lerp = (a, b, k) => a + (b - a) * k;
   const tmpColor = new THREE.Color();
 
@@ -315,12 +315,15 @@ export function createScene(canvas, { lowPower = false, reducedMotion = false } 
 
     if (composer) composer.render(); else renderer.render(scene, camera);
   }
-  frame();
-
-  document.addEventListener("visibilitychange", () => {
-    running = !document.hidden;
-    if (running) { clock.getDelta(); frame(); } else cancelAnimationFrame(raf);
-  });
+  // Le canvas n'est affiché que sur la vue 3D du musée (CSS) : ailleurs, aucune image n'est calculée.
+  function sync() {
+    const go = shown && !document.hidden;
+    if (go === running) return;
+    running = go;
+    if (go) { clock.getDelta(); frame(); } else cancelAnimationFrame(raf);
+  }
+  new IntersectionObserver(([e]) => { shown = e.isIntersecting; sync(); }).observe(canvas);
+  document.addEventListener("visibilitychange", sync);
 
   setMode("entree");
   return { setMode, setMemory, setFocus, pulse, warp, buildCorridor, setProgress, disposeCorridor, yearAt };

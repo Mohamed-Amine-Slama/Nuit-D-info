@@ -59,8 +59,13 @@ Ligne 2026 du musée = pointillés de découpe tranchés par des ciseaux. Ancien
 - 27 photos libres (Wikimedia Commons : NASA, ESA, CERN, NOAA, CDC, Flickr CC…), recadrées en 3:2, WebP, ~2,6 Mo au total :
   `web/img/<id>.webp`. Crédits (auteur, licence, lien source) : `web/img/credits.json`, affichés sous chaque photo
   de la page d'exposition et dans « Crédits photo » en bas du musée. Les licences CC BY-SA s'appliquent aussi aux versions recadrées.
-- Passé : le champ `image` du contrat est rempli dans data/musee.json. Futurs : pas de champ ajouté à l'API,
-  le front utilise la convention `/img/<id>.webp` (fonction `photo()` dans ui.js).
+- Passé : le champ `image` du contrat est rempli dans data/musee.json. Futurs : pas de photo pour l'instant, et aucune
+  requête n'est faite pour eux.
+- Session 5 : les photos ne sont plus servies par notre serveur. Elles sont sur Cloudflare R2, bucket `mnemosyne-2046-img`
+  (compte Cloudflare de Mohamed Amine, région WEUR), accès public https://pub-0b8ba08cf2734622bf6403b322e68d97.r2.dev/,
+  recompressées en 1000 px / WebP qualité 70 (2,25 Mo → 1,33 Mo), cache navigateur 1 semaine. `imgOf()` dans ui.js
+  garde seulement le nom de fichier de `image` et le préfixe IMG_BASE. Seul `web/img/credits.json` reste ici.
+  Ajouter une photo : `npx wrangler r2 object put mnemosyne-2046-img/<id>.webp --file <fichier> --content-type image/webp --remote`.
 - Les photos des futurs pâlissent avec `--clarte` (gris, flou, papier qui mange l'image) : une photo nette = un futur choisi.
 - L'artefact 3D de la page d'exposition est remplacé par le tirage photo encadré.
 

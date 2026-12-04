@@ -13,7 +13,7 @@ export default async function ({ el, scene, navigate, isStale }) {
   scene.setMode("passe");
   const [passe, futur] = await Promise.all([passeCached(), api.futur()]);
   // Les futurs entrevus sont nets : l'option en tête a clarte 1, donc son texte_efface est le texte entier.
-  const entrevus = futur.etapes.map(leaderOf).map((o) => ({ ...o, texte: o.texte_efface, image: imgOf(o) }));
+  const entrevus = futur.etapes.map(leaderOf).map((o) => ({ ...o, texte: o.texte_efface }));
   const reels = [...passe].sort((a, b) => a.annee - b.annee);
   const items = [...reels, ...entrevus];
   const PER_CARD = Math.min(4200, FILM / items.length);
@@ -27,7 +27,7 @@ export default async function ({ el, scene, navigate, isStale }) {
   ];
 
   const cardTpl = (p) => html`<li class="expo-card panel ${isFuture(p) ? "entrevu" : "past"}" data-aile="${p.aile}"><span class="leak" aria-hidden="true"></span>
-    <div class="glyph">${icon(p.aile)}${p.image ? html`<img src="${p.image}" alt="" onerror="this.remove()">` : ""}</div>
+    <div class="glyph">${icon(p.aile)}${imgOf(p) ? html`<img src="${imgOf(p)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
     <span class="y">${p.annee}</span>${wingTag(p.aile)}
     <h2>${p.titre}</h2><p>${p.texte}</p>
     <a href="/expo/${p.id}">${L("Voir l’exposition", "View the exhibit")}<span class="sr-only"> : ${p.titre}</span></a>

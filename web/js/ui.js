@@ -38,10 +38,15 @@ const ICONS = {
 export const icon = (aile) => raw(ICONS[aile] || ICONS.innovation);
 export const wingTag = (aile) => html`<span class="wing" data-aile="${aile}">${icon(aile)}${WINGS[aile]?.label || aile}</span>`;
 
-/** Photo d'une exposition : image du contrat pour le passé, /img/<id>.webp pour les futurs. */
-export const imgOf = (item) => item.image || `/img/${item.id}.webp`;
-export const photo = (item, cls = "") => html`<figure class="photo ${cls} ${isFuture(item) ? "fading" : "print"}" ${isFuture(item) ? raw(`style="--clarte:${Number(item.clarte)}"`) : ""}>
-  <img src="${imgOf(item)}" alt="" loading="lazy" decoding="async" width="1200" height="800" onerror="this.parentNode.remove()"></figure>`;
+/** Les photos sont sur Cloudflare R2 (bucket mnemosyne-2046-img) ; le contrat donne /img/<fichier>, on n'en garde que le nom.
+ *  Les futurs n'ont pas de photo : aucune requête n'est faite pour eux. */
+export const IMG_BASE = "https://pub-0b8ba08cf2734622bf6403b322e68d97.r2.dev/";
+export const imgOf = (item) => (item.image ? IMG_BASE + item.image.split("/").pop() : null);
+export const photo = (item, cls = "") => {
+  const src = imgOf(item);
+  return src ? html`<figure class="photo ${cls} ${isFuture(item) ? "fading" : "print"}" ${isFuture(item) ? raw(`style="--clarte:${Number(item.clarte)}"`) : ""}>
+  <img src="${src}" alt="" loading="lazy" decoding="async" width="1200" height="800" onerror="this.parentNode.remove()"></figure>` : "";
+};
 let creditsP;
 export const credits = () => (creditsP ||= fetch("/img/credits.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
 
