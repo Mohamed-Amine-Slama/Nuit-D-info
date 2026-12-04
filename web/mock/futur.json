@@ -1,0 +1,230 @@
+{
+  "memoire_collective": 0.69,
+  "etapes": [
+    {
+      "annee": 2030,
+      "options": [
+        {
+          "id": "fusion-2030",
+          "annee": 2030,
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "La première centrale à fusion",
+          "texte_efface": "En 20░▒, ▓ne petite é░oil░ arti▓iciel█░ a allumé s░s p▒emièr█s ░mp░u▒es : une ce░t▓█le p█l░te à fu█ion a i█jecté de l’élect░i█▒▒é ▒an░ le r█se▒u, ░a▒s C░▓ ▓t sa▓▓ ▒░chet█ du░░bles.",
+          "votes": 31,
+          "part": 0.31,
+          "clarte": 0.65,
+          "chemin": null
+        },
+        {
+          "id": "oceans-2030",
+          "annee": 2030,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Le fond des océans cartographié",
+          "texte_efface": "En 2030, la dernière zone d’ombre des abysses a été sondée : l’humanité dispose enfin d’une carte complète du fond des océans, dressée par des navires, des drones et des pêcheurs du monde entier.",
+          "votes": 48,
+          "part": 0.48,
+          "clarte": 1,
+          "chemin": [
+            "Partager les relevés de sonar de chaque bateau",
+            "Équiper les pêcheurs de sondeurs bon marché",
+            "Former des jeunes cartographes sur chaque côte"
+          ]
+        },
+        {
+          "id": "sahara-2030",
+          "annee": 2030,
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "Le Sahara traversé en dirigeable solaire",
+          "texte_efface": "▓█ ▓03▓, un éq█▓page ▒ar▓i █░ ▓a░ar, ░g░█ez █t █u██s ▒ ▓r▒v█rs░ ▒█ █a░░▒▓ à ▒ord ▓’▒n ░i█i█eabl█ ░o▒ssé ▓ar le sol▒i█, ▒▓ ▓▒vra░t des ▒▓d▓c░▒e▒t░ au█ vil▓a▓e▒ isol▓s.",
+          "votes": 21,
+          "part": 0.21,
+          "clarte": 0.44,
+          "chemin": null
+        }
+      ]
+    },
+    {
+      "annee": 2034,
+      "options": [
+        {
+          "id": "grippe-2034",
+          "annee": 2034,
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "Un vaccin universel contre la grippe",
+          "texte_efface": "▒n 2034, un █eul █▒░c▒█ p▓otège con█re t░ut█s l█▓ gri█▒es, ▓░is█n apr▓s ▓█i█o▓. ▓rod▓it █ur █▒█tre ▒ont▒░ents, il ░░t ░en░█ ▓█ ███e p▓ix p▒▒t▒u▒ ▒ans le monde.",
+          "votes": 22,
+          "part": 0.275,
+          "clarte": 0.54,
+          "chemin": null
+        },
+        {
+          "id": "oxygene-2034",
+          "annee": 2034,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "De l’oxygène sur une autre planète",
+          "texte_efface": "░░ 2034, un ▓▒les█op█ ░ cap░░ ██ s▓g░a█ure de l’▒▒y▒ène e░ de l’ea▓ d░n▒ ▓e c░██ d’u▓e p▓a█▓░e loint░in█. La ▓▓e█t░o▒ « █▒mme▒-n░▒█ ▓eu█░ ? » ▒ u█ début de ░é░▓n▒▒.",
+          "votes": 17,
+          "part": 0.2125,
+          "clarte": 0.41,
+          "chemin": null
+        },
+        {
+          "id": "lune-2034",
+          "annee": 2034,
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "La première femme sur la Lune",
+          "texte_efface": "En 2034, une astronaute a marché sur la Lune, suivie en direct par des millions d’élèves. Elle y a déposé un message traduit dans plus de 200 langues.",
+          "votes": 41,
+          "part": 0.5125,
+          "clarte": 1,
+          "chemin": [
+            "Encourager les filles vers les sciences et le pilotage",
+            "Faire coopérer les agences spatiales du monde",
+            "Traduire la science dans toutes les langues"
+          ]
+        }
+      ]
+    },
+    {
+      "annee": 2038,
+      "options": [
+        {
+          "id": "eau-2038",
+          "annee": 2038,
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "L’eau douce tirée du soleil",
+          "texte_efface": "En 2038, des milliers de petites stations solaires changent l’eau de mer en eau potable, de la Mauritanie au Chili. Plus aucune école côtière ne manque d’eau propre.",
+          "votes": 40,
+          "part": 0.4444,
+          "clarte": 1,
+          "chemin": [
+            "Réparer les fuites : chaque litre compte déjà",
+            "Tester des distillateurs solaires en classe",
+            "Former des techniciens de l’eau dans chaque région"
+          ]
+        },
+        {
+          "id": "cerveau-2038",
+          "annee": 2038,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "Le cerveau humain cartographié",
+          "texte_efface": "▒n 20▒8, d▒▓ █h██cheur▓ ░e █u▓▓██te ▒▒ys ont █░░e▒é ▓a ▒▒█░▓ complèt▓ ▓e▒ ▓▒nne░▒█ns d’un c█░▒░░░ ▒░▓▓in. E█l█ a██░ d░░à à s▒ig█▒▓ █░▓ ░█▒adi▒▓ qu’o█ ░██ya█▓ █n▒▒░▓▓░▒░.",
+          "votes": 12,
+          "part": 0.1333,
+          "clarte": 0.3,
+          "chemin": null
+        },
+        {
+          "id": "muraille-2038",
+          "annee": 2038,
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "La Grande Muraille verte achevée",
+          "texte_efface": "En 2038, une ceinture d’arbres et de cultures t▓averse l’Afriq░e, d▓ Sénégal à Djibouti. Des millions de personn░s l’ont ░lantée à la main, et la terre re░e▒ient f░rtile.",
+          "votes": 38,
+          "part": 0.4222,
+          "clarte": 0.95,
+          "chemin": null
+        }
+      ]
+    },
+    {
+      "annee": 2042,
+      "options": [
+        {
+          "id": "batteries-2042",
+          "annee": 2042,
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "Des batteries recyclées à 100 %",
+          "texte_efface": "░█ █0▒2, ░█░░▒e ░█░t█▓░e us█▓ re▓e▓i█▒▒ une ba█▒█▒░█ n▒█v░. L▒█ ▓▒taux ░e s░nt ░▓░sque pl░s extra▓ts du sol : i▓░ cir█ul▒n▒, ░█ ░élép▓░▒▒ au v▒░█, ▓u ▒él▓ ▓ la ░a▓░on.",
+          "votes": 9,
+          "part": 0.15,
+          "clarte": 0.35,
+          "chemin": null
+        },
+        {
+          "id": "europe-2042",
+          "annee": 2042,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "De la vie sous la glace d’Europe",
+          "texte_efface": "En 2042, une sonde a trouvé des traces de vie microbienne dans l’océan caché sous la glace d’Europe, une lune de Jupiter. La vie n’est plus une exception terrestre.",
+          "votes": 26,
+          "part": 0.4333,
+          "clarte": 1,
+          "chemin": [
+            "Suivre et soutenir les missions vers Jupiter",
+            "Étudier la vie extrême des fonds marins terrestres",
+            "Garder une place pour l’émerveillement en classe"
+          ]
+        },
+        {
+          "id": "mars-2042",
+          "annee": 2042,
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "Premiers pas humains sur Mars",
+          "texte_efface": "En 2042, un équip█ge international a marché sur Mars après sep█ mois de voyage. Son premier message : une photo de la Te▒re, minuscule point bleu dans le ciel rouge.",
+          "votes": 25,
+          "part": 0.4167,
+          "clarte": 0.96,
+          "chemin": null
+        }
+      ]
+    },
+    {
+      "annee": 2046,
+      "options": [
+        {
+          "id": "energie-2046",
+          "annee": 2046,
+          "lettre": "a",
+          "aile": "innovation",
+          "titre": "Une énergie propre pour tous",
+          "texte_efface": "En 2046, le dernier village sans électricité a été raccordé au soleil et au vent. Chaque être humain peut lire le soir, garder ses vaccins au frais et apprendre en ligne.",
+          "votes": 33,
+          "part": 0.55,
+          "clarte": 1,
+          "chemin": [
+            "Installer des panneaux solaires sur les écoles",
+            "Former des électriciennes et électriciens solaires",
+            "Réduire le gaspillage d’énergie chez soi"
+          ]
+        },
+        {
+          "id": "matiere-2046",
+          "annee": 2046,
+          "lettre": "b",
+          "aile": "decouverte",
+          "titre": "La matière noire enfin identifiée",
+          "texte_efface": "▓n ▒█▒6, █es ▓█▒▒c▓e█▒s ▓n░█▒▓░ ░o▓s ▒█▒ ░█n▒ag▓▒s o█▓ ░ai░░ ▒░░ ▒a░▒█c▒░▓ de ██▓░▓▓▓ no░░e. U░ ▓▓▒r░ d░ ▒’█░iv░r░, ▓nv█s▓▓█▒ █▒pu▓s ▓█░▓░▓░s, ░▓▓▓ ▓░f▓n ░▓ ▓’om█▒e.",
+          "votes": 5,
+          "part": 0.0833,
+          "clarte": 0.15,
+          "chemin": null
+        },
+        {
+          "id": "recifs-2046",
+          "annee": 2046,
+          "lettre": "c",
+          "aile": "aventure",
+          "titre": "Le grand retour des coraux",
+          "texte_efface": "En 20▒6, p▒o▒geurs, pêc█eurs et s░█ent█fiques o▓t replan▒é ▒ssez ██ c▒raux pour que le▒ ré▒ifs reprennen░ le▒░s ░oul▒urs, d░s Mal░ive░ à la m▓▒ Rouge. ▓e▒ █▓▓ss█ns ▓o█t revenus.",
+          "votes": 22,
+          "part": 0.3667,
+          "clarte": 0.67,
+          "chemin": null
+        }
+      ]
+    }
+  ]
+}

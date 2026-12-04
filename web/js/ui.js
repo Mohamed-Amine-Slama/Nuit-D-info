@@ -1,0 +1,108 @@
+// Petits utilitaires d'affichage partagés par toutes les pages.
+import { L } from "./i18n.js";
+
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+
+/** Gabarit HTML : chaque valeur interpolée est échappée, sauf si elle vient de raw(). */
+export function html(strings, ...values) {
+  let out = "";
+  strings.forEach((s, i) => {
+    out += s;
+    if (i < values.length) {
+      const v = values[i];
+      if (Array.isArray(v)) out += v.map((x) => (x && x.__raw !== undefined ? x.__raw : esc(x))).join("");
+      else if (v && v.__raw !== undefined) out += v.__raw;
+      else if (v === false || v === null || v === undefined) out += "";
+      else out += esc(v);
+    }
+  });
+  return { __raw: out };
+}
+export const raw = (s) => ({ __raw: s });
+export const render = (el, tpl) => { el.innerHTML = tpl.__raw; return el; };
+
+export const WINGS = {
+  innovation: { get label() { return "Innovation"; }, color: "#3C6E9F", hex: 0x7aa6d6 },
+  decouverte: { get label() { return L("Découverte", "Discovery"); }, color: "#7A5BB0", hex: 0xa58bd0 },
+  aventure: { get label() { return L("Aventure", "Adventure"); }, color: "#B86E2A", hex: 0xd8964a }
+};
+export const LANES = ["innovation", "decouverte", "aventure"];
+export const YEARS = [2030, 2034, 2038, 2042, 2046];
+
+const ICONS = {
+  innovation: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
+  decouverte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)"/></svg>',
+  aventure: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 9 7l4 7 2.5-3.5L22 20z"/><path d="M9 7V3l3 1.5L9 6"/></svg>'
+};
+export const icon = (aile) => raw(ICONS[aile] || ICONS.innovation);
+export const wingTag = (aile) => html`<span class="wing" data-aile="${aile}">${icon(aile)}${WINGS[aile]?.label || aile}</span>`;
+
+/** Photo d'une exposition : image du contrat pour le passé, /img/<id>.webp pour les futurs. */
+export const imgOf = (item) => item.image || `/img/${item.id}.webp`;
+export const photo = (item, cls = "") => html`<figure class="photo ${cls} ${isFuture(item) ? "fading" : "print"}" ${isFuture(item) ? raw(`style="--clarte:${Number(item.clarte)}"`) : ""}>
+  <img src="${imgOf(item)}" alt="" loading="lazy" decoding="async" width="1200" height="800" onerror="this.parentNode.remove()"></figure>`;
+let creditsP;
+export const credits = () => (creditsP ||= fetch("/img/credits.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+
+export const pct = (x) => Math.round((Number(x) || 0) * 100);
+export const isFuture = (e) => e && typeof e.lettre === "string";
+/** Libellé lecteur d'écran du fondu, d'après clarte (jamais d'après le texte). */
+export const fadeLabel = (clarte) => (clarte >= 1 ? L("Souvenir net.", "Clear memory.") : L(`Souvenir effacé à ${100 - pct(clarte)} %.`, `Memory faded by ${100 - pct(clarte)} %.`));
+export const leaderOf = (step) => step.options.find((o) => Array.isArray(o.chemin)) || [...step.options].sort((a, b) => b.votes - a.votes)[0];
+
+export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let announceTimer;
+export function announce(msg) {
+  const el = document.getElementById("announcer");
+  if (!el) return;
+  el.textContent = "";
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => { el.textContent = msg; }, 60);
+}
+
+/** Chemin révélé (3 étapes) */
+export const cheminBlock = (chemin, titre = L("LE CHEMIN · DÈS 2026", "THE PATH · STARTING 2026")) =>
+  Array.isArray(chemin) && chemin.length
+    ? html`<section class="chemin" aria-label="${L("Le chemin : ce qu’on peut commencer dès 2026", "The path: what we can start doing in 2026")}"><h3>${titre}</h3><ol>${chemin.map((c) => html`<li>${c}</li>`)}</ol></section>`
+    : raw("");
+
+export const votesLabel = (n) => `${n} vote${n > 1 ? "s" : ""}`;
+
+// ---------------------------------------------------------------- Texte effacé animé
+// Les caractères sont EXACTEMENT ceux de texte_efface : on ne fait qu'envelopper les blocs ░▒▓█
+// (pixels morts qui grésillent) et, après un vote, marquer les lettres qui reviennent (prev = ancien texte)
+// ou qui s'effacent. Aucun caractère n'est ajouté, retiré ni changé.
+const BLOCKS = new Set(["░", "▒", "▓", "█"]);
+export function effaceHTML(text, prev) {
+  const now = Array.from(String(text ?? ""));
+  const old = prev ? Array.from(String(prev)) : null;
+  const same = old && old.length === now.length;
+  let out = "", k = 0;
+  now.forEach((c, i) => {
+    const was = same ? old[i] : undefined;
+    if (BLOCKS.has(c)) out += `<span class="g b${"░▒▓█".indexOf(c) + 1}${was !== undefined && !BLOCKS.has(was) ? " dk" : ""}" style="--k:${k++ % 40}">${c}</span>`;
+    else if (was !== undefined && BLOCKS.has(was)) out += `<span class="rs" style="--k:${k++ % 40}">${esc(c)}</span>`;
+    else out += esc(c);
+  });
+  return raw(out);
+}
+/** Nombre de lettres retrouvées entre deux versions d'un texte effacé. */
+export function restoredCount(text, prev) {
+  const a = Array.from(String(text ?? "")), b = Array.from(String(prev ?? ""));
+  if (a.length !== b.length) return 0;
+  return a.reduce((n, c, i) => n + (!BLOCKS.has(c) && BLOCKS.has(b[i]) ? 1 : 0), 0);
+}
+
+// ---------------------------------------------------------------- Compteur à rouleaux (années)
+export function odometer(value, from = value) {
+  const to = String(value), fr = String(from).padStart(to.length, "0").slice(-to.length);
+  const strip = "0123456789".split("").map((x) => `<span>${x}</span>`).join("");
+  return raw(`<span class="odo" aria-hidden="true">${[...to].map((d, i) =>
+    `<span class="odo-d"><span class="odo-s" style="--n:${fr[i]}" data-n="${d}">${strip}</span></span>`).join("")}</span>`);
+}
+export function setOdometer(el, value) {
+  const d = [...String(value)];
+  el.querySelectorAll(".odo-s").forEach((s, i) => s.style.setProperty("--n", d[i]));
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "smartphone-2007",
+    "annee": 2007,
+    "aile": "innovation",
+    "titre": "The smartphone",
+    "texte": "In 2007, a touchscreen phone puts the Internet, maps and a camera in your pocket. Within a few years, billions of people go online for the very first time thanks to it.",
+    "image": null
+  },
+  {
+    "id": "higgs-2012",
+    "annee": 2012,
+    "aile": "decouverte",
+    "titre": "The Higgs boson",
+    "texte": "In 2012, at CERN near Geneva, the ATLAS and CMS detectors observe the Higgs boson, predicted almost fifty years earlier. It explains why elementary particles have mass.",
+    "image": null
+  },
+  {
+    "id": "baumgartner-2012",
+    "annee": 2012,
+    "aile": "aventure",
+    "titre": "The jump from the stratosphere",
+    "texte": "In 2012, Austrian Felix Baumgartner jumps from a balloon nearly 39 km above New Mexico. He breaks the sound barrier in free fall, then lands by parachute.",
+    "image": null
+  },
+  {
+    "id": "ondes-2015",
+    "annee": 2015,
+    "aile": "decouverte",
+    "titre": "Gravitational waves",
+    "texte": "On 14 September 2015, the LIGO detectors in the United States pick up gravitational waves for the first time, born from two black holes merging. Einstein had predicted them a century earlier.",
+    "image": null
+  },
+  {
+    "id": "zipline-2016",
+    "annee": 2016,
+    "aile": "innovation",
+    "titre": "Blood delivered by drone in Rwanda",
+    "texte": "In 2016, in Rwanda, drones begin delivering blood to remote hospitals in a few dozen minutes instead of hours by road. It is the first national service of its kind.",
+    "image": null
+  },
+  {
+    "id": "solarimpulse-2016",
+    "annee": 2016,
+    "aile": "aventure",
+    "titre": "Around the world on sunshine",
+    "texte": "In 2016, Solar Impulse 2 lands in Abu Dhabi after the first round-the-world flight in a solar plane, without a drop of fuel. Swiss pilots Bertrand Piccard and André Borschberg took turns at the controls.",
+    "image": null
+  },
+  {
+    "id": "thamluang-2018",
+    "annee": 2018,
+    "aile": "aventure",
+    "titre": "The cave rescue",
+    "texte": "In 2018, in Thailand, twelve young footballers and their coach, trapped by floodwater in the Tham Luang cave, are rescued after 18 days. Divers from all over the world joined forces.",
+    "image": null
+  },
+  {
+    "id": "trounoir-2019",
+    "annee": 2019,
+    "aile": "decouverte",
+    "titre": "The first image of a black hole",
+    "texte": "In 2019, the Event Horizon Telescope, linking radio telescopes on several continents, publishes the first image of a black hole: the shadow of the one in galaxy M87, ringed with light.",
+    "image": null
+  },
+  {
+    "id": "arnm-2020",
+    "annee": 2020,
+    "aile": "innovation",
+    "titre": "mRNA vaccines",
+    "texte": "In 2020, the first messenger RNA vaccines are approved less than a year after Covid-19 appeared. They build on decades of research, including that of Katalin Karikó and Drew Weissman.",
+    "image": null
+  },
+  {
+    "id": "ingenuity-2021",
+    "annee": 2021,
+    "aile": "aventure",
+    "titre": "The first flight on Mars",
+    "texte": "On 19 April 2021, the small helicopter Ingenuity lifts off from Martian soil: the first powered, controlled flight on another planet. Planned for five flights, it will make 72.",
+    "image": null
+  },
+  {
+    "id": "ia-2022",
+    "annee": 2022,
+    "aile": "innovation",
+    "titre": "Generative AI for everyone",
+    "texte": "In 2022, artificial intelligence tools that can write, translate or draw from a single sentence become available to the public. Millions of people use them within weeks.",
+    "image": null
+  },
+  {
+    "id": "webb-2022",
+    "annee": 2022,
+    "aile": "decouverte",
+    "titre": "James Webb’s first images",
+    "texte": "In July 2022, the James Webb Space Telescope, built by the American, European and Canadian agencies, reveals its first images: galaxies as they were more than 13 billion years ago.",
+    "image": null
+  }
+]

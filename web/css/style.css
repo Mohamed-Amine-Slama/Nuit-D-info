@@ -1,0 +1,535 @@
+/* ==========================================================================
+   MNÉMOSYNE 2046 · « Archive de musée »
+   Papier, encre, typographie éditoriale. Pas de néon, pas de verre, pas de halo.
+   Les souvenirs qui s'effacent = de l'encre qui pâlit. Le vote = un tampon.
+   ========================================================================== */
+:root {
+  --paper: #EFE7D6; --paper-2: #E7DDC8; --card: #F8F3E8; --card-2: #FBF8F1;
+  --ink: #1C1A17; --ink-2: #3A352D; --soft: #6B6255; --faint: #9A8F7C;
+  --rule: rgba(28, 26, 23, .18); --rule-2: rgba(28, 26, 23, .42);
+  --red: #B3261E; --tape: rgba(226, 212, 176, .82);
+  /* Une encre par aile du musée */
+  --w-innovation: #1F4E79; --w-decouverte: #5B3F8C; --w-aventure: #9A5518;
+  /* La salle de projection / la réserve (passé, couloir 3D) */
+  --dark: #17110B; --dark-2: #221911; --cream: #F1E6CF; --cream-soft: #B9A88A;
+  --f-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Fraunces", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.2, .75, .2, 1);
+  --mem: .5;
+  --topbar-h: 68px;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 400 17px/1.6 var(--f-body); overflow-x: hidden;
+  background: radial-gradient(130% 90% at 50% 0%, transparent 55%, rgba(170, 148, 104, .28)), var(--noise), var(--paper);
+  background-attachment: fixed; transition: background-color .8s, color .8s; }
+h1, h2, h3 { font-family: var(--f-head); margin: 0; font-weight: 500; letter-spacing: -.012em; color: inherit; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+button { font: inherit; color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+::selection { background: rgba(179, 38, 30, .2); }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 16px; top: -60px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--paper); font: 500 14px var(--f-mono); text-decoration: none; }
+.skip:focus { top: 16px; }
+.mono { font-family: var(--f-mono); }
+.kicker { font: italic 400 17px/1.4 var(--f-head); color: var(--soft); }
+.kicker.gold { color: inherit; opacity: .75; }
+.lede { font-size: clamp(17px, 1.55vw, 20px); line-height: 1.6; max-width: 58ch; text-wrap: pretty; }
+.muted { color: var(--soft); }
+
+/* Le canvas 3D ne sert plus qu'au couloir 3D du musée (la « réserve ») */
+#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: none; }
+body:has(.musee3d) #scene { display: block; }
+.backdrop, .aura, .grain { display: none; }
+
+/* Ères sombres : la salle de projection (passé) et la réserve (couloir 3D) */
+body[data-era="passe"], body:has(.musee3d) { background: radial-gradient(120% 80% at 50% 45%, var(--dark-2), var(--dark) 70%), var(--dark); color: var(--cream); }
+body[data-era="passe"] .topbar, body:has(.musee3d) .topbar { --ink: var(--cream); --rule: rgba(241, 230, 207, .2); --soft: var(--cream-soft); background: rgba(23, 17, 11, .92); }
+
+/* ---------- En-tête : une ligne de registre ---------- */
+.topbar { position: fixed; z-index: 20; inset: 0 0 auto 0; height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; gap: 12px 28px;
+  padding: 0 clamp(18px, 4vw, 56px); color: var(--ink); background: rgba(239, 231, 214, .94); border-bottom: 1.5px solid var(--ink); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-height: 44px; }
+.brand-mark { width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; }
+.brand-mark::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--red); }
+.brand-name { font: 600 21px/1 var(--f-head); letter-spacing: .01em; }
+.brand-year { font: 400 12px/1 var(--f-mono); letter-spacing: .1em; color: var(--soft); }
+.nav { display: flex; gap: 6px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font: 400 17px/1 var(--f-head); color: var(--soft); text-decoration: none; position: relative; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); }
+.nav a[aria-current="page"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 9px; height: 1.5px; background: currentColor; }
+.topbar-end { display: flex; align-items: center; gap: 18px; }
+.lang-toggle { display: inline-flex; gap: 2px; min-height: 36px; padding: 0; border: 0; background: none; cursor: pointer; font: 500 12px/1 var(--f-mono); letter-spacing: .1em; }
+.lang-toggle span { display: grid; place-items: center; min-width: 32px; padding: 0 6px; color: var(--soft); border: 1px solid transparent; }
+.lang-toggle[data-current="fr"] [data-l="fr"], .lang-toggle[data-current="en"] [data-l="en"] { color: var(--ink); border-color: currentColor; }
+.lang-toggle:hover span { color: var(--ink); }
+.memory { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--ink); position: relative; }
+.memory-ring { width: 30px; height: 30px; transform: rotate(-90deg); overflow: visible; }
+.memory-ring circle { fill: none; stroke-width: 3; }
+.memory-ring .track { stroke: var(--rule); }
+.memory-ring .value { stroke: currentColor; stroke-dasharray: calc(var(--mem) * 100) 100; transition: stroke-dasharray 1.2s var(--ease); }
+.memory-text { display: flex; flex-direction: column; line-height: 1.15; }
+.memory-label { font: 400 10px/1.2 var(--f-mono); letter-spacing: .14em; color: var(--soft); }
+.memory-value { font: 500 15px/1.2 var(--f-mono); }
+
+/* ---------- Mise en page ---------- */
+main { position: relative; z-index: 2; min-height: 100vh; outline: none; }
+.page { padding: calc(var(--topbar-h) + 52px) clamp(20px, 4vw, 56px) 96px; max-width: 1240px; margin: 0 auto; }
+.page-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; padding-bottom: 30px; border-bottom: 1px solid var(--rule); }
+.page-head h1 { font-size: clamp(42px, 6.4vw, 88px); line-height: .98; font-weight: 400; letter-spacing: -.03em; font-variation-settings: "opsz" 144; }
+.page-head h1 em, .page-head h1 span { font-style: italic; }
+
+/* ---------- Fiches (le « panel » devient une fiche d'archive) ---------- */
+.panel { position: relative; background: var(--card); color: var(--ink); border: 1px solid rgba(28, 26, 23, .14);
+  box-shadow: 0 1px 0 #fff inset, 0 16px 30px -20px rgba(59, 47, 26, .5); }
+.wing { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--wc); }
+.wing svg { width: 14px; height: 14px; }
+[data-aile="innovation"] { --wc: var(--w-innovation); }
+[data-aile="decouverte"] { --wc: var(--w-decouverte); }
+[data-aile="aventure"] { --wc: var(--w-aventure); }
+
+/* Texte effacé : toujours texte_efface du serveur. Plus le souvenir est flou, plus l'encre est pâle. */
+.efface { font: 400 15.5px/1.65 var(--f-body); white-space: pre-wrap; word-break: break-word;
+  color: color-mix(in srgb, var(--ink) calc(35% + var(--clarte, 1) * 65%), #B5A88E); }
+.fade-fx { opacity: calc(.55 + .45 * var(--clarte, 1)); }
+/* Chaque bloc ░▒▓█ devient une tache d'encre bue par le papier (le caractère reste dans le DOM) */
+.efface .g { color: transparent; border-radius: 45%; filter: blur(.5px);
+  background: radial-gradient(circle at 50% 58%, rgba(120, 104, 76, var(--a, .5)) 0 30%, transparent 62%); }
+.efface .b1 { --a: .22; } .efface .b2 { --a: .38; } .efface .b3 { --a: .55; } .efface .b4 { --a: .72; }
+
+.meter { height: 6px; background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 4px); }
+.meter > span { display: block; height: 100%; width: calc(var(--v, 0) * 100%); background: repeating-linear-gradient(90deg, var(--wc, var(--ink)) 0 2px, transparent 2px 4px); transition: width 1s var(--ease); animation: fillIn 1.4s .2s var(--ease) both; }
+@keyframes fillIn { from { width: 0; } }
+
+/* ---------- Boutons : étiquettes typographiques ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; cursor: pointer;
+  font: 500 16px/1 var(--f-head); text-decoration: none; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  transition: background .2s, color .2s, border-color .2s; }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--red); border-color: var(--red); color: var(--card-2); }
+.btn-gold { background: var(--cream); color: var(--dark); border-color: var(--cream); }
+.btn-gold:hover { background: #fff; color: var(--dark); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+body[data-era="passe"] .btn-ghost, body:has(.musee3d) .btn-ghost { color: var(--cream); border-color: var(--cream-soft); }
+body[data-era="passe"] .btn-ghost:hover, body:has(.musee3d) .btn-ghost:hover { background: var(--cream); color: var(--dark); }
+body[data-era="passe"] .btn-primary { background: var(--cream); color: var(--dark); border-color: var(--cream); }
+.btn[disabled] { opacity: .45; cursor: progress; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ---------- Transitions de page : une page qu'on tourne ---------- */
+.warp { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0; background: var(--paper); }
+.warp.on { animation: warp 1.25s var(--ease) forwards; }
+@keyframes warp { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
+body.warping main { animation: turn 1s ease-in forwards; }
+@keyframes turn { to { transform: translateX(-6%) rotate(-1.2deg); opacity: 0; filter: blur(2px) sepia(.6); } }
+
+.demo-badge { position: fixed; z-index: 30; right: 14px; bottom: 14px; padding: 8px 12px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .08em; color: var(--red); background: var(--card); border: 1.5px solid var(--red); }
+.notice { padding: 14px 16px; border: 1.5px solid var(--red); background: rgba(179, 38, 30, .06); color: var(--red); font: 500 14px/1.5 var(--f-mono); }
+.loading { min-height: 50vh; display: grid; place-items: center; color: var(--soft); font: 400 13px var(--f-mono); letter-spacing: .14em; }
+.noscript { padding: 120px 24px; text-align: center; }
+
+/* ==========================================================================
+   1 · Entrée : la première page du registre
+   ========================================================================== */
+.entree { min-height: 100vh; display: grid; place-items: center; padding: calc(var(--topbar-h) + 40px) 20px 64px; }
+.entree-inner { width: min(860px, 100%); display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }
+.entree .secondary { font: 400 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.entree a.secondary { text-decoration: underline; }
+.entree h1 { font-size: clamp(46px, 7.4vw, 104px); line-height: .95; font-weight: 400; letter-spacing: -.035em; font-variation-settings: "opsz" 144; }
+.entree h1 span { display: block; font-style: italic; font-weight: 300; color: var(--soft); }
+.entree .tagline { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.55; max-width: 46ch; }
+.entree .tagline strong { font-weight: 600; }
+.holo { width: 100%; padding: 26px 28px 22px; transform: rotate(-.6deg); }
+.holo::before { content: ""; position: absolute; top: -12px; left: 40px; width: 96px; height: 24px; background: var(--tape); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.holo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px dashed var(--rule-2); font: 400 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--soft); }
+.holo-top .live { display: inline-flex; align-items: center; gap: 8px; color: var(--red); }
+.holo-top .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: blink 1.6s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.prompt { display: flex; align-items: baseline; gap: 12px; padding: 6px 2px 10px; border-bottom: 1.5px solid var(--ink); }
+.prompt > span { font: italic 400 26px var(--f-head); color: var(--red); }
+.prompt input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font: 400 26px/1.3 var(--f-head); caret-color: var(--red); }
+.prompt input::placeholder { color: var(--faint); font-style: italic; }
+.prompt:focus-within { border-bottom-color: var(--red); }
+.holo-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 18px; }
+.holo-foot p { font: 400 13px var(--f-mono); color: var(--soft); }
+.holo-log { display: grid; gap: 3px; margin-top: 16px; font: 400 14px/1.5 var(--f-mono); color: var(--ink-2); }
+.holo-log:empty { display: none; }
+.holo-log p:last-child::after { content: "▌"; margin-left: 2px; color: var(--red); animation: blink 1s steps(1) infinite; }
+
+/* ==========================================================================
+   2 · Le passé : une salle de projection
+   ========================================================================== */
+.passe { height: 100vh; height: 100svh; min-height: 560px; padding: calc(var(--topbar-h) + 30px) 0 34px; display: flex; flex-direction: column; overflow: hidden; color: var(--cream); }
+.passe-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 clamp(20px, 4vw, 56px); }
+.passe-bar .kicker { color: var(--cream-soft); }
+.passe-year { font: italic 300 clamp(84px, 14vw, 190px)/.9 var(--f-head); letter-spacing: -.04em; font-variation-settings: "opsz" 144; color: var(--cream); font-variant-numeric: lining-nums; }
+.passe-stage { position: relative; flex: 1; display: flex; align-items: center; min-height: 0; }
+.passe-track { list-style: none; margin: 0; padding: 0 calc(50vw - 200px); display: flex; gap: 36px; transition: transform 1.1s var(--ease); will-change: transform; }
+.expo-card { position: relative; width: 400px; flex: none; padding: 16px 16px 22px; display: flex; flex-direction: column; gap: 10px; background: var(--card); color: var(--ink); border: 0;
+  box-shadow: 0 30px 60px -20px #000; transition: opacity .8s, transform .9s var(--ease), filter .8s; opacity: .18; transform: scale(.88) rotate(-1.5deg); filter: sepia(.8) brightness(.7); }
+.expo-card:nth-child(even) { transform: scale(.88) rotate(1.2deg); }
+.expo-card.on { opacity: 1; transform: none; filter: none; }
+.expo-card.seen { opacity: .35; }
+.expo-card .glyph { height: 120px; display: grid; place-items: center; color: var(--wc); background: var(--noise), var(--paper-2); border: 1px solid var(--rule); margin-bottom: 6px; }
+.expo-card .glyph svg { width: 42px; height: 42px; }
+.expo-card .glyph img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.35); }
+.expo-card .y { font: 500 12px var(--f-mono); letter-spacing: .12em; color: var(--soft); }
+.expo-card h2 { font-size: 26px; line-height: 1.1; }
+.expo-card p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.expo-card a { font: italic 400 15px var(--f-head); }
+.timeline { padding: 0 clamp(20px, 4vw, 56px); }
+.timeline-axis { position: relative; height: 44px; }
+.timeline-axis::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: rgba(241, 230, 207, .3); }
+.timeline-fill { position: absolute; left: 0; top: 9px; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--cream); transition: width .3s linear; }
+.tick { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; font: 400 11px var(--f-mono); color: var(--cream-soft); }
+.tick::before { content: ""; width: 1px; height: 18px; background: rgba(241, 230, 207, .4); }
+.tick.dot::before { width: 7px; height: 7px; margin-top: 7px; border-radius: 50%; background: var(--cream); }
+.passe-controls { display: flex; gap: 10px; align-items: center; }
+.passe-count { font: 400 13px var(--f-mono); letter-spacing: .14em; color: var(--cream-soft); margin-right: 6px; }
+.passe-end { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 100px 20px 40px; opacity: 0; visibility: hidden; transition: opacity 1.2s, visibility 0s 1.2s; text-align: center; }
+.passe.ended .passe-end { opacity: 1; visibility: visible; transition: opacity 1.2s; }
+.passe.ended .passe-stage, .passe.ended .timeline, .passe.ended .passe-bar { opacity: 0; pointer-events: none; transition: opacity .8s; }
+/* « 2026 · aujourd'hui » : un grand tampon dateur */
+.portal { width: min(340px, 68vw); aspect-ratio: 1; display: grid; place-items: center; margin: 0 auto 30px; border: 4px double var(--cream); border-radius: 50%; position: relative; transform: rotate(-8deg); }
+.portal::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(241, 230, 207, .5); border-radius: 50%; }
+.passe.ended .portal { animation: dateStamp .5s .3s cubic-bezier(.5, 0, .6, 1.5) both; }
+@keyframes dateStamp { from { opacity: 0; transform: rotate(-8deg) scale(2.4); } }
+.portal-text { font: italic 400 clamp(22px, 3vw, 30px)/1.3 var(--f-head); letter-spacing: .02em; color: var(--cream); }
+.passe-end p { max-width: 50ch; margin: 0 auto 28px; font-size: 19px; color: var(--cream); }
+.passe-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.passe-list .expo-card { width: auto; opacity: 1; transform: none; filter: none; }
+@media (max-height: 820px) { .expo-card .glyph { height: 70px; } .expo-card h2 { font-size: 22px; } .passe-year { font-size: clamp(64px, 11vw, 130px); } }
+@media (max-height: 660px) { .expo-card .glyph { display: none; } .expo-card p { font-size: 14px; } }
+
+/* Le film : perforations, rayures, scintillement du projecteur, photo qui se développe */
+.passe-stage::before, .passe-stage::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; z-index: 2; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(241, 230, 207, .22) 12px 24px, transparent 24px 36px); animation: sprocket .9s linear infinite; }
+.passe-stage::before { top: 0; } .passe-stage::after { bottom: 0; }
+@keyframes sprocket { to { background-position: -36px 0; } }
+.passe::before { content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen;
+  background: repeating-linear-gradient(90deg, transparent 0 173px, rgba(255, 240, 210, .06) 173px 174px, transparent 174px 411px), radial-gradient(55% 45% at 50% 52%, rgba(255, 220, 170, .07), transparent 70%);
+  animation: scratch .3s steps(3) infinite, projector 4s infinite steps(1); }
+@keyframes scratch { 33% { background-position: 37px 0, 0 0; } 66% { background-position: -91px 0, 0 0; } }
+@keyframes projector { 0%, 100% { opacity: 1; } 47% { opacity: .6; } 48% { opacity: 1; } 81% { opacity: .75; } 82% { opacity: 1; } }
+.passe.paused::before, .passe.paused .passe-stage::before, .passe.paused .passe-stage::after { animation-play-state: paused; }
+.passe.ended::before { opacity: 0; transition: opacity 1s; }
+.expo-card.on { animation: develop 1.8s var(--ease) both; }
+@keyframes develop { 0% { filter: sepia(1) contrast(.5) brightness(2) blur(5px); } 40% { filter: sepia(.8) contrast(1.1) brightness(1.2) blur(1px); } 100% { filter: none; } }
+.expo-card .leak { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
+  background: linear-gradient(100deg, transparent 30%, rgba(230, 140, 60, .35) 45%, rgba(255, 210, 150, .3) 52%, transparent 66%) 0 0 / 300% 100%; }
+.expo-card.on .leak { animation: leak 2s .25s var(--ease) both; }
+@keyframes leak { 0% { opacity: 0; background-position: 100% 0; } 25% { opacity: 1; } 100% { opacity: 0; background-position: 0% 0; } }
+
+/* ==========================================================================
+   3 · Le futur : le registre des futurs possibles
+   ========================================================================== */
+.steps { list-style: none; margin: 0 0 30px; padding: 0; display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); }
+.steps li + li { border-left: 1px solid var(--rule); }
+.steps a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font: 500 13px var(--f-mono); letter-spacing: .06em; color: var(--soft); text-decoration: none; }
+.steps a:hover { color: var(--ink); }
+.steps a.done { color: var(--ink); }
+.steps a.done::after { content: "✓"; color: var(--red); }
+.steps a[aria-current="step"] { color: var(--paper); background: var(--ink); }
+.steps a.bilan { font: italic 400 16px var(--f-head); letter-spacing: 0; }
+.chamber-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 12px 48px; margin: 8px 0 48px; padding-bottom: 30px; border-bottom: 1px solid var(--rule); }
+.chamber-head .kicker { grid-column: 2; grid-row: 1; align-self: end; }
+.chamber-head .big-year { grid-column: 1; grid-row: 1 / span 2; }
+.chamber-head .lede { grid-column: 2; grid-row: 2; }
+.big-year { font: italic 300 clamp(110px, 17vw, 210px)/.8 var(--f-head); letter-spacing: -.045em; font-variation-settings: "opsz" 144; color: var(--ink); margin: 0; font-variant-numeric: lining-nums; }
+.big-year.enter { animation: inkIn 1s var(--ease); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; align-items: stretch; }
+.holo-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px 26px 22px; background: var(--card); color: var(--ink);
+  border: 1px solid rgba(28, 26, 23, .14); box-shadow: 0 1px 0 #fff inset, 0 16px 30px -20px rgba(59, 47, 26, .55);
+  transform: rotate(var(--r, -1deg)); transition: transform .45s var(--ease), box-shadow .45s, opacity .4s, filter .4s; }
+.holo-card:nth-child(2) { --r: .8deg; } .holo-card:nth-child(3) { --r: -.5deg; }
+.holo-card::before { content: ""; position: absolute; top: -12px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: var(--tape); transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.holo-card:hover, .holo-card:focus-within { transform: rotate(0) translateY(-5px); box-shadow: 0 1px 0 #fff inset, 0 26px 40px -22px rgba(59, 47, 26, .7); }
+.card-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px dashed var(--rule-2); }
+.card-letter { font: 400 11px var(--f-mono); color: var(--soft); letter-spacing: .12em; }
+.holo-card h2 { font-size: clamp(23px, 2.1vw, 29px); line-height: 1.08; font-weight: 500; }
+.holo-card .efface { flex: 1; }
+.holo-card .vote-btn { width: 100%; }
+.results { display: grid; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--rule-2); }
+.results-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.results-pct { font: italic 400 38px/1 var(--f-head); }
+.results-meta { font: 400 12px var(--f-mono); color: var(--soft); }
+a.results-meta { text-decoration: underline; }
+.badge { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 5px 9px; font: 500 10.5px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; border: 1.5px solid currentColor; color: var(--wc, var(--ink)); }
+.chemin { display: grid; gap: 12px; padding: 18px 18px 16px; background: var(--card-2); border: 1px solid var(--rule); border-left: 3px solid var(--wc, var(--ink)); }
+.chemin h3 { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--wc, var(--ink)); }
+.chemin ol { margin: 0; padding: 0; list-style: none; counter-reset: c; display: grid; gap: 10px; }
+.chemin li { counter-increment: c; display: grid; grid-template-columns: 30px 1fr; gap: 8px; font-size: 16px; line-height: 1.4; animation: stepIn .9s var(--ease) both; animation-delay: .45s; }
+.chemin li:nth-child(2) { animation-delay: .9s; } .chemin li:nth-child(3) { animation-delay: 1.35s; }
+.chemin li::before { content: counter(c, upper-roman) "."; font: italic 500 17px/1.4 var(--f-head); color: var(--wc, var(--ink)); }
+@keyframes stepIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.cards.voting .holo-card:not(.is-selected) { opacity: .4; filter: sepia(.5) blur(.5px); }
+.holo-card.is-selected { transform: rotate(0); }
+.holo-card.lead { border-top: 3px solid var(--wc); }
+.chamber-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.chamber-foot p { max-width: 60ch; font-style: italic; color: var(--ink-2); }
+
+/* Le tampon « CLASSÉ » : il tombe sur la fiche au vote et y reste */
+.stamp { position: absolute; z-index: 4; right: 14px; top: 40%; pointer-events: none; padding: 7px 12px 6px; font: 700 15px/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--red); border: 3px double var(--red); transform: rotate(-13deg); opacity: .8; mix-blend-mode: multiply; }
+.stamp.fresh { animation: stamp .38s cubic-bezier(.5, 0, .6, 1.5) both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-13deg) scale(3.2); } 70% { opacity: .9; } }
+.holo-card.thud { animation: thud .3s .28s; }
+@keyframes thud { 50% { translate: 0 7px; scale: .99; } }
+
+/* Antichambre : les cinq salles */
+.milestones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 8px 0 40px; padding: 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.milestones li + li .milestone { border-left: 1px solid var(--rule); }
+.milestone { display: flex; flex-direction: column; gap: 10px; padding: 22px 18px; text-decoration: none; color: var(--ink); min-height: 190px; height: 100%; background: none; border: 0; box-shadow: none; transition: background .25s; }
+.milestone:hover { background: var(--card); color: var(--ink); }
+.milestone .y { font: italic 300 52px/1 var(--f-head); letter-spacing: -.03em; }
+.milestone .s { font: 400 11px var(--f-mono); letter-spacing: .12em; color: var(--soft); text-transform: uppercase; }
+.milestone .s.done { color: var(--red); }
+.milestone .t { font-size: 15px; line-height: 1.4; }
+.memory-big { display: flex; align-items: center; gap: 22px; }
+.memory-big svg { width: 92px; height: 92px; transform: rotate(-90deg); }
+.memory-big circle { fill: none; stroke-width: 3; }
+.memory-big .track { stroke: var(--rule); }
+.memory-big .value { stroke: var(--ink); stroke-dasharray: calc(var(--mem) * 100) 100; transition: stroke-dasharray 1.2s var(--ease); }
+.memory-big b { display: block; font: italic 400 46px/1 var(--f-head); }
+
+/* ==========================================================================
+   4 · Votre 2046 : deux colonnes de registre
+   ========================================================================== */
+.bilan-cols { display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr); gap: 0 20px; }
+.bilan-colhead { font: 500 12px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+.bilan-colhead.mine { text-align: right; }
+.bilan-colhead.ours { color: var(--red); }
+.bilan-row { display: contents; }
+.bilan-node { position: relative; display: grid; place-items: center; }
+.bilan-node::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--rule-2); }
+.bilan-node span { position: relative; z-index: 1; padding: 6px 10px; font: italic 400 22px var(--f-head); background: var(--paper); }
+.bilan-node.same span { color: var(--red); border: 1.5px solid var(--red); border-radius: 50%; padding: 10px 8px; }
+.bilan-card { margin: 14px 0; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.bilan-card h3 { font-size: 22px; line-height: 1.15; }
+.bilan-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.bilan-choices span { padding: 4px 8px; font: 400 11px var(--f-mono); border: 1px solid var(--rule); color: var(--soft); opacity: .6; }
+.bilan-choices span.on { opacity: 1; color: var(--wc); border-color: var(--wc); }
+.bilan-score { display: flex; align-items: baseline; gap: 10px; font: italic 400 56px/1 var(--f-head); }
+.bilan-score small { font: 400 13px var(--f-mono); color: var(--soft); font-style: normal; }
+.bilan-end { margin-top: 52px; padding: 40px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+.bilan-end p { font: italic 400 clamp(24px, 3vw, 36px)/1.2 var(--f-head); max-width: 24ch; }
+details > summary { cursor: pointer; list-style: none; font: 500 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+ "; color: var(--red); }
+details[open] > summary::before { content: "− "; }
+
+/* ==========================================================================
+   5 · Le musée : le grand registre (liste) et la réserve (3D)
+   ========================================================================== */
+.musee-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 30px; }
+.toggle { display: inline-flex; border: 1.5px solid var(--ink); }
+.toggle button { min-height: 42px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font: 500 15px var(--f-head); cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+body:has(.musee3d) .toggle { border-color: var(--cream); }
+body:has(.musee3d) .toggle button { color: var(--cream); }
+body:has(.musee3d) .toggle button[aria-pressed="true"] { background: var(--cream); color: var(--dark); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 400 13px var(--f-mono); color: var(--soft); }
+.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; }
+.corridor { display: flex; flex-direction: column; }
+.lane-heads, .c-row { display: grid; grid-template-columns: 96px repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lane-heads { padding: 12px 0; border-bottom: 1.5px solid var(--ink); position: sticky; top: var(--topbar-h); z-index: 3; background: var(--paper); }
+.lane-heads span { display: flex; align-items: center; gap: 8px; }
+.c-gap { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; height: 24px; }
+.c-gap span { font: 400 11px var(--f-mono); color: var(--faint); }
+.c-gap i { border-top: 1px dotted var(--rule); }
+.c-row { padding: 14px 0; border-top: 1px solid var(--rule); }
+.c-row h2 { font: italic 400 30px/1 var(--f-head); padding-top: 8px; letter-spacing: -.02em; }
+.c-row.past h2 { color: var(--soft); }
+.c-empty { border: 1px dashed var(--rule); min-height: 64px; }
+.c-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; text-decoration: none; color: var(--ink); transition: transform .3s var(--ease), box-shadow .3s; }
+.c-card:hover { color: var(--ink); transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 1px 0 #fff inset, 0 22px 34px -20px rgba(59, 47, 26, .7); }
+.c-card h3 { font-size: 19px; line-height: 1.15; }
+.c-card.past { background: var(--paper-2); }
+.c-card .efface { font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.c-card .stat { font: 400 11.5px var(--f-mono); color: var(--soft); }
+.c-card.lead { border-top: 3px solid var(--wc); }
+/* La ligne de 2026 : des pointillés de découpe, des ciseaux la tranchent quand on l'atteint */
+.c-portal { position: relative; padding: 46px 0 38px; display: grid; gap: 14px; }
+.c-portal .line { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; }
+.c-portal .line > :first-child { font: italic 500 30px var(--f-head); color: var(--red); }
+.c-portal .bar { position: relative; height: 2px; background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 14px); }
+.c-portal .bar::before { content: ""; position: absolute; inset: -1px 0; background: var(--red); transform-origin: left; scale: 0 1; }
+.c-portal .bar::after { content: "✂"; position: absolute; left: 0; top: 50%; translate: -50% -56%; font-size: 22px; line-height: 1; color: var(--red); background: var(--paper); }
+.c-portal.seen .bar::after { animation: cut 1.8s var(--ease) both; }
+.c-portal.seen .bar::before { animation: cutLine 1.8s var(--ease) both; }
+@keyframes cut { from { left: 0; } to { left: 100%; } }
+@keyframes cutLine { to { scale: 1 1; } }
+.c-portal .lbl { font: 500 13px var(--f-mono); letter-spacing: .26em; text-align: center; }
+.c-portal p { margin-left: 112px; color: var(--soft); font-style: italic; }
+
+/* Réserve 3D : couloir dans le noir */
+.musee3d-spacer { height: 1400vh; }
+.stage-hit { position: fixed; inset: 0; z-index: 1; cursor: grab; }
+.stage-hit.hovering { cursor: pointer; }
+.hud { position: fixed; z-index: 6; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(1200px, calc(100% - 28px)); display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: end; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hud-year { padding: 14px 18px; min-width: 150px; }
+.hud-year b { display: block; font: italic 400 52px/1 var(--f-head); }
+.hud-year span { font: 400 10px var(--f-mono); letter-spacing: .16em; color: var(--soft); }
+.hud-plaques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.plaque { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); min-height: 74px; transition: transform .2s, box-shadow .2s; }
+.plaque:hover, .plaque.hot { color: var(--ink); transform: translateY(-3px); box-shadow: 0 0 0 2px var(--wc); }
+.plaque b { font: 500 15px/1.25 var(--f-head); }
+.plaque.none { opacity: .4; }
+.hud-nav { display: flex; flex-direction: column; gap: 8px; }
+body:has(.musee3d) .hud-nav .btn { min-height: 44px; padding: 0 14px; background: var(--card); color: var(--ink); border-color: var(--card); }
+body:has(.musee3d) .hud-nav .btn:hover { background: var(--red); border-color: var(--red); color: var(--card-2); }
+.hud-hint { position: fixed; z-index: 6; left: 50%; top: calc(var(--topbar-h) + 26px); transform: translateX(-50%); font: 400 11px var(--f-mono); letter-spacing: .16em; color: var(--cream-soft); text-transform: uppercase; pointer-events: none; transition: opacity .6s; }
+.musee3d .page-head { position: fixed; z-index: 4; left: clamp(20px, 4vw, 56px); top: calc(var(--topbar-h) + 40px); max-width: 520px; pointer-events: none; transition: opacity .5s; border: 0; color: var(--cream); }
+.musee3d .page-head .lede, .musee3d .legend, .musee3d .kicker { color: var(--cream-soft); }
+.musee3d .page-head h1 { font-size: clamp(36px, 4.6vw, 62px); }
+.musee3d .musee-tools { position: fixed; z-index: 6; right: clamp(20px, 4vw, 56px); top: calc(var(--topbar-h) + 40px); margin: 0; }
+.musee3d.scrolled .page-head { opacity: 0; }
+
+/* ==========================================================================
+   6 · Exposition : la notice d'œuvre
+   ========================================================================== */
+.expo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: start; }
+.expo-main { padding: clamp(26px, 4vw, 48px); display: flex; flex-direction: column; gap: 22px; }
+.expo-year { font: italic 300 clamp(72px, 9vw, 128px)/.85 var(--f-head); letter-spacing: -.04em; font-variation-settings: "opsz" 144; }
+.expo-main.past .expo-year { color: var(--soft); }
+.expo-main h1 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.02; font-weight: 400; }
+.expo-text { font-size: 19px; line-height: 1.65; max-width: 60ch; }
+.expo-main .efface { font-size: 19px; }
+.expo-side { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--topbar-h) + 34px); }
+.artifact { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--dark); border: 10px solid var(--card); box-shadow: 0 0 0 1px var(--rule), 0 22px 40px -24px rgba(59, 47, 26, .8); }
+.artifact canvas { width: 100%; height: 100%; display: block; }
+.artifact .glyph-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--cream); }
+.artifact .glyph-fallback svg { width: 30%; height: 30%; }
+.artifact.webgl .glyph-fallback { display: none; }
+.artifact-cap { position: absolute; left: 12px; bottom: 10px; font: 400 10px var(--f-mono); letter-spacing: .16em; color: var(--cream-soft); }
+.clarity { display: grid; gap: 10px; padding: 20px; }
+.clarity-row { display: flex; justify-content: space-between; font: 400 13px var(--f-mono); color: var(--soft); }
+.clarity-row b { color: var(--ink); font-size: 15px; font-weight: 500; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font: 400 13px var(--f-mono); color: var(--soft); margin-bottom: 24px; }
+
+/* ==========================================================================
+   Mouvements-signature
+   ========================================================================== */
+/* Lettre qui se perd : l'encre bave puis se fond dans le papier */
+.efface .g.dk { animation: bleed 1.2s calc(var(--k, 0) * 30ms) var(--ease) both; }
+@keyframes bleed { from { color: var(--ink); background-size: 0 0; } 50% { color: rgba(28, 26, 23, .4); filter: blur(1.5px); } }
+/* Lettre retrouvée grâce au vote : l'encre remonte, soulignée en rouge comme une correction */
+.efface .rs { color: var(--wc, var(--ink)); text-decoration: underline 2px var(--red); text-underline-offset: 3px; animation: rewrite 1.6s calc(.35s + var(--k, 0) * 80ms) var(--ease) both; }
+@keyframes rewrite { 0% { opacity: 0; filter: blur(4px); } 50% { opacity: 1; filter: none; } }
+.restored { font: italic 500 15px/1.4 var(--f-head); color: var(--red); animation: inkIn .8s 1s var(--ease) both; }
+
+/* Années en compteur à rouleaux */
+.odo { display: inline-flex; }
+.odo-d { display: inline-block; height: 1lh; overflow: hidden; }
+.odo-s { display: flex; flex-direction: column; translate: 0 calc(var(--n, 0) * -1lh); transition: translate 1.5s cubic-bezier(.22, 1, .2, 1); }
+.odo-s > span { display: block; height: 1lh; }
+.odo-d:nth-child(2) .odo-s { transition-delay: .06s; } .odo-d:nth-child(3) .odo-s { transition-delay: .14s; } .odo-d:nth-child(4) .odo-s { transition-delay: .24s; }
+.passe-year .odo-s { transition: translate .55s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* Mémoire collective : l'anneau bat et un « +1 % » s'écrit à côté */
+.memory.bump .memory-ring { animation: bump .9s var(--ease); }
+@keyframes bump { 30% { scale: 1.2; } }
+.mem-delta { position: absolute; right: 0; top: -4px; font: italic 600 14px var(--f-head); color: var(--red); pointer-events: none; animation: delta 1.8s var(--ease) forwards; }
+@keyframes delta { 0% { opacity: 0; translate: 0 6px; } 20% { opacity: 1; } 100% { opacity: 0; translate: 0 30px; } }
+
+/* Entrée : les lettres tapées s'envolent vers le registre ; traînée d'encre du curseur */
+.sucked { position: fixed; z-index: 45; pointer-events: none; color: var(--ink); white-space: pre; will-change: transform; }
+.trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3; pointer-events: none; }
+
+/* Apparition au défilement (classes posées par fx.js) */
+.rv:not(.rv-in) { opacity: 0; }
+.rv-in { animation: rise .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes inkIn { from { opacity: 0; filter: blur(6px); } }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 980px) {
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .expo { grid-template-columns: minmax(0, 1fr); }
+  .expo-side { position: static; }
+  .hud { grid-template-columns: 1fr; }
+  .hud-plaques { grid-template-columns: minmax(0, 1fr); }
+  .chamber-head { grid-template-columns: minmax(0, 1fr); }
+  .chamber-head .kicker, .chamber-head .big-year, .chamber-head .lede { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 760px) {
+  :root { --topbar-h: 104px; }
+  .topbar { display: grid; grid-template-columns: 1fr auto; align-content: center; gap: 0 10px; padding: 4px 14px; }
+  .topbar-end { grid-row: 1; grid-column: 2; gap: 10px; }
+  .nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--rule); }
+  .nav a { padding: 0 6px; }
+  .nav a[aria-current="page"]::after { left: 6px; right: 6px; }
+  .memory-label { display: none; }
+  .brand-name { font-size: 18px; }
+  .lane-heads { display: none; }
+  .c-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .c-empty, .c-gap { display: none; }
+  .c-portal .line { grid-template-columns: 60px 1fr; }
+  .c-portal p { margin-left: 0; }
+  .bilan-cols { grid-template-columns: minmax(0, 1fr); }
+  .bilan-colhead, .bilan-node::before { display: none; }
+  .bilan-node { justify-items: start; margin-top: 18px; }
+  .passe-track { padding: 0 calc(50vw - 150px); gap: 20px; }
+  .expo-card { width: 300px; }
+  .milestones { grid-template-columns: minmax(0, 1fr); }
+  .milestones li + li .milestone { border-left: 0; border-top: 1px solid var(--rule); }
+  .milestone { min-height: 0; }
+  .steps a { padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .trail, .expo-card .leak, .passe::before { display: none; }
+}
+
+/* ==========================================================================
+   Photos : tirages d'archive (passé) et tirages qui pâlissent (futurs)
+   ========================================================================== */
+.photo { position: relative; margin: 0; overflow: hidden; background: var(--paper-2); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Passé : tirage argentique légèrement viré, grain du papier par-dessus */
+.photo.print img { filter: sepia(.28) contrast(1.04) saturate(.85); }
+.photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--noise); mix-blend-mode: multiply; opacity: .55; }
+/* Futur : plus le souvenir est flou, plus le tirage se décolore, se brouille et se fait manger par le papier */
+.photo.fading img { filter: grayscale(calc(1 - var(--clarte, 1))) sepia(calc((1 - var(--clarte, 1)) * .9)) blur(calc((1 - var(--clarte, 1)) * 3.5px)) contrast(calc(1 - (1 - var(--clarte, 1)) * .35));
+  transition: filter 1.4s var(--ease); }
+.photo.fading::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: calc((1 - var(--clarte, 1)) * 1.15);
+  background: radial-gradient(60% 50% at 18% 22%, var(--card) 0 35%, transparent 70%), radial-gradient(45% 60% at 85% 78%, var(--card) 0 30%, transparent 72%),
+              radial-gradient(35% 35% at 70% 15%, var(--paper-2) 0 30%, transparent 70%); transition: opacity 1.4s var(--ease); }
+
+/* Fiches de vote : la photo occupe le haut de la fiche, bord à bord */
+.card-photo { margin: 0 -26px; aspect-ratio: 3 / 2; max-height: 190px; width: calc(100% + 52px); border-block: 1px solid var(--rule); }
+.holo-card.mine .card-photo img, .holo-card.lead .card-photo img { transition-delay: .5s; }
+/* Musée : vignette en bandeau */
+.c-card .thumb { margin: -16px -16px 6px; aspect-ratio: 5 / 2; border-bottom: 1px solid var(--rule); }
+/* Film du passé : la photo remplace le pictogramme */
+.expo-card .glyph:has(img) { display: block; overflow: hidden; padding: 0; height: 190px; border: 0; }
+.expo-card .glyph img { filter: sepia(.28) contrast(1.04) saturate(.85); }
+/* Exposition : tirage encadré avec légende, comme dans une vitrine */
+.plate { background: var(--card); padding: 14px 14px 12px; border: 1px solid var(--rule); box-shadow: 0 1px 0 #fff inset, 0 22px 40px -24px rgba(59, 47, 26, .8); transform: rotate(.6deg); }
+.plate-photo { aspect-ratio: 3 / 2; }
+.plate-cap { margin-top: 10px; font: italic 400 14px/1.4 var(--f-head); color: var(--soft); }
+.plate-cap a { font-style: normal; font-family: var(--f-mono); font-size: 11.5px; }
+/* Crédits */
+.credits { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.credits ol { margin: 14px 0 0; padding-left: 20px; columns: 2 320px; column-gap: 40px; font: 400 12px/1.6 var(--f-mono); color: var(--soft); }
+.credits li { break-inside: avoid; margin-bottom: 4px; }
+.credits b { font: 500 14px var(--f-head); color: var(--ink); }
+/* Film : la photo et la grande année se règlent sur la hauteur de l'écran, pour que la carte tienne toujours */
+.passe .expo-card .glyph:has(img) { height: clamp(0px, calc(100svh - 600px), 220px); }
+.passe-track { align-items: center; }
+.expo-card > * { flex-shrink: 0; }
+.passe-year { font-size: min(14vw, 17svh); }
+@media (max-height: 820px) { .card-photo { max-height: 150px; } }
+@media (max-height: 660px) { .expo-card .glyph:has(img) { display: none; } }
