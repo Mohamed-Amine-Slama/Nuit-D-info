@@ -70,13 +70,14 @@
 
 <h2>Description générale de Mnémosyne 2046</h2>
 <p>Dans la mythologie grecque, Mnémosyne est la déesse de la mémoire et la mère des Muses ; le mot <em>musée</em> vient lui-même des Muses. Un musée de souvenirs qui s'effacent, placé sous le nom de la déesse de la mémoire, reste cohérent jusque dans son nom.</p>
-<p>Le parcours suit le récit du sujet. Le visiteur parle à une IA quantique « imprévisible » qu'il ne faut surtout pas interroger sur le voyage dans le temps ; dès qu'il le fait, il est projeté dans un film qui fait défiler les dix-sept réussites réelles de 2006 à 2026 puis les futurs entrevus jusqu'en 2046. Le film se brouille, l'écran devient noir : « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » Commence alors la visite guidée, où il choisit, année après année, les souvenirs qu'il veut sauver.</p>
+<p>Le parcours suit le récit du sujet. Le visiteur parle à une IA quantique « imprévisible » qu'il ne faut surtout pas interroger sur le voyage dans le temps ; dès qu'il le fait, il est projeté dans la vidéo du projet, une minute et demie d'images des réussites de l'Humanité jusqu'aux machines de 2046. L'image saute, l'écran devient noir : « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » Commence alors la visite guidée, où il choisit, année après année, les souvenirs qu'il veut sauver.</p>
 <p>Le musée reprend le vocabulaire du sujet : le passé forme l'<em>exposition permanente</em>, les futurs l'<em>exposition éphémère</em> qui s'efface, les quatre votes la <em>visite guidée</em> et les trois ailes les <em>salles thématiques</em>.</p>
 
 <table>
   <thead><tr><th>Partie du musée</th><th>Contenu</th><th>Chemin</th></tr></thead>
   <tbody>
-    <tr><td>Exposition permanente</td><td>17 réussites réelles, de 2007 à 2023, sur tous les continents</td><td><code>/passe</code>, <code>/musee</code></td></tr>
+    <tr><td>Exposition permanente</td><td>17 réussites réelles, de 2007 à 2023, sur tous les continents</td><td><code>/musee</code></td></tr>
+    <tr><td>Le voyage</td><td>La vidéo du projet, puis le retour en 2026</td><td><code>/passe</code></td></tr>
     <tr><td>Exposition éphémère</td><td>4 étapes à thème (2031 éducation, 2036 eau, 2041 alimentation, 2046 santé), 3 futurs chacune</td><td><code>/futur</code></td></tr>
     <tr><td>Visite guidée</td><td>Un vote par étape, puis le bilan personnel</td><td><code>/futur/2031</code> … <code>/futur/bilan</code></td></tr>
     <tr><td>Salles thématiques</td><td>Innovations, découvertes, aventures humaines</td><td><code>/musee</code></td></tr>
@@ -103,9 +104,9 @@
 <p>La page d'accueil ne montre ni logo ni menu : seulement « Notre IA quantique la plus avancée. Imprévisible. » et un avertissement, « Ne lui parlez pas de voyage dans le temps ». Quoi que le visiteur écrive, l'IA répond par la même question : « Voulez-vous me poser une question sur le voyage dans le temps ? ». Dès qu'il parle de voyage dans le temps, ou qu'il répond oui, la transition temporelle se déclenche. Il n'y a pas de vrai modèle de langage : la réponse est fixe et le texte tapé n'est jamais envoyé ni conservé.</p>
 <figure><img src="img/web-entree.jpg" alt=""><figcaption>Page d'entrée : l'IA quantique et son avertissement</figcaption></figure>
 
-<h3>Le film : l'exposition permanente</h3>
-<p>Le film d'environ une minute est construit dans la page à partir de l'API, avec pause et bouton pour passer. Il projette les dix-sept réussites réelles comme une vieille pellicule (perforations, rayures, photos qui se développent), puis le futur en tête de chaque étape jusqu'en 2046. Il se termine comme la vidéo du sujet : un glitch, le noir, puis « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » et « Le temps presse : à vous de décider lesquels survivront. ». Avec la réduction des animations activée, le film est remplacé par une liste fixe et les mêmes phrases.</p>
-<figure><img src="img/web-passe.jpg" alt=""><figcaption>Le film de l'exposition permanente, en 2012</figcaption></figure>
+<h3>Le voyage : la vidéo du projet</h3>
+<p>La page <code>/passe</code> projette en plein écran la vidéo du projet, d'une minute et demie, avec les commandes habituelles du lecteur. Elle démarre seule, en muet si le navigateur refuse le son sans geste du visiteur, et la touche Échap mène directement à la fin. Cette fin reprend celle de la vidéo du sujet : la pellicule saute, le noir tombe, puis « Retour en 2026. Vos souvenirs du futur s'effacent déjà. » et « Le temps presse : à vous de décider lesquels survivront. », avant que la visite guidée ne commence en 2031. Avec la réduction des animations activée, la vidéo ne démarre pas d'elle-même.</p>
+<figure><img src="img/web-passe.jpg" alt=""><figcaption>La vidéo du projet, projetée sur la page du voyage</figcaption></figure>
 
 <h3>La visite guidée</h3>
 <p>La page <code>/futur</code> présente les quatre étapes de l'exposition éphémère, le futur en tête de chacune et la mémoire collective, c'est-à-dire la netteté moyenne de tous les futurs. Chaque étape propose ensuite trois futurs sur le même thème, un par salle. Avant le vote, les futurs peu choisis sont à moitié effacés ; après le vote, le site affiche la part des votes de chaque futur, tamponne le choix « CLASSÉ », souligne en rouge les lettres retrouvées et révèle « Votre chemin ».</p>
@@ -169,7 +170,7 @@ Ajouter ?lang=en donne les textes anglais, avec les mêmes formes.</pre>
     <tr><td><strong>Three.js 0.169</strong></td><td>Couloir 3D du musée, chargé seulement sur la page du musée.</td></tr>
     <tr><td><strong>Fraunces, IBM Plex Mono</strong></td><td>Typographies de la direction artistique « archive papier ».</td></tr>
     <tr><td><strong>Docker, Railway</strong></td><td>Image en deux étapes, hébergement à Amsterdam, volume persistant pour les votes.</td></tr>
-    <tr><td><strong>Cloudflare R2</strong></td><td>Hébergement des photographies et du film, hors du serveur applicatif.</td></tr>
+    <tr><td><strong>Cloudflare R2</strong></td><td>Hébergement des photographies et des vidéos, hors du serveur applicatif.</td></tr>
     <tr><td><strong>Git, GitHub</strong></td><td>Gestion de versions et travail à plusieurs sur le même dépôt.</td></tr>
   </tbody>
 </table>
@@ -183,13 +184,13 @@ Ajouter ?lang=en donne les textes anglais, avec les mêmes formes.</pre>
   <li>navigation complète au clavier, lien d'évitement « Aller au contenu », contrastes suffisants ;</li>
   <li>langue de la page déclarée (<code>lang="fr"</code> ou <code>"en"</code>) et site entièrement bilingue ;</li>
   <li>libellés pour lecteurs d'écran, par exemple « Souvenir effacé à 63 % » ;</li>
-  <li><code>prefers-reduced-motion</code> respecté : pas de film ni de glitch, vue liste du musée ;</li>
+  <li><code>prefers-reduced-motion</code> respecté : la vidéo ne démarre pas seule, pas de glitch, vue liste du musée ;</li>
   <li>mise en page adaptée aux téléphones : les trois salles se rangent en une colonne et chaque fiche garde la couleur de sa salle ;</li>
   <li>une version texte complète pour le terminal, lisible sans navigateur.</li>
 </ul>
 
 <h2>Performances et hébergement</h2>
-<p>Le serveur a d'abord tourné aux États-Unis : chaque requête traversait l'Atlantique. Nous l'avons déplacé dans la région Railway la plus proche du jury, Amsterdam, et le temps avant le premier octet est passé d'environ 270 ms à environ 110 ms. Les réponses JSON sont compressées en Brotli (7,5 ko ramenés à 2,9 ko). Les photographies, recompressées en WebP de 1000 pixels (2,25 Mo ramenés à 1,33 Mo pour l'ensemble), et le film sont servis par Cloudflare R2, avec un cache navigateur d'une semaine. La scène 3D n'est chargée que sur la page du musée.</p>
+<p>Le serveur a d'abord tourné aux États-Unis : chaque requête traversait l'Atlantique. Nous l'avons déplacé dans la région Railway la plus proche du jury, Amsterdam, et le temps avant le premier octet est passé d'environ 270 ms à environ 110 ms. Les réponses JSON sont compressées en Brotli (7,5 ko ramenés à 2,9 ko). Les photographies, recompressées en WebP de 1000 pixels (2,25 Mo ramenés à 1,33 Mo pour l'ensemble), et la vidéo du projet sont servies par Cloudflare R2, avec un cache navigateur d'une semaine. La scène 3D n'est chargée que sur la page du musée.</p>
 <table>
   <thead><tr><th>Chemin</th><th class="r">Avant</th><th class="r">Après</th></tr></thead>
   <tbody>

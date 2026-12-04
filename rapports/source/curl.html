@@ -147,7 +147,7 @@
 <p>L'écran <code>/voyage</code> est l'animation dédiée, la seule à déplacer le curseur. Les années défilent sur place de 2026 à 2046, puis « connexion établie » s'affiche et le nom du musée se reconstitue à partir de blocs brouillés en huit images successives. L'animation dure environ trois secondes, bien sous la limite de dix, et son dernier état est complet et lisible.</p>
 <div class="term" data-src="voyage.txt" data-cmd="curl -sL ADRESSE/voyage"></div>
 <figure style="margin-top:4pt"><figcaption>La fin de l'animation du voyage dans le temps</figcaption></figure>
-<p>Enfin, le film d'introduction du site existe aussi dans le terminal. Nous avons enregistré le film de la page <code>/passe</code> du site (63 secondes, H.264, 2,4 Mo) et l'adresse <code>/film.mp4</code> redirige vers ce fichier, hébergé sur Cloudflare R2. Les écrans d'accueil, du passé et du voyage donnent les deux commandes pour le lire en caractères : <code>mpv --vo=tct</code> en couleurs, ou <code>curl … | mplayer -vo caca -</code>. Le visiteur du terminal voit ainsi le même film que celui du navigateur.</p>
+<p>Enfin, le terminal a aussi son film. Nous avons enregistré le film d'animation de l'exposition permanente, qui fait défiler les dix-sept réussites réelles puis les futurs en tête (63 secondes, H.264, 2,4 Mo), et l'adresse <code>/film.mp4</code> redirige vers ce fichier, hébergé sur Cloudflare R2. Les écrans d'accueil, du passé et du voyage donnent les deux commandes pour le lire en caractères : <code>mpv --vo=tct</code> en couleurs, ou <code>curl … | mplayer -vo caca -</code>.</p>
 
 <h2>Correspondance avec le barème</h2>
 <table>
@@ -156,7 +156,7 @@
     <tr><td>L'accueil</td><td>Texte sur la racine : nom, propos en trois lignes, mémoire collective, liste des commandes ; aucune balise HTML.</td></tr>
     <tr><td>Le parcours</td><td>Neuf écrans par leur chemin, plus la réponse au vote, tous avec le vrai contenu et les vrais votes ; chaque écran indique la commande suivante.</td></tr>
     <tr><td>L'interaction</td><td><code>curl -d "choix=b"</code> vote ; l'effet se voit dans la réponse, sur tous les écrans du terminal et sur le site en quelques secondes.</td></tr>
-    <tr><td>Le panache</td><td>Couleurs ANSI 256, une par salle ; titre en lettres de blocs ; jauges et barres ; tableau du couloir ; textes effacés en ░▒▓█ ; dessins ASCII ; animation du voyage ; le film du site dans le terminal.</td></tr>
+    <tr><td>Le panache</td><td>Couleurs ANSI 256, une par salle ; titre en lettres de blocs ; jauges et barres ; tableau du couloir ; textes effacés en ░▒▓█ ; dessins ASCII ; animation du voyage ; un film lu en caractères dans le terminal.</td></tr>
     <tr><td>Le lien avec le sujet</td><td>Le terminal raconte la même histoire et montre les mêmes souvenirs effacés : « un musée ouvert à toutes et tous, même sans navigateur ».</td></tr>
   </tbody>
 </table>
