@@ -74,3 +74,10 @@ Ligne 2026 du musée = pointillés de découpe tranchés par des ciseaux. Ancien
 - Pages futur et étape : registre « Derniers votes » (un vote curl y apparaît en quelques secondes, rafraîchi toutes les 5 s)
   et « Votre chemin » sur l'option choisie quand elle n'est pas en tête. En tête = clarte 1 (`isLead` dans ui.js).
 - Contrat de l'API : docs/brief-equipe.md.
+
+## Retour au sujet (session 5, suite)
+- Le parcours suit l'histoire du sujet : l'entrée présente notre IA quantique avec l'avertissement « Ne lui parlez pas de voyage dans le temps » ; elle répond à tout « Voulez-vous me poser une question sur le voyage dans le temps ? » et la question interdite (ou un oui) lance le voyage (sans vrai modèle de langage), le film /passe joue
+  les 17 réussites réelles puis le futur en tête de chaque année, et finit par un glitch, le noir, « Retour en 2026. Vos
+  souvenirs du futur s'effacent déjà. » puis la visite guidée en 2030. Le vocabulaire du sujet est sur le site et en curl :
+  exposition permanente, exposition éphémère, visite guidée, salles thématiques.
+- Décision et raisons : docs/superpowers/specs/2026-12-04-ouverture-sujet-design.md.

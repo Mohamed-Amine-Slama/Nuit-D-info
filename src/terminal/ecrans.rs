@@ -58,7 +58,7 @@ fn brouille(ligne: &str, clarte: f64, rang: usize) -> String {
 
 /// Time travel: the only screen that redraws in place (\r and cursor-up), about 2.7 s, ending on the clean banner.
 pub fn voyage(base: &str) -> Vec<(u64, String)> {
-    let mut f = vec![(0, format!("\n  {}\n", couleur(GRIS, "> n'importe quoi_")))];
+    let mut f = vec![(0, format!("\n  {}\n", couleur(GRIS, "> peux-tu voyager dans le temps ?_")))];
     for (i, annee) in (2026..=2046).enumerate() {
         f.push((if i == 0 { 300 } else { 50 }, format!("\r  {} {}", couleur(PORTAIL, "⟳ voyage temporel…"), gras(&annee.to_string()))));
     }
@@ -159,7 +159,7 @@ pub fn commandes(base: &str) -> Vec<String> {
 pub fn accueil(memoire: f64, base: &str) -> Vec<String> {
     let mut l = vec![
         String::new(),
-        format!("  {}", couleur(GRIS, "> n'importe quoi_")),
+        format!("  {}", couleur(GRIS, "> peux-tu voyager dans le temps ?_")),
         format!("  {}", couleur(PORTAIL, "░▒▓█ connexion établie · année 2046 █▓▒░")),
         String::new(),
     ];
@@ -178,7 +178,7 @@ pub fn accueil(memoire: f64, base: &str) -> Vec<String> {
 pub fn passe(m: &Musee, base: &str) -> Vec<String> {
     let mut l = vec![
         String::new(),
-        titre("LA FRISE DU PASSÉ · 2006 → 2026", 214),
+        titre("EXPOSITION PERMANENTE · 2006 → 2026", 214),
         format!("  {}", couleur(GRIS, "Ce qui s'est vraiment passé. Ces souvenirs-là sont nets : ils sont réels.")),
         String::new(),
     ];
@@ -237,7 +237,7 @@ fn rang_option(o: &OptionVue) -> String {
 pub fn futur(v: &FuturVue, base: &str) -> Vec<String> {
     let mut l = vec![
         String::new(),
-        titre("L'AVENIR · 2026 → 2046", 45),
+        titre("EXPOSITION ÉPHÉMÈRE · 2030 → 2046", 45),
         "  Cinq étapes, trois avenirs possibles à chaque fois. Chaque choix est un vote :".to_string(),
         "  les avenirs choisis restent nets, ceux qu'on oublie s'effacent.".to_string(),
         String::new(),
@@ -265,7 +265,7 @@ pub fn etape(e: &EtapeVue, base: &str) -> Vec<String> {
     let rang = ANNEES_FUTUR.iter().position(|a| *a == e.annee).map_or(0, |i| i + 1);
     let mut l = vec![
         String::new(),
-        titre(&format!("{} · ÉTAPE {rang}/5", e.annee), 45),
+        titre(&format!("{} · VISITE GUIDÉE {rang}/5", e.annee), 45),
         "  Trois avenirs possibles. Lequel voulez-vous garder en mémoire ?".to_string(),
         String::new(),
     ];
@@ -355,7 +355,12 @@ pub fn musee(m: &Musee, v: &FuturVue) -> Vec<String> {
     const COL: usize = 22;
     let ailes = [Aile::Innovation, Aile::Decouverte, Aile::Aventure];
     let rang = |annee: &str, cellules: [String; 3]| format!("  {annee}   {}", cellules.join("  "));
-    let mut l = vec![String::new(), titre("LE COULOIR DU MUSÉE · 2006 → 2046", 250), String::new()];
+    let mut l = vec![
+        String::new(),
+        titre("LE COULOIR DU MUSÉE · 2006 → 2046", 250),
+        "  Trois salles thématiques. En haut l'exposition permanente, en bas l'éphémère.".to_string(),
+        String::new(),
+    ];
     l.push(format!("  {}  {}", gras("ANNÉE"), ailes.map(|a| gras(&couleur(couleur_aile(a), &pad(a.libelle(), COL)))).join("  ")));
     l.push(format!("  {}", couleur(240, &format!("{}  {}", "─".repeat(5), ["─".repeat(COL), "─".repeat(COL), "─".repeat(COL)].join("  ")))));
     let mut par_annee: BTreeMap<u16, [Vec<&str>; 3]> = BTreeMap::new();

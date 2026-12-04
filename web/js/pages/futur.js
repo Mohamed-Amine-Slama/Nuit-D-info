@@ -13,6 +13,7 @@ export default async function ({ el, scene, refreshMemory }) {
 
   render(el, html`<section class="page">
     <div class="page-head" style="--mem:${m}">
+      <p class="kicker">${L("Visite guidée · Exposition éphémère · 2030 → 2046", "Guided tour · Temporary exhibition · 2030 → 2046")}</p>
       <h1 data-scramble>${L("Cinq souvenirs à sauver.", "Five memories to save.")}</h1>
       <p class="lede">${L("Un vote par année. Le plus choisi reste lisible.", "One vote per year. The most chosen stays readable.")}</p>
     </div>

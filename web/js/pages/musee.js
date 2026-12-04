@@ -30,7 +30,8 @@ export default async function ({ el, scene, navigate, refreshMemory, lowPower, h
   let off = [];
 
   const tools = () => html`<div class="musee-tools">
-    <div class="legend" aria-label="${L("Légende", "Legend")}">
+    <div class="legend" aria-label="${L("Salles thématiques", "Themed rooms")}">
+      <span class="muted">${L("Salles thématiques", "Themed rooms")}</span>
       ${LANES.map((a) => html`<span><i style="background:${WINGS[a].color}"></i>${WINGS[a].label}</span>`)}
     </div>
     <div class="toggle" role="group" aria-label="${L("Affichage du musée", "Museum view")}">
@@ -84,7 +85,7 @@ export default async function ({ el, scene, navigate, refreshMemory, lowPower, h
     render(el, html`<section class="page">
       <div class="page-head">
         <h1 data-scramble>${L("Le couloir du temps.", "The corridor of time.")}</h1>
-        <p class="lede">${L("En haut, ce qui a eu lieu. En bas, les futurs, effacés selon les votes.", "Above, what happened. Below, the futures, faded by the votes.")}</p>
+        <p class="lede">${L("En haut, l’exposition permanente : ce qui a eu lieu. En bas, l’exposition éphémère : les futurs, effacés selon les votes.", "Above, the permanent exhibition: what happened. Below, the temporary exhibition: the futures, faded by the votes.")}</p>
       </div>
       ${tools()}
       ${listView()}
